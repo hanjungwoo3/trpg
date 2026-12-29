@@ -5,10 +5,11 @@ import { randomName } from '../rules/names.js'
 import { findScenario, scenarios } from '../scenarios/index.js'
 import { clearSave, load, save } from '../storage.js'
 import { el } from './dom.js'
+import { movePad } from './pad.js'
 import { animateEntries, logEntry, sheet } from './parts.js'
 import { showStage } from './stage.js'
 
-const ARROWS = { ArrowUp: 'move:forward', ArrowLeft: 'move:left', ArrowRight: 'move:right', ArrowDown: 'move:back' }
+const ARROWS = { ArrowUp: 'move:up', ArrowLeft: 'move:left', ArrowRight: 'move:right', ArrowDown: 'move:down' }
 
 /** stage는 주사위와 합의 연출 함수. null이면 연출 없이 바로 결과를 그린다(테스트용). */
 export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
@@ -148,8 +149,11 @@ export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
       shown = state.log.length
 
       const available = getActions(scenario, state)
-      const buttons = available.map(({ id, label, disabled }, i) =>
-        el('button', { disabled: !!disabled, onclick: () => choose(id) }, `${i + 1}. ${label}`))
+      const isMove = ({ id }) => id.startsWith('move:')
+      const moves = available.filter(isMove).map(({ id }) => id)
+      const others = available.filter(action => !isMove(action)) // 숫자 키는 이동을 뺀 행동에 붙는다.
+      const buttons = others.map(({ id, label, disabled }, i) =>
+        el('button', { value: id, disabled: !!disabled, onclick: () => choose(id) }, `${i + 1}. ${label}`))
       const fate = getFate(scenario, state)
       if (fate) {
         const reward = state.fatePoints < MAX_FATE_POINTS ? '운명점 +1' : '운명점 가득 참'
@@ -159,20 +163,24 @@ export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
         buttons.push(el('button', { className: 'fate', disabled: !fate.ready, onclick: trustFate }, label))
       }
       if (state.ended) buttons.push(el('button', { onclick: showTitle }, '처음으로'))
-      actions.replaceChildren(...buttons)
+      // 이동하다 전투가 시작되면, 연달아 누르던 손가락이 스킬을 누르지 않게 잠깐 막는다(guard).
+      actions.classList.toggle('guard', actions.classList.contains('moves') && !moves.length)
+      actions.classList.toggle('moves', moves.length > 0)
+      if (moves.length) actions.replaceChildren(movePad(moves, choose), el('div', { className: 'pad-side' }, ...buttons))
+      else actions.replaceChildren(...buttons)
       actions.scrollTop = 0
-      actions.classList.toggle('moves', available.some(({ id }) => id.startsWith('move:')))
       // 처리한 키면 true를 돌려준다. 방향키가 화면까지 움직이지 않게 하기 위해서다.
       onKey = key => {
         if (key === '0' && fate?.ready) {
           trustFate()
           return true
         }
-        const action = /^[1-9]$/.test(key) ? available[Number(key) - 1] : available.find(({ id }) => id === ARROWS[key])
+        const action = /^[1-9]$/.test(key) ? others[Number(key) - 1] : available.find(({ id }) => id === ARROWS[key])
         if (action && !action.disabled) choose(action.id)
         return !!action || (state.dungeon !== null && key in ARROWS)
       }
-      buttons.find(button => !button.disabled)?.focus({ preventScroll: true })
+      const focusable = [...buttons, ...actions.querySelectorAll('.pad button')]
+      focusable.find(button => !button.disabled)?.focus({ preventScroll: true })
       added[0]?.scrollIntoView({ block: 'start' })
     }
     render()

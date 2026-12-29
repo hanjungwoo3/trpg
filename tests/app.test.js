@@ -41,7 +41,7 @@ function startGame(name = '린') {
 function step() {
   const actions = getActions(scenario, load())
   const id = dungeonBot(actions, load())
-  root.querySelectorAll('.actions button')[actions.findIndex(action => action.id === id)].click()
+  root.querySelector(`.actions button[value="${id}"]`).click()
 }
 
 test('이름이 없거나 점수가 남으면 시작할 수 없다', () => {
@@ -92,6 +92,23 @@ test('방향키로 움직이고 화면은 스크롤되지 않는다', () => {
   startGame()
   const before = load().dungeon.position
   expect(press('ArrowUp').defaultPrevented).toBe(true)
+  expect(load().dungeon.position).not.toBe(before)
+})
+
+test('이동 패드는 벽 쪽이 막혀 있고, 스틱을 밀었다 놓으면 그쪽으로 움직인다', () => {
+  startGame()
+  const pad = id => root.querySelector(`.pad button[value="${id}"]`)
+  const open = getActions(scenario, load()).map(action => action.id)
+  for (const id of ['move:up', 'move:left', 'move:right', 'move:down']) expect(pad(id).disabled).toBe(!open.includes(id))
+  const drag = (x, y) => {
+    const stick = root.querySelector('.stick')
+    for (const [type, clientX, clientY] of [['pointerdown', 0, 0], ['pointermove', x, y], ['pointerup', x, y]])
+      stick.dispatchEvent(new MouseEvent(type, { clientX, clientY }))
+  }
+  const before = load().dungeon.position
+  drag(3, -8)
+  expect(load().dungeon.position).toBe(before)
+  drag(6, -40)
   expect(load().dungeon.position).not.toBe(before)
 })
 

@@ -43,12 +43,12 @@ export function dungeonBot(actions, state) {
 }
 
 /** 조건에 맞는 가장 가까운 칸으로 가는 첫 이동의 id. 없으면 undefined. */
-function toward({ size, cells, position, facing }, isTarget) {
+function toward({ size, cells, position }, isTarget) {
   const queue = [{ index: position, first: null }]
   const seen = new Set([position])
   for (const { index, first } of queue) {
     if (first !== null && isTarget(index))
-      return ['move:forward', 'move:right', 'move:back', 'move:left'][(first - facing + 4) % 4]
+      return ['move:up', 'move:right', 'move:down', 'move:left'][first]
     for (let dir = 0; dir < 4; dir++) {
       const next = neighbor(size, index, dir)
       if (!isOpen(cells, index, dir) || seen.has(next)) continue

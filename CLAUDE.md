@@ -33,6 +33,7 @@ npx vitest run tests/rules.test.js -t "치명타"  # 테스트 하나만
 - `src/scenarios/dungeon.json`: 몬스터, 아이템, 층 구성, 글. 다른 시나리오를 추가하면 `index.js`의 배열에 등록한다.
 - `src/ui/app.js`: 제목, 캐릭터 생성, 게임 화면. `state.log`에 새로 추가된 항목만 화면에 덧붙인다.
 - `src/ui/parts.js`: 상태창(체력, 소지품, 미니맵, 1인칭 화면)과 기록 한 줄을 그린다. 양피지, d20 모양, 미로의 벽은 모두 `style.css`의 CSS와 글자로 만든다. 몬스터 그림은 `src/assets/monsters/<몬스터 id>.webp`를 자동으로 찾고, 없으면 `face` 글자로 대신한다.
+- `src/ui/pad.js`: 던전의 이동 패드(십자 버튼과 밀어서 움직이는 스틱). 이동이 아닌 행동만 옆에 목록으로 나오고 숫자 키가 붙는다.
 - `src/ui/stage.js`: `roll.stage`가 붙은 기록을 화면 가운데에 크게 보여 준다. `roll.kind`는 `die`(d20), `clash`(합), `strike`(공격). 결과는 엔진이 이미 정했고 저장도 끝난 상태이며, 연출만 한다.
 - `src/ui/sound.js`: 파일 없이 Web Audio로 만드는 효과음과 음소거 설정.
 - `art/`: 몬스터 그림의 원본. `monsters.js`의 3D 모델(GLSL)을 고치고 `node art/render.mjs [id...]`를 실행하면 `src/assets/monsters/`의 webp가 다시 만들어진다(Chrome 필요, 경로는 `CHROME` 환경 변수로 바꿈). 빌드에는 들어가지 않는다.
@@ -61,7 +62,7 @@ npx vitest run tests/rules.test.js -t "치명타"  # 테스트 하나만
 
 `dungeon: { floors, win }`. 층마다 `size`(한 변의 칸 수), `monsters`(섞일 종류. 여러 번 적으면 자주 나옴), `monsterCount`, `chests`(아이템 id), `flavor`(빈 칸의 글), `guardian`(계단을 지키는 몬스터)을 적는다. 마지막 층의 `guardian`을 이기면 `win`으로 간다. 몬스터에 `flee`(도주 목표치)가 없으면 도망칠 수 없다.
 
-- 방향 번호는 0 북, 1 동, 2 남, 3 서이고, 칸의 값은 뚫린 방향의 비트 합이다. 이동 행동(`move:forward` 등)은 `facing` 기준의 상대 방향이다.
+- 방향 번호는 0 북, 1 동, 2 남, 3 서이고, 칸의 값은 뚫린 방향의 비트 합이다. 이동 행동(`move:up` 등)은 지도 기준의 절대 방향이고, `facing`은 마지막으로 움직인 방향으로 1인칭 화면에만 쓴다.
 - 내용물은 층에 들어갈 때 칸마다 정해진다(`contents`). 도망친 몬스터는 깎인 체력으로 그 칸에 남고, 이긴 몬스터는 다시 나오지 않는다.
 
 `tests/scenarios.test.js`는 `tests/helpers.js`의 `dungeonBot`으로 100번 플레이해 승률이 50~95%인지 본다. 몬스터나 아이템 수치를 바꾸면 이 테스트로 난이도를 확인한다.

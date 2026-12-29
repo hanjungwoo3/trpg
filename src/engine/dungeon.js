@@ -7,16 +7,16 @@ import { addItem, addLog, checkHint, healActions, hurt, playerCheck, useItem } f
 
 const CHEST = { stat: 'wits', dc: 12, damage: '1d4' }
 
-/** 바라보는 방향을 기준으로 한 이동. turn을 facing에 더하면 실제 방향이 된다. */
+/** 지도를 기준으로 한 이동. 위쪽이 언제나 북쪽(dir 0)이고, 움직인 쪽을 바라보게 된다. */
 const MOVES = [
-  { id: 'move:forward', turn: 0, label: '↑ 앞으로 간다', name: '앞' },
-  { id: 'move:left', turn: 3, label: '← 왼쪽으로 간다', name: '왼쪽' },
-  { id: 'move:right', turn: 1, label: '→ 오른쪽으로 간다', name: '오른쪽' },
-  { id: 'move:back', turn: 2, label: '↓ 뒤로 간다', name: '뒤' },
+  { id: 'move:up', dir: 0, label: '↑ 위로 간다', name: '위' },
+  { id: 'move:left', dir: 3, label: '← 왼쪽으로 간다', name: '왼쪽' },
+  { id: 'move:right', dir: 1, label: '→ 오른쪽으로 간다', name: '오른쪽' },
+  { id: 'move:down', dir: 2, label: '↓ 아래로 간다', name: '아래' },
 ]
 
 const floorsOf = (scenario, state) => scenario.scenes[state.sceneId].dungeon.floors
-const pathsOf = ({ cells, position, facing }) => MOVES.filter(move => isOpen(cells, position, (facing + move.turn) % 4))
+const pathsOf = ({ cells, position }) => MOVES.filter(move => isOpen(cells, position, move.dir))
 
 export const xpToNext = level => level * 6
 
@@ -56,7 +56,7 @@ export function dungeonAct(scenario, state, actionId, rng) {
   else if (actionId === 'open') openChest(scenario, state, rng)
   else if (actionId.startsWith('use:')) useItem(scenario, state, actionId, rng)
   else {
-    dungeon.facing = (dungeon.facing + MOVES.find(move => move.id === actionId).turn) % 4
+    dungeon.facing = MOVES.find(move => move.id === actionId).dir
     dungeon.previous = dungeon.position
     dungeon.position = neighbor(dungeon.size, dungeon.position, dungeon.facing)
     arrive(scenario, state, rng)

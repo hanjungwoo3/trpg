@@ -40,18 +40,18 @@ test('미로는 모든 칸이 이어지고 벽이 양쪽에서 같다', () => {
   }
 })
 
-test('바라보는 방향을 기준으로 움직인다', () => {
+test('바라보는 방향과 상관없이 지도의 위아래 좌우로 움직인다', () => {
   let state = start()
-  expect(ids(state)).toEqual(['move:right', 'move:back'])
+  expect(ids(state)).toEqual(['move:right', 'move:down'])
   state = act(scenario, state, 'move:right', zero)
   expect(state.dungeon).toMatchObject({ position: 1, facing: 1, visited: [0, 1] })
-  expect(ids(state)).toEqual(['move:right', 'move:back'])
-  expect(act(scenario, state, 'move:right', zero).dungeon).toMatchObject({ position: 3, facing: 2 })
+  expect(ids(state)).toEqual(['move:left', 'move:down'])
+  expect(act(scenario, state, 'move:down', zero).dungeon).toMatchObject({ position: 3, facing: 2 })
 })
 
 test('막다른 골목과 벽을 알려 준다', () => {
-  expect(act(scenario, start(), 'move:right', zero).log.at(-1).text).toBe('길: 오른쪽, 뒤 · 벽: 앞, 왼쪽')
-  expect(act(scenario, start(), 'move:back', zero).log.at(-1).text).toBe('막다른 골목이다. 길은 뒤뿐이다.')
+  expect(act(scenario, start(), 'move:right', zero).log.at(-1).text).toBe('길: 왼쪽, 아래 · 벽: 위, 오른쪽')
+  expect(act(scenario, start(), 'move:down', zero).log.at(-1).text).toBe('막다른 골목이다. 길은 위뿐이다.')
 })
 
 test('몬스터를 이기면 경험치를 얻고, 레벨이 오르면 능력치를 고른다', () => {
@@ -71,7 +71,7 @@ test('도망치면 온 칸으로 돌아가고, 같은 몬스터가 깎인 체력
   const state = act(scenario, fight, 'flee', dice(20, 10))
   expect(state).toMatchObject({ combat: null, dungeon: { position: 0, facing: 3 } })
   expect(state.dungeon.contents[1]).toEqual({ monster: 'rat', hp: 3 })
-  expect(act(scenario, state, 'move:back', zero).combat).toMatchObject({ name: '쥐', hp: 3, maxHp: 12 })
+  expect(act(scenario, state, 'move:right', zero).combat).toMatchObject({ name: '쥐', hp: 3, maxHp: 12 })
 })
 
 test('상자는 함정 판정을 하고 한 번만 열린다', () => {
@@ -102,6 +102,6 @@ test('계단으로 다음 층에 가고, 마지막 층의 수호자를 이기면
 test('이미 가 본 길을 오가면 운명의 주사위 턴이 쌓이지 않는다', () => {
   let state = act(scenario, start(), 'move:right', zero)
   expect(state.fateCharge).toBe(1)
-  state = act(scenario, state, 'move:back', zero)
+  state = act(scenario, state, 'move:left', zero)
   expect(state.fateCharge).toBe(1)
 })
