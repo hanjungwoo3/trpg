@@ -4,14 +4,14 @@ import { randomGift } from '../rules/gifts.js'
 import { randomName } from '../rules/names.js'
 import { findScenario, scenarios } from '../scenarios/index.js'
 import { clearSave, load, save } from '../storage.js'
-import { showDice } from './dice.js'
 import { el } from './dom.js'
 import { animateEntries, logEntry, sheet } from './parts.js'
+import { showStage } from './stage.js'
 
 const ARROWS = { ArrowUp: 'move:forward', ArrowLeft: 'move:left', ArrowRight: 'move:right', ArrowDown: 'move:back' }
 
-/** dice는 주사위 연출 함수. null이면 연출 없이 바로 결과를 그린다(테스트용). */
-export function mountApp(root, { rng = Math.random, dice = showDice } = {}) {
+/** stage는 주사위와 합의 연출 함수. null이면 연출 없이 바로 결과를 그린다(테스트용). */
+export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
   let onKey = null
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return
@@ -125,10 +125,10 @@ export function mountApp(root, { rng = Math.random, dice = showDice } = {}) {
       // 연출 도중에 창을 닫아도 결과가 남도록 먼저 저장한다.
       if (state.ended) clearSave()
       else save(state)
-      const mine = state.log.slice(shown).filter(entry => entry.roll?.mine)
-      if (!dice || !mine.length) return render()
+      const big = state.log.slice(shown).filter(entry => entry.roll?.stage)
+      if (!stage || !big.length) return render()
       actions.inert = true
-      const skip = dice(mine, () => {
+      const skip = stage(big, () => {
         actions.inert = false
         render()
       })
@@ -148,8 +148,8 @@ export function mountApp(root, { rng = Math.random, dice = showDice } = {}) {
       shown = state.log.length
 
       const available = getActions(scenario, state)
-      const buttons = available.map(({ id, label }, i) =>
-        el('button', { onclick: () => choose(id) }, `${i + 1}. ${label}`))
+      const buttons = available.map(({ id, label, disabled }, i) =>
+        el('button', { disabled: !!disabled, onclick: () => choose(id) }, `${i + 1}. ${label}`))
       const fate = getFate(scenario, state)
       if (fate) {
         const reward = state.fatePoints < MAX_FATE_POINTS ? '운명점 +1' : '운명점 가득 참'
@@ -168,10 +168,10 @@ export function mountApp(root, { rng = Math.random, dice = showDice } = {}) {
           return true
         }
         const action = /^[1-9]$/.test(key) ? available[Number(key) - 1] : available.find(({ id }) => id === ARROWS[key])
-        if (action) choose(action.id)
+        if (action && !action.disabled) choose(action.id)
         return !!action || (state.dungeon !== null && key in ARROWS)
       }
-      buttons[0]?.focus({ preventScroll: true })
+      buttons.find(button => !button.disabled)?.focus({ preventScroll: true })
       added[0]?.scrollIntoView({ block: 'start' })
     }
     render()

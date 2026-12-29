@@ -25,6 +25,14 @@ export function validateScenario(scenario) {
     }
   }
 
+  const skills = (enemy, where) => {
+    if (!enemy.skills?.length) errors.push(`${where}: skills가 없음`)
+    for (const { name, base, coin, coins } of enemy.skills ?? [])
+      if (!name || !(base >= 0) || !(coin > 0) || !(coins >= 1)) errors.push(`${where}: 잘못된 스킬 "${name}"`)
+    if (new Set(enemy.skills?.map(skill => skill.coins)).size !== (enemy.skills?.length ?? 0)) errors.push(`${where}: 공격 횟수(coins)가 같은 스킬이 있음`)
+  }
+
+  for (const [id, monster] of Object.entries(scenario.monsters ?? {})) skills(monster, `monsters.${id}`)
   visit(scenario.start, 'start')
   visit(scenario.deathScene, 'deathScene')
   while (queue.length) {
@@ -34,6 +42,7 @@ export function validateScenario(scenario) {
     if ([choices, combat, dungeon, ending].filter(Boolean).length !== 1)
       errors.push(`${id}: choices, combat, dungeon, ending 중 정확히 하나가 필요함`)
     if (combat) {
+      skills(combat.enemy, id)
       outcome(combat.win, `${id}.win`)
       if (combat.flee) outcome(combat.flee, `${id}.flee`)
     }

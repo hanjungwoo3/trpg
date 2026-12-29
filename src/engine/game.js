@@ -1,16 +1,16 @@
 import { josa } from '../josa.js'
 import { rollCheck } from '../rules/check.js'
 import { STATS, maxHpFor } from '../rules/character.js'
-import { enemyAttack, playerAttack } from '../rules/combat.js'
 import { rollDice, rollDie } from '../rules/dice.js'
+import { combatActions, combatTurn, startCombat } from './combat.js'
 import { dungeonAct, dungeonActions, enterFloor, fleeDungeonFight, winDungeonFight } from './dungeon.js'
-import { addItem, addLog, checkHint, heal, healActions, hurt, logCheck, playerCheck, removeItem, startCombat, useItem } from './state.js'
+import { addItem, addLog, checkHint, heal, hurt, playerCheck, removeItem } from './state.js'
 
 /**
  * 게임 진행. 내보내는 함수는 받은 state를 바꾸지 않고 새 state를 돌려준다.
  * state는 그대로 JSON으로 저장되므로 함수나 클래스 인스턴스를 넣지 않는다.
  */
-export const STATE_VERSION = 7
+export const STATE_VERSION = 9
 /** 직접 행동을 이만큼 해야 운명의 주사위를 한 번 쓸 수 있다. */
 export const FATE_COST = 3
 export const MAX_FATE_POINTS = 3
@@ -30,7 +30,9 @@ export function newGame(scenario, character, gift, rng = Math.random) {
     fateCharge: 0,
     curse: null,
     gift: gift ? { name: gift.name, text: gift.text, bad: !!gift.bad, stats: { ...gift.stats } } : null,
+    sanity: 0,
     combat: null,
+    cooldowns: {},
     dungeon: null,
     ended: false,
     log: [],
@@ -64,12 +66,7 @@ function raiseStat(character, key, amount) {
 export function getActions(scenario, state) {
   if (state.ended) return []
   const scene = scenario.scenes[state.sceneId]
-  if (state.combat) {
-    const { attackLabel, flee } = scene.combat ?? { flee: state.combat.flee && { dc: state.combat.flee } }
-    const actions = [{ id: 'attack', label: `${attackLabel ?? '공격한다'} [명중 판정: ${state.combat.defense} 이상 성공]` }, ...healActions(scenario, state)]
-    if (flee) actions.push({ id: 'flee', label: `도망친다${checkHint('agility', flee.dc)}` })
-    return actions
-  }
+  if (state.combat) return combatActions(scenario, state, fleeOf(scene, state.combat))
   if (state.levelUps)
     return Object.entries(STATS).map(([key, label]) => ({ id: `level:${key}`, label: `${josa(label, '을', '를')} 1 올린다` }))
   if (state.dungeon) return dungeonActions(scenario, state)
@@ -78,6 +75,12 @@ export function getActions(scenario, state) {
     const check = choice.check ? checkHint(choice.check.stat, choice.check.dc) : ''
     return [{ id: `choice:${index}`, label: choice.label + check }]
   })
+}
+
+/** 도주 목표치. 정해진 전투 장면은 장면에, 던전의 몬스터는 몬스터에 적혀 있다. 없으면 도망칠 수 없다. */
+function fleeOf(scene, enemy) {
+  if (scene.combat) return scene.combat.flee
+  return enemy.flee && { dc: enemy.flee }
 }
 
 /** 플레이어가 직접 고른 행동. 운명의 주사위를 쓸 턴이 1 쌓인다. */
@@ -96,11 +99,11 @@ function isIdle(previous, state) {
 
 function perform(scenario, previous, actionId, rng) {
   const action = getActions(scenario, previous).find(a => a.id === actionId)
-  if (!action) throw new Error(`지금 할 수 없는 행동: ${actionId}`)
+  if (!action || action.disabled) throw new Error(`지금 할 수 없는 행동: ${actionId}`)
   const state = structuredClone(previous)
-  addLog(state, 'action', action.label)
+  addLog(state, 'action', action.label.replace(/ 합 승률.*/, ''))
 
-  if (state.combat) combatTurn(scenario, state, actionId, rng)
+  if (state.combat) takeCombatTurn(scenario, state, actionId, rng)
   else if (state.levelUps) {
     state.levelUps--
     raiseStat(state.character, actionId.slice('level:'.length), 1)
@@ -134,7 +137,7 @@ export function actByFate(scenario, previous, rng = Math.random) {
   const die = rollDie(sides, rng)
   const state = structuredClone(previous)
   state.fateCharge = 0
-  addLog(state, 'roll', `운명의 주사위: d${sides}(${die}) → ${die}번 선택`, { die, fate: true, mine: true })
+  addLog(state, 'roll', `운명의 주사위: d${sides}(${die}) → ${die}번 선택`, { kind: 'die', die, fate: true, stage: true })
   if (state.fatePoints < MAX_FATE_POINTS) {
     state.fatePoints++
     addLog(state, 'system', `운명점 +1 (${state.fatePoints}/${MAX_FATE_POINTS})`)
@@ -174,7 +177,7 @@ function enterScene(scenario, state, sceneId, rng) {
   state.combat = null
   state.dungeon = null
   addLog(state, 'text', scene.text)
-  if (scene.combat) startCombat(state, scene.combat.enemy)
+  if (scene.combat) startCombat(state, scene.combat.enemy, rng)
   if (scene.dungeon) enterFloor(scenario, state, 0, rng)
   if (scene.ending) {
     state.ended = true
@@ -186,37 +189,17 @@ function die(scenario, state, rng) {
   enterScene(scenario, state, scenario.deathScene, rng)
 }
 
-function combatTurn(scenario, state, actionId, rng) {
-  const { character, combat: enemy } = state
-  const fixed = scenario.scenes[state.sceneId].combat
-  const equipped = bonus => character.items.reduce((sum, id) => sum + (scenario.items[id][bonus] ?? 0), 0)
-
-  if (actionId === 'attack') {
-    let damage
-    playerCheck(state, '공격', penalty => {
-      const result = playerAttack(character, enemy, rng, { penalty, weapon: equipped('weapon') })
-      damage = result.damage
-      return result.check
-    })
-    if (damage) {
-      enemy.hp = Math.max(0, enemy.hp - damage)
-      addLog(state, 'system', `${enemy.name}에게 피해 ${damage} (${enemy.hp}/${enemy.maxHp})`)
-    }
-    if (enemy.hp === 0) {
-      const outcome = fixed ? fixed.win : winDungeonFight(scenario, state)
-      if (outcome) resolve(scenario, state, outcome, rng)
-      return
-    }
-  } else if (actionId === 'flee') {
-    const dc = fixed ? fixed.flee.dc : enemy.flee
-    const check = playerCheck(state, '도주', penalty => rollCheck(character.stats.agility - penalty, dc, rng))
-    if (check.success) return fixed ? resolve(scenario, state, fixed.flee, rng) : fleeDungeonFight(state)
-  } else {
-    useItem(scenario, state, actionId, rng)
+function takeCombatTurn(scenario, state, actionId, rng) {
+  const scene = scenario.scenes[state.sceneId]
+  const result = combatTurn(scenario, state, actionId, fleeOf(scene, state.combat)?.dc, rng)
+  if (state.character.hp === 0) return die(scenario, state, rng)
+  if (result) state.sanity = Math.trunc(state.sanity / 2) // 싸움이 끝나면 마음이 가라앉는다.
+  if (result === 'won') {
+    const outcome = scene.combat ? scene.combat.win : winDungeonFight(scenario, state)
+    if (outcome) resolve(scenario, state, outcome, rng)
   }
-
-  const { check, damage } = enemyAttack(enemy, character, rng, equipped('armor'))
-  logCheck(state, `${enemy.name}의 공격`, check)
-  if (damage) hurt(state, damage)
-  if (character.hp === 0) die(scenario, state, rng)
+  if (result === 'fled') {
+    if (scene.combat) resolve(scenario, state, scene.combat.flee, rng)
+    else fleeDungeonFight(state)
+  }
 }

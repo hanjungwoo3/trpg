@@ -22,7 +22,7 @@ export function validateCharacter({ name, stats }) {
   return null
 }
 
-export const maxHpFor = stats => 14 + stats.might * 2
+export const maxHpFor = stats => 26 + stats.might * 2
 
 export function createCharacter({ name, stats }) {
   const error = validateCharacter({ name, stats })

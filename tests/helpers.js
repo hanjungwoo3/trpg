@@ -10,6 +10,13 @@ export function dice(...pairs) {
   }
 }
 
+/** 코인 던지기용 rng. 'HT'처럼 앞면 H와 뒷면 T를 차례로 내고, 숫자 쌍은 dice와 같다. */
+export function coins(faces, ...pairs) {
+  const values = [...faces].map(face => (face === 'H' ? 0 : 0.99))
+  const rest = dice(...pairs)
+  return () => (values.length ? values.shift() : rest())
+}
+
 /** 시드가 같으면 같은 순서로 나오는 난수(mulberry32). */
 export function seeded(seed) {
   return () => {
@@ -25,8 +32,8 @@ export function dungeonBot(actions, state) {
   const has = prefix => actions.find(action => action.id.startsWith(prefix))?.id
   const { hp, maxHp } = state.character
   if (hp <= maxHp * 0.4 && has('use:')) return has('use:')
-  if (state.combat) return 'attack'
-  if (state.levelUps) return state.level % 2 ? 'level:agility' : 'level:might'
+  if (state.combat) return actions.filter(a => a.odds !== undefined && !a.disabled).sort((a, b) => b.odds - a.odds)[0].id
+  if (state.levelUps) return ['level:might', 'level:agility', 'level:wits'][state.level % 3]
   if (has('open')) return 'open'
   return (
     toward(state.dungeon, index => !state.dungeon.visited.includes(index)) ??

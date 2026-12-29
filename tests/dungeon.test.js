@@ -2,9 +2,9 @@ import { expect, test } from 'vitest'
 import { act, getActions, newGame } from '../src/engine/game.js'
 import { createCharacter } from '../src/rules/character.js'
 import { distances, generateMaze, isOpen, neighbor } from '../src/rules/maze.js'
-import { dice, seeded } from './helpers.js'
+import { coins, dice, seeded } from './helpers.js'
 
-const monster = { name: '쥐', face: '(rat)', text: '찍', hp: 5, attack: 0, defense: 10, damage: '1d4', xp: 6, flee: 10 }
+const monster = { name: '쥐', face: '(rat)', text: '찍', hp: 12, defense: 10, skills: [{ name: '갉기', base: 3, coin: 2, coins: 1 }], xp: 6, flee: 10 }
 const floor = { name: '층', text: 't', size: 2, monsters: ['rat'], monsterCount: 0, chests: [], flavor: ['f'] }
 const scenario = {
   id: 'd', title: 'd', start: 'maze', deathScene: 'dead',
@@ -56,13 +56,13 @@ test('막다른 골목과 벽을 알려 준다', () => {
 
 test('몬스터를 이기면 경험치를 얻고, 레벨이 오르면 능력치를 고른다', () => {
   let state = act(scenario, start({ contents: [null, { monster: 'rat' }, null, null] }), 'move:right', zero)
-  expect(state.combat).toMatchObject({ name: '쥐', hp: 5 })
-  state = act(scenario, state, 'attack', dice(20, 10, 6, 6))
-  expect(state).toMatchObject({ combat: null, level: 2, levelUps: 1, character: { maxHp: 21 } })
+  expect(state.combat).toMatchObject({ name: '쥐', hp: 12 })
+  state = act(scenario, state, 'skill:slash', coins('HHT' + 'HH', 6, 1, 6, 1))
+  expect(state).toMatchObject({ combat: null, level: 2, levelUps: 1, character: { maxHp: 35 } })
   expect(state.dungeon.contents[1]).toBeNull()
   expect(ids(state)).toEqual(['level:might', 'level:agility', 'level:wits'])
   state = act(scenario, state, 'level:might')
-  expect(state).toMatchObject({ levelUps: 0, character: { maxHp: 23, stats: { might: 3 } } })
+  expect(state).toMatchObject({ levelUps: 0, character: { maxHp: 37, stats: { might: 3 } } })
 })
 
 test('도망치면 온 칸으로 돌아가고, 같은 몬스터가 깎인 체력으로 기다린다', () => {
@@ -71,22 +71,24 @@ test('도망치면 온 칸으로 돌아가고, 같은 몬스터가 깎인 체력
   const state = act(scenario, fight, 'flee', dice(20, 10))
   expect(state).toMatchObject({ combat: null, dungeon: { position: 0, facing: 3 } })
   expect(state.dungeon.contents[1]).toEqual({ monster: 'rat', hp: 3 })
-  expect(act(scenario, state, 'move:back', zero).combat).toMatchObject({ name: '쥐', hp: 3, maxHp: 5 })
+  expect(act(scenario, state, 'move:back', zero).combat).toMatchObject({ name: '쥐', hp: 3, maxHp: 12 })
 })
 
 test('상자는 함정 판정을 하고 한 번만 열린다', () => {
   const at = () => act(scenario, start({ contents: [null, { chest: 'sword' }, null, null] }), 'move:right', zero)
   const good = act(scenario, at(), 'open', dice(20, 10))
-  expect(good.character).toMatchObject({ hp: 18, items: ['sword'] })
+  expect(good.character).toMatchObject({ hp: 30, items: ['sword'] })
   expect(ids(good)).not.toContain('open')
-  expect(act(scenario, at(), 'open', dice(20, 9, 4, 3)).character).toMatchObject({ hp: 15, items: ['sword'] })
+  expect(act(scenario, at(), 'open', dice(20, 9, 4, 3)).character).toMatchObject({ hp: 27, items: ['sword'] })
 })
 
 test('검은 피해를, 방패는 방어를 올린다', () => {
   const foe = { monster: 'rat' }
   const armed = act(scenario, start({ contents: [null, foe, null, null], items: ['sword', 'shield'] }), 'move:right', zero)
-  expect(act(scenario, armed, 'attack', dice(20, 10, 6, 1)).combat).toBeNull()
-  expect(act(scenario, armed, 'attack', dice(20, 2, 20, 13)).character.hp).toBe(18)
+  // 2연타 (2 + d6(1) + 검 2) × 2 = 10, 추가 공격은 빗나감
+  expect(act(scenario, armed, 'skill:slash', coins('HHT' + 'TT', 6, 1, 6, 1, 20, 2)).combat.hp).toBe(2)
+  // 합 패배, 적 공격 앞 5 - 방패 2 = 3
+  expect(act(scenario, armed, 'skill:gamble', coins('TH' + 'H')).character.hp).toBe(27)
 })
 
 test('계단으로 다음 층에 가고, 마지막 층의 수호자를 이기면 승리한다', () => {
@@ -94,7 +96,7 @@ test('계단으로 다음 층에 가고, 마지막 층의 수호자를 이기면
   expect(next.dungeon.floor).toBe(1)
   expect(next.dungeon.contents[next.dungeon.stairs]).toEqual({ monster: 'rat' })
   const boss = act(scenario, start({ floorIndex: 1, stairs: 1, contents: [null, { monster: 'rat' }, null, null] }), 'move:right', zero)
-  expect(act(scenario, boss, 'attack', dice(20, 10, 6, 6))).toMatchObject({ sceneId: 'won', ended: true })
+  expect(act(scenario, boss, 'skill:slash', coins('HHT' + 'HH', 6, 1, 6, 1))).toMatchObject({ sceneId: 'won', ended: true })
 })
 
 test('이미 가 본 길을 오가면 운명의 주사위 턴이 쌓이지 않는다', () => {

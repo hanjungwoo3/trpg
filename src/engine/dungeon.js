@@ -2,7 +2,8 @@ import { josa } from '../josa.js'
 import { rollCheck } from '../rules/check.js'
 import { rollDice } from '../rules/dice.js'
 import { distances, generateMaze, isDeadEnd, isOpen, neighbor, shuffle } from '../rules/maze.js'
-import { addItem, addLog, checkHint, healActions, hurt, playerCheck, startCombat, useItem } from './state.js'
+import { startCombat } from './combat.js'
+import { addItem, addLog, checkHint, healActions, hurt, playerCheck, useItem } from './state.js'
 
 const CHEST = { stat: 'wits', dc: 12, damage: '1d4' }
 
@@ -70,7 +71,7 @@ function arrive(scenario, state, rng) {
   if (content?.monster) {
     const { text, ...monster } = scenario.monsters[content.monster]
     addLog(state, 'text', text)
-    startCombat(state, monster)
+    startCombat(state, monster, rng)
     if (content.hp) {
       state.combat.hp = content.hp
       addLog(state, 'system', `아까 그 녀석이다! 아직 지쳐 있다. (체력 ${content.hp}/${monster.hp})`)
@@ -141,8 +142,8 @@ function gainXp(state, amount) {
     state.xp -= xpToNext(state.level)
     state.level++
     state.levelUps++
-    character.maxHp += 3
+    character.maxHp += 5
     character.hp = Math.min(character.maxHp, character.hp + Math.ceil(character.maxHp / 2))
-    addLog(state, 'gift', `레벨 업! 레벨 ${state.level} (최대 체력 +3, 체력 절반 회복)`)
+    addLog(state, 'gift', `레벨 업! 레벨 ${state.level} (최대 체력 +5, 체력 절반 회복)`)
   }
 }

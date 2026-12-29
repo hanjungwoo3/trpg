@@ -5,8 +5,8 @@ import { createCharacter } from '../src/rules/character.js'
 import { findScenario } from '../src/scenarios/index.js'
 import { load } from '../src/storage.js'
 import { mountApp } from '../src/ui/app.js'
-import { showDice } from '../src/ui/dice.js'
 import { dungeonMap, dungeonView, sheet as drawSheet } from '../src/ui/parts.js'
+import { showStage } from '../src/ui/stage.js'
 import { dungeonBot, seeded } from './helpers.js'
 
 const scenario = findScenario('dungeon')
@@ -22,7 +22,7 @@ beforeEach(() => {
   localStorage.clear()
   root = document.createElement('main')
   document.body.replaceChildren(root)
-  mountApp(root, { rng: seeded(7), dice: null })
+  mountApp(root, { rng: seeded(7), stage: null })
 })
 
 function typeName(name) {
@@ -138,22 +138,24 @@ test('판정이 있는 행동은 큰 주사위를 보여 준 뒤 결과를 그�
   expect(root.querySelectorAll('.log > *')).toHaveLength(load().log.length)
 })
 
-test('큰 주사위는 굴린 순서대로 결과를 보여 주고 끝난다', () => {
+test('합 연출은 코인을 하나씩 뒤집고, 낮은 쪽 코인을 깨뜨린 뒤 끝난다', async () => {
   vi.useFakeTimers()
   const done = vi.fn()
-  showDice([
-    { text: '공격: d20(3) + 2 = 5 / 목표 9 → 실패', roll: { die: 3, success: false } },
-    { text: '공격: d20(15) + 2 = 17 / 목표 9 → 성공', roll: { die: 15, success: true } },
-  ], done)
-  const card = document.querySelector('.dice-card')
-  expect(card.textContent).not.toContain('실패')
-  vi.advanceTimersByTime(800)
-  expect(card.querySelector('.d20').textContent).toBe('3')
-  expect(card.textContent).toContain('실패')
-  vi.advanceTimersByTime(1550)
-  expect(card.querySelector('.d20').textContent).toBe('15')
+  showStage([{ text: '합', roll: {
+    kind: 'clash', success: true, names: ['베기', '갉기'], bases: [4, 3], coins: [4, 2],
+    rounds: [{ player: [true, false], enemy: [true], powers: [8, 5], loser: 'enemy' }],
+  } }, { text: '베기', roll: { kind: 'strike', success: true, name: '베기', hits: [{ heads: true, damage: 8 }, { heads: true, damage: 7 }], damage: 15 } }], done)
+  const powers = () => [...document.querySelectorAll('.power')].map(node => node.textContent)
+  expect(powers()).toEqual(['4', '3'])
+  await vi.advanceTimersByTimeAsync(150)
+  expect(powers()).toEqual(['8', '5'])
+  expect(document.querySelectorAll('.coin.heads, .coin.tails')).toHaveLength(2)
+  await vi.advanceTimersByTimeAsync(270)
+  expect(document.querySelectorAll('.fighter.enemy .coin.broken')).toHaveLength(1)
+  await vi.advanceTimersByTimeAsync(1500)
+  expect(document.querySelector('.dice-card').textContent).toContain('피해 15')
   expect(done).not.toHaveBeenCalled()
-  vi.advanceTimersByTime(800)
+  await vi.advanceTimersByTimeAsync(1000)
   expect(done).toHaveBeenCalledOnce()
   expect(document.querySelector('.dice-stage')).toBeNull()
   vi.useRealTimers()
@@ -179,8 +181,8 @@ test('1인칭 화면은 벽, 옆길, 앞쪽의 몬스터를 그린다', () => {
   // 동쪽: 왼쪽은 벽, 오른쪽은 옆길. 한 칸 앞에 슬라임이 있고 그 뒤가 벽이다.
   expect(kinds(view)).toEqual(['wall side', 'wall opening', 'wall side', 'wall opening', 'wall front', 'thing'])
   expect(view.querySelector('.thing img').getAttribute('src')).toBeTruthy()
-  dungeon.contents[1] = { monster: 'ghost' }
-  const noPicture = { ...scenario, monsters: { ghost: { face: '(ghost)' } } }
+  dungeon.contents[1] = { monster: 'nopicture' }
+  const noPicture = { ...scenario, monsters: { nopicture: { face: '(ghost)' } } }
   expect(dungeonView(noPicture, { dungeon, combat: null }).querySelector('.thing').textContent).toBe('(ghost)')
   expect(view.getAttribute('aria-label')).toBe('1칸 앞이 벽')
   expect(kinds(dungeonView(scenario, { dungeon: { ...dungeon, facing: 0 }, combat: null }))).toEqual(['wall side', 'wall opening', 'wall front'])
@@ -189,7 +191,7 @@ test('1인칭 화면은 벽, 옆길, 앞쪽의 몬스터를 그린다', () => {
 test('모든 몬스터에 그림이 있다', () => {
   for (const [id, { name }] of Object.entries(scenario.monsters)) {
     const dungeon = { size: 1, cells: [0], contents: [{ monster: id }], stairs: 0, position: 0, facing: 0, visited: [0] }
-    expect(dungeonView(scenario, { dungeon, combat: { name } }).querySelector('.foe img'), id).not.toBeNull()
+    expect(dungeonView(scenario, { dungeon, combat: { name, skills: [] } }).querySelector('.foe img'), id).not.toBeNull()
   }
 })
 
@@ -202,14 +204,14 @@ test('상태창에 체력, 아이템 개수와 효과, 선물로 바뀐 능력�
     node.append(...drawSheet(scenario, state))
     return node
   }
-  const boxes = gift => [...draw(gift).querySelectorAll('.stat-box')].map(box => box.textContent)
+  const boxes = gift => [...draw(gift).querySelectorAll('.stat-box')].map(box => box.textContent.replace(box.querySelector('.perk').textContent, ''))
   expect(boxes()).toEqual(['힘 2', '민첩 2', '지혜 2'])
   expect(boxes({ name: 'x', text: 'x', stats: { wits: 1 } })).toEqual(['힘 2', '민첩 2', '지혜 3 ▲1'])
   expect(boxes({ name: 'x', text: 'x', stats: { might: -1 } })).toEqual(['힘 1 ▼1', '민첩 2', '지혜 2'])
   expect(draw().textContent).toContain('아직 없음')
   const text = draw(undefined, ['potion', 'potion', 'sword']).textContent
-  expect(text).toContain('체력 18/18')
-  expect(text).toContain('딸기 물약 ×2 회복 2d4+4')
+  expect(text).toContain('체력 30/30')
+  expect(text).toContain('딸기 물약 ×2 회복 4d4+6')
   expect(text).toContain('반짝이는 검 피해 +2')
 })
 

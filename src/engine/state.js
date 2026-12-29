@@ -10,17 +10,23 @@ export function addLog(state, type, text, roll) {
   state.log.push(roll ? { type, text, roll } : { type, text })
 }
 
-/** mine은 플레이어가 굴린 주사위라는 표시. 화면이 크게 보여 준다. */
-export function logCheck(state, label, { roll, modifier, total, dc, success, critical }, mine = false) {
+/** stage는 화면 가운데에 크게 보여 줄 기록이라는 표시. */
+export function logCheck(state, label, { roll, modifier, total, dc, success, critical }, stage = false) {
   const verdict = success ? '성공' : '실패'
   const sign = modifier < 0 ? '-' : '+'
-  addLog(state, 'roll', `${label}: d20(${roll}) ${sign} ${Math.abs(modifier)} = ${total} / 목표 ${dc} → ${verdict}`, { die: roll, success, critical, mine })
+  addLog(state, 'roll', `${label}: d20(${roll}) ${sign} ${Math.abs(modifier)} = ${total} / 목표 ${dc} → ${verdict}`, { kind: 'die', die: roll, success, critical, stage })
+}
+
+/** 저주의 벌점을 돌려주고 남은 횟수를 하나 줄인다. */
+export function takePenalty(state) {
+  const penalty = state.curse?.penalty ?? 0
+  if (state.curse && --state.curse.checks === 0) state.curse = null
+  return penalty
 }
 
 /** 플레이어의 판정. 실패했을 때 운명점이 있으면 1점을 써서 한 번만 다시 굴린다. 다시 굴려도 저주는 1번만 줄어든다. */
 export function playerCheck(state, label, roll) {
-  const penalty = state.curse?.penalty ?? 0
-  if (state.curse && --state.curse.checks === 0) state.curse = null
+  const penalty = takePenalty(state)
   const check = roll(penalty)
   logCheck(state, label, check, true)
   if (check.success || !state.fatePoints) return check
@@ -51,11 +57,6 @@ export function addItem(scenario, state, itemId) {
 export function removeItem(state, itemId) {
   const index = state.character.items.indexOf(itemId)
   if (index >= 0) state.character.items.splice(index, 1)
-}
-
-export function startCombat(state, enemy) {
-  state.combat = { ...enemy, maxHp: enemy.hp }
-  addLog(state, 'system', `전투 시작: ${enemy.name} (체력 ${enemy.hp})`)
 }
 
 /** 회복 아이템을 쓰는 행동 목록. id는 use:아이템 */

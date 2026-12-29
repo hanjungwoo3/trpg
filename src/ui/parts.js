@@ -1,5 +1,7 @@
 import { josa } from '../josa.js'
 import { MAX_FATE_POINTS } from '../engine/game.js'
+import { describeSkill } from '../engine/combat.js'
+import { SANITY_MAX, agilityBonus, damageDie, followUps, headsChance } from '../rules/skills.js'
 import { xpToNext } from '../engine/dungeon.js'
 import { isDeadEnd, isOpen, neighbor } from '../rules/maze.js'
 import { STATS } from '../rules/character.js'
@@ -10,6 +12,17 @@ function hpBar(label, hp, maxHp) {
   fill.style.width = `${(hp / maxHp) * 100}%`
   return el('div', { className: hp / maxHp <= 0.3 ? 'hp low' : 'hp' },
     el('span', { className: 'hp-text' }, `${label} ${hp}/${maxHp}`),
+    el('div', { className: 'bar', 'aria-hidden': 'true' }, fill))
+}
+
+/** 정신력 막대. 가운데가 0이고 왼쪽은 -100, 오른쪽은 100이다. */
+function sanityBar(sanity, chance) {
+  const fill = el('span', { className: 'fill' })
+  const width = Math.abs(sanity) / SANITY_MAX * 50
+  fill.style.width = `${width}%`
+  fill.style.marginLeft = `${sanity < 0 ? 50 - width : 50}%`
+  return el('div', { className: sanity < 0 ? 'sanity shaken' : 'sanity' },
+    el('span', { className: 'hp-text' }, `정신력 ${sanity} `, el('small', {}, `앞면 ${Math.round(chance * 100)}%`)),
     el('div', { className: 'bar', 'aria-hidden': 'true' }, fill))
 }
 
@@ -32,10 +45,10 @@ function statChange(amount) {
   return el('small', { className: amount > 0 ? 'up' : 'down' }, ` ${amount > 0 ? '▲' : '▼'}${Math.abs(amount)}`)
 }
 
-/** 몬스터 id → 그림 주소. src/assets/monsters/에 id와 같은 이름의 svg를 넣으면 쓰인다. */
+/** 몬스터 id → 그림 주소. src/assets/monsters/에 id와 같은 이름의 webp를 넣으면 쓰인다. */
 const PICTURES = Object.fromEntries(
-  Object.entries(import.meta.glob('../assets/monsters/*.svg', { eager: true, query: '?url', import: 'default' }))
-    .map(([path, url]) => [path.split('/').at(-1).replace('.svg', ''), url]))
+  Object.entries(import.meta.glob('../assets/monsters/*.webp', { eager: true, query: '?url', import: 'default' }))
+    .map(([path, url]) => [path.split('/').at(-1).replace('.webp', ''), url]))
 
 /** 1인칭 화면 속 몬스터. 그림이 없으면 글자 얼굴로 그린다. scale은 가까울수록 1에 가깝다. */
 function monsterFigure(scenario, id, scale) {
@@ -120,23 +133,31 @@ export function dungeonMap({ size, cells, contents, stairs, position, facing, vi
 }
 
 /** 상태창에 들어갈 요소 목록. 전투 중이면 적의 상태도 붙는다. */
-export function sheet(scenario, { character, combat, dungeon, level, xp, fatePoints, curse, gift }) {
+export function sheet(scenario, { character, combat, dungeon, level, xp, fatePoints, curse, gift, sanity }) {
   const { name, stats, hp, maxHp, items } = character
+  const perks = {
+    might: `한 대에 d${damageDie(stats.might)}`,
+    agility: `앞면 +${Math.round(agilityBonus(stats.agility) * 100)}%`,
+    wits: `추가 공격 ${followUps(stats.wits)}회`,
+  }
   const parts = [
     el('h2', {}, el('small', {}, `상태창 · 레벨 ${level} (경험치 ${xp}/${xpToNext(level)}) `), name),
     hpBar('♥ 체력', hp, maxHp),
+    sanityBar(sanity, headsChance(sanity, agilityBonus(stats.agility, curse?.penalty))),
     el('div', { className: 'stats' }, ...Object.entries(STATS).map(([key, label]) =>
-      el('div', { className: 'stat-box' }, el('span', {}, label), ' ', el('strong', {}, String(stats[key])), statChange(gift?.stats[key])))),
+      el('div', { className: 'stat-box' }, el('span', {}, label), ' ', el('strong', {}, String(stats[key])), statChange(gift?.stats[key]),
+        el('small', { className: 'perk' }, perks[key])))),
     el('div', { className: 'bag' }, el('strong', {}, '소지품'), itemList(scenario, items, gift)),
   ]
-  parts.push(el('p', { className: 'fate-points', title: '내 판정이 실패하면 1점을 써서 자동으로 다시 굴립니다.' },
+  parts.push(el('p', { className: 'fate-points', title: '합에서 지면 코인 하나를 되살리고, 판정에 실패하면 다시 굴립니다. 자동으로 1점을 씁니다.' },
     el('strong', {}, '운명점 '),
     el('span', { role: 'img', 'aria-label': `${MAX_FATE_POINTS}점 중 ${fatePoints}점` },
       '◆'.repeat(fatePoints) + '◇'.repeat(MAX_FATE_POINTS - fatePoints)),
-    el('small', {}, ' 실패 시 다시 굴림')))
+    el('small', {}, ' 합 패배·판정 실패를 만회')))
   if (curse)
     parts.push(el('p', { className: 'curse' }, `불운: 내 판정 -${curse.penalty} (남은 ${curse.checks}번)`))
-  const enemy = combat && el('div', { className: 'enemy' }, el('h2', {}, combat.name), hpBar('적 체력', combat.hp, combat.maxHp))
+  const enemy = combat && el('div', { className: 'enemy' }, el('h2', {}, combat.name), hpBar('적 체력', combat.hp, combat.maxHp), sanityBar(combat.sanity, headsChance(combat.sanity)),
+    el('p', { className: 'intent' }, el('strong', {}, `준비: ${combat.skills[combat.next].name} `), describeSkill(combat.skills[combat.next])))
   if (dungeon)
     parts.push(el('div', { className: 'explore' }, dungeonView(scenario, { dungeon, combat }),
       el('div', { className: 'side' }, enemy ?? '', dungeonMap(dungeon))))
@@ -150,16 +171,17 @@ export const rollOutcome = roll =>
 export function logEntry({ type, text, roll }) {
   if (type === 'action') return el('p', { className: type }, `> ${text}`)
   if (!roll) return el('p', { className: type }, text)
-  return el('div', { className: `roll ${rollOutcome(roll)}${roll.mine ? ' mine' : ''}` },
-    el('span', { className: 'd20', 'aria-hidden': 'true' }, String(roll.die)), el('p', {}, text))
+  const badge = roll.kind === 'clash' ? '合' : roll.kind === 'strike' ? String(roll.damage) : String(roll.die)
+  return el('div', { className: `roll ${rollOutcome(roll)}${roll.stage ? ' staged' : ''}` },
+    el('span', { className: 'd20', 'aria-hidden': 'true' }, badge), el('p', {}, text))
 }
 
-/** 새 기록을 차례로 보여 준다. 적의 주사위가 구르는 동안 그 뒤의 기록은 기다린다. 내 주사위는 이미 크게 보여 줬다. */
+/** 새 기록을 차례로 보여 준다. 가운데에 크게 보여 준 판정(staged)은 기다리지 않는다. */
 export function animateEntries(entries) {
   let delay = 0
   for (const entry of entries) {
     entry.style.setProperty('--delay', `${delay}ms`)
     entry.classList.add('new')
-    if (entry.classList.contains('roll') && !entry.classList.contains('mine')) delay += 700
+    if (entry.classList.contains('roll') && !entry.classList.contains('staged')) delay += 700
   }
 }

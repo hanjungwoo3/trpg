@@ -4,19 +4,106 @@
   "start": "maze",
   "deathScene": "rescued",
   "items": {
-    "potion": { "name": "딸기 물약", "heal": "2d4+4" },
+    "potion": { "name": "딸기 물약", "heal": "4d4+6" },
     "sword": { "name": "반짝이는 검", "weapon": 2 },
     "shield": { "name": "냄비 뚜껑 방패", "armor": 1 },
     "armor": { "name": "비늘 갑옷", "armor": 2 }
   },
   "monsters": {
-    "slime": { "name": "통통 슬라임", "face": "( o_o )", "text": "물컹! 젤리 같은 슬라임이 통통 튀며 길을 막는다.", "hp": 6, "attack": 1, "defense": 9, "damage": "1d4", "xp": 2, "flee": 9 },
-    "bat": { "name": "졸린 박쥐", "face": "^v(-_-)v^", "text": "천장에서 자던 박쥐가 떨어지더니 잠투정을 부린다.", "hp": 4, "attack": 3, "defense": 12, "damage": "1d3", "xp": 2, "flee": 12 },
-    "goblin": { "name": "딱지 치는 고블린", "face": "<( >_< )>", "text": "고블린이 벌떡 일어난다. \"통행료를 내든지, 한판 붙든지!\"", "hp": 9, "attack": 2, "defense": 11, "damage": "1d6", "xp": 3, "flee": 11 },
-    "skeleton": { "name": "달그락 해골 병사", "face": "[ x_x ]/", "text": "뼈 무더기가 달그락거리며 일어선다. 머리는 조금 뒤에 따라 올라온다.", "hp": 12, "attack": 3, "defense": 12, "damage": "1d6", "xp": 4, "flee": 10 },
-    "mushroom": { "name": "재채기 버섯", "face": "(~ *o* ~)", "text": "커다란 버섯이 코를 훌쩍인다. 에, 에, 에취!", "hp": 14, "attack": 3, "defense": 10, "damage": "1d8", "xp": 4, "flee": 9 },
-    "golem": { "name": "이끼 골렘", "face": "[# =_= #]", "text": "벽인 줄 알았던 바위가 기지개를 켠다. 이끼 골렘이다!", "hp": 20, "attack": 6, "defense": 13, "damage": "1d8", "xp": 6, "flee": 9 },
-    "dragon": { "name": "꼬마 용 파삭이", "face": "~<( OwO )>~", "text": "보물 더미 위에서 꼬마 용이 하품하자 불꽃이 퐁 튀어나온다. \"드디어 놀아 줄 사람이 왔다! 진심으로 덤벼!\"", "hp": 55, "attack": 8, "defense": 15, "damage": "2d6", "xp": 0 }
+    "slime": { "name": "통통 슬라임", "face": "( o_o )", "text": "물컹! 젤리 같은 슬라임이 통통 튀며 길을 막는다.", "hp": 21, "defense": 9, "xp": 2, "flee": 9,
+      "skills": [
+        { "name": "통통 박치기", "base": 2, "coin": 2, "coins": 2 },
+        { "name": "젤리 튀기기", "base": 3, "coin": 2, "coins": 1 }
+      ] },
+    "bat": { "name": "졸린 박쥐", "face": "^v(-_-)v^", "text": "천장에서 자던 박쥐가 떨어지더니 잠투정을 부린다.", "hp": 15, "defense": 12, "xp": 2, "flee": 12,
+      "skills": [
+        { "name": "잠꼬대 날갯짓", "base": 1, "coin": 2, "coins": 3 },
+        { "name": "초음파 하품", "base": 2, "coin": 4, "coins": 1 }
+      ] },
+    "goblin": { "name": "딱지 치는 고블린", "face": "<( >_< )>", "text": "고블린이 벌떡 일어난다. \"통행료를 내든지, 한판 붙든지!\"", "hp": 27, "defense": 11, "xp": 3, "flee": 11,
+      "skills": [
+        { "name": "몽둥이 휘두르기", "base": 3, "coin": 3, "coins": 2 },
+        { "name": "딱지 던지기", "base": 2, "coin": 2, "coins": 3 }
+      ] },
+    "skeleton": { "name": "달그락 해골 병사", "face": "[ x_x ]/", "text": "뼈 무더기가 달그락거리며 일어선다. 머리는 조금 뒤에 따라 올라온다.", "hp": 39, "defense": 12, "xp": 4, "flee": 10,
+      "skills": [
+        { "name": "달그락 칼질", "base": 5, "coin": 4, "coins": 2 },
+        { "name": "방패 돌진", "base": 7, "coin": 6, "coins": 1 }
+      ] },
+    "mushroom": { "name": "재채기 버섯", "face": "(~ *o* ~)", "text": "커다란 버섯이 코를 훌쩍인다. 에, 에, 에취!", "hp": 45, "defense": 10, "xp": 4, "flee": 9,
+      "skills": [
+        { "name": "재채기 폭탄", "base": 4, "coin": 3, "coins": 3 },
+        { "name": "갓 들이받기", "base": 6, "coin": 7, "coins": 1 }
+      ] },
+    "golem": { "name": "이끼 골렘", "face": "[# =_= #]", "text": "벽인 줄 알았던 바위가 기지개를 켠다. 이끼 골렘이다!", "hp": 66, "defense": 13, "xp": 6, "flee": 9,
+      "skills": [
+        { "name": "바위 주먹", "base": 8, "coin": 5, "coins": 2 },
+        { "name": "이끼 구르기", "base": 6, "coin": 3, "coins": 4 }
+      ] },
+    "mouse": { "name": "치즈 도둑 생쥐", "face": "<:3 )~~", "text": "생쥐가 치즈를 등 뒤로 숨긴다. \"이건 내 거야!\"", "hp": 14, "defense": 12, "xp": 2, "flee": 12,
+      "skills": [
+        { "name": "앞니 갉작", "base": 1, "coin": 1, "coins": 4 },
+        { "name": "치즈 던지기", "base": 3, "coin": 3, "coins": 1 }
+      ] },
+    "snail": { "name": "느림보 달팽이", "face": "_@(o.o)", "text": "길 한가운데서 달팽이가 비켜 주는 중이다. 한 시간째.", "hp": 22, "defense": 8, "xp": 3, "flee": 7,
+      "skills": [
+        { "name": "느릿느릿 깔아뭉개기", "base": 4, "coin": 3, "coins": 1 },
+        { "name": "끈적한 더듬이", "base": 2, "coin": 2, "coins": 2 }
+      ] },
+    "frog": { "name": "노래하는 개구리", "face": "(O)v(O)", "text": "개구리가 목을 가다듬는다. 관객을 놓칠 생각이 없어 보인다.", "hp": 18, "defense": 10, "xp": 3, "flee": 10,
+      "skills": [
+        { "name": "혓바닥 찰싹", "base": 3, "coin": 3, "coins": 2 },
+        { "name": "음치 독창회", "base": 2, "coin": 1, "coins": 3, "fear": 8 }
+      ] },
+    "ghost": { "name": "부끄럼쟁이 유령", "face": "~(>//<)~", "text": "유령이 얼굴을 가린 채 다가온다. \"보, 보지 마!\"", "hp": 26, "defense": 13, "xp": 4, "flee": 12,
+      "skills": [
+        { "name": "깜짝 놀래키기", "base": 5, "coin": 5, "coins": 1, "fear": 12 },
+        { "name": "으스스 손길", "base": 3, "coin": 2, "coins": 3, "fear": 6 }
+      ] },
+    "spider": { "name": "뜨개질 거미", "face": "/\\(oo)/\\", "text": "거미가 뜨개질을 멈춘다. 목도리 크기가 딱 당신 치수다.", "hp": 30, "defense": 12, "xp": 4, "flee": 11,
+      "skills": [
+        { "name": "바늘 여덟 개", "base": 4, "coin": 1, "coins": 5 },
+        { "name": "실타래 휘감기", "base": 5, "coin": 4, "coins": 2 }
+      ] },
+    "mimic": { "name": "깨물깨물 보물상자", "face": "[VVVV]", "text": "보물 상자다! ...그런데 상자가 입맛을 다신다.", "hp": 36, "defense": 11, "xp": 5, "flee": 10,
+      "skills": [
+        { "name": "뚜껑 깨물기", "base": 7, "coin": 7, "coins": 1 },
+        { "name": "동전 뱉기", "base": 4, "coin": 2, "coins": 4 },
+        { "name": "혀로 핥기", "base": 4, "coin": 4, "coins": 2, "fear": 8 }
+      ] },
+    "ember": { "name": "불씨 정령", "face": "{ ^o^ }", "text": "모닥불에서 불씨 하나가 톡 튀어나와 눈을 뜬다.", "hp": 34, "defense": 14, "xp": 5, "flee": 12,
+      "skills": [
+        { "name": "불똥 튀기기", "base": 5, "coin": 2, "coins": 5 },
+        { "name": "화르르 돌진", "base": 7, "coin": 5, "coins": 2 }
+      ] },
+    "knight": { "name": "잠꾸러기 갑옷 기사", "face": "[|=_=|]", "text": "빈 갑옷이 코를 골다가 벌떡 일어선다. \"지각이다!\"", "hp": 50, "defense": 13, "xp": 6, "flee": 9,
+      "skills": [
+        { "name": "대검 내려치기", "base": 9, "coin": 8, "coins": 1 },
+        { "name": "잠결에 휘두르기", "base": 6, "coin": 4, "coins": 3 }
+      ] },
+    "owl": { "name": "건망증 부엉이 마법사", "face": "(@v@)", "text": "부엉이가 책을 뒤적인다. \"주문이 뭐였더라... 아, 이거다!\"", "hp": 40, "defense": 13, "xp": 6, "flee": 11,
+      "skills": [
+        { "name": "번쩍 마법탄", "base": 6, "coin": 3, "coins": 4 },
+        { "name": "기억 지우기", "base": 7, "coin": 6, "coins": 1, "fear": 15 },
+        { "name": "책 던지기", "base": 6, "coin": 4, "coins": 2 }
+      ] },
+    "redbot": { "name": "빨간 드릴 로봇 위잉이", "face": "[>_<]@", "text": "빨간 로봇이 드릴을 위잉 돌린다. \"공사 중! 공사 중! 돌아가세요!\"", "hp": 58, "defense": 13, "xp": 6, "flee": 11,
+      "skills": [
+        { "name": "위잉위잉 드릴", "base": 8, "coin": 2, "coins": 5 },
+        { "name": "쿵쿵 어깨치기", "base": 8, "coin": 8, "coins": 1 }
+      ] },
+    "bluebot": { "name": "파란 집게 로봇 철컥이", "face": "[o_o]E", "text": "파란 로봇이 집게를 철컥거린다. \"분실물 발견. 보관함으로 옮깁니다.\"", "hp": 62, "defense": 14, "xp": 6, "flee": 10,
+      "skills": [
+        { "name": "집게 꽉 집기", "base": 8, "coin": 6, "coins": 2 },
+        { "name": "철컥철컥 연속 집기", "base": 6, "coin": 3, "coins": 4 },
+        { "name": "경고음 삐익", "base": 7, "coin": 5, "coins": 1, "fear": 12 }
+      ] },
+    "dragon": { "name": "꼬마 용 파삭이", "face": "~<( OwO )>~", "text": "보물 더미 위에서 꼬마 용이 하품하자 불꽃이 퐁 튀어나온다. \"드디어 놀아 줄 사람이 왔다! 진심으로 덤벼!\"", "hp": 185, "defense": 14, "xp": 0,
+      "skills": [
+        { "name": "불꽃 재채기", "base": 9, "coin": 4, "coins": 4 },
+        { "name": "꼬리 후려치기", "base": 11, "coin": 7, "coins": 2 },
+        { "name": "신나는 돌진", "base": 11, "coin": 15, "coins": 1 }
+      ] }
   },
   "scenes": {
     "maze": {
@@ -27,27 +114,27 @@
             "name": "1층 이끼 굴",
             "text": "초록 이끼가 은은하게 빛나는 굴이다. 어디선가 통통 튀는 소리가 들린다.",
             "size": 10,
-            "monsters": ["slime", "slime", "bat", "goblin"],
+            "monsters": ["slime", "bat", "goblin", "mouse", "snail", "frog"],
             "monsterCount": 20,
-            "chests": ["potion", "potion", "potion", "potion", "potion", "potion", "shield"],
+            "chests": ["potion", "potion", "potion", "potion", "potion", "shield"],
             "flavor": ["이끼 위로 작은 발자국이 이어진다.", "물방울이 또옥 떨어지며 메아리친다.", "벽에 '왼쪽이 정답'이라고 적혀 있다. 그 밑에는 '거짓말'이라고 적혀 있다.", "반딧불이 몇 마리가 길동무처럼 따라온다."]
           },
           {
             "name": "2층 달그락 회랑",
             "text": "돌기둥이 늘어선 회랑이다. 멀리서 뼈 부딪히는 소리가 박자를 맞춘다.",
             "size": 10,
-            "monsters": ["goblin", "skeleton", "skeleton", "mushroom"],
+            "monsters": ["goblin", "skeleton", "mushroom", "ghost", "spider", "mimic"],
             "monsterCount": 22,
-            "chests": ["potion", "potion", "potion", "potion", "potion", "potion", "sword"],
+            "chests": ["potion", "potion", "potion", "potion", "potion", "sword"],
             "flavor": ["낡은 갑옷이 줄지어 서 있다. 하나가 윙크한 것 같다.", "바닥의 타일이 피아노처럼 소리를 낸다.", "누군가 먹다 남긴 도시락이 있다. 아직 따뜻하다.", "횃불이 당신을 향해 살짝 고개를 숙인다."]
           },
           {
             "name": "3층 용의 놀이터",
             "text": "바닥이 따뜻하다. 금화로 쌓은 모래성과 그을린 장난감이 여기저기 흩어져 있다.",
             "size": 10,
-            "monsters": ["skeleton", "mushroom", "golem"],
+            "monsters": ["skeleton", "ghost", "golem", "ember", "knight", "owl", "redbot", "bluebot"],
             "monsterCount": 22,
-            "chests": ["potion", "potion", "potion", "potion", "potion", "potion", "armor"],
+            "chests": ["potion", "potion", "potion", "potion", "potion", "armor"],
             "flavor": ["벽에 삐뚤빼뚤한 용 그림이 그려져 있다.", "그을린 공 하나가 또르르 굴러온다.", "멀리서 심심하다는 듯한 하품 소리가 들린다.", "금화 한 닢이 반짝인다. 자세히 보니 초콜릿이다."],
             "guardian": "dragon"
           }
