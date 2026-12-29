@@ -160,6 +160,7 @@ export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
       }
       if (state.ended) buttons.push(el('button', { onclick: showTitle }, '처음으로'))
       actions.replaceChildren(...buttons)
+      actions.scrollTop = 0
       actions.classList.toggle('moves', available.some(({ id }) => id.startsWith('move:')))
       // 처리한 키면 true를 돌려준다. 방향키가 화면까지 움직이지 않게 하기 위해서다.
       onKey = key => {
