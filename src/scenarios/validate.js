@@ -50,7 +50,7 @@ export function validateScenario(scenario) {
       outcome(dungeon.win, `${id}.win`)
       dungeon.floors.forEach((floor, i) => {
         const where = `${id}.floors[${i}]`
-        for (const chest of floor.chests) item(chest, where)
+        for (const chest of floor.chests) if (chest !== 'relic') item(chest, where)
         for (const monster of [...floor.monsters, floor.guardian])
           if (monster && !scenario.monsters[monster]) errors.push(`${where}: 없는 몬스터 "${monster}"`)
         if (floor.monsterCount + floor.chests.length > floor.size ** 2 - 2) errors.push(`${where}: 칸이 모자람`)

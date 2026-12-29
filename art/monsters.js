@@ -223,3 +223,18 @@ export const MONSTERS = {
   redbot: { yaw: -0.3, zoom: 1.3, shadow: 1, body: robot('#c41a1e', '#7a1216', 0.0) },
   bluebot: { yaw: -0.3, zoom: 1.3, shadow: 1, body: robot('#1c52d0', '#143684', 0.55) },
 }
+
+const recolor = (body, colors) => Object.entries(colors).reduce((text, [from, to]) => text.replaceAll(from, to), body)
+const crown = (y, radius) => `
+    vec3 k=p-vec3(0,${y},0); float kr=length(k.xz); A(r,max(abs(kr-${radius})-.022,abs(k.y)-.075),#e2a92f,1); A(r,T(k-vec3(0,-.075,0),${radius},.032),#e2a92f,1);
+    for(float i=0;i<7;i++){ float a=i*.8976; vec3 o=vec3(sin(a)*${radius},0,cos(a)*${radius}); A(r,L(k,o+vec3(0,.05,0),o*1.12+vec3(0,.24,0),.06,.012),#e2a92f,1); A(r,S(k-o*1.13-vec3(0,.25,0),.034),#fff0c0,2); A(r,S(k-o*1.08,.036),mod(i,2)<1?#e0304a:#2f7de0,2); }`
+
+MONSTERS.slimeking = { yaw: -0.25, zoom: 1.3, y: 0.08, shadow: 1.05, body: `
+  ${recolor(MONSTERS.slime.body, { '#2fae46': '#6a35c8', '#5fd46a': '#9a6cf0', '#1c6b33': '#c78a1a', '#3fbf55': '#7d4be0' })}${crown(0.52, 0.34)}` }
+
+// 투구, 칼, 방패 대신 왕관, 망토, 지팡이를 갖춘 해골
+MONSTERS.boneking = { yaw: -0.3, zoom: 1.3, y: 0.04, body: `
+  ${MONSTERS.skeleton.body.split('float cap=')[0]}${crown(0.8, 0.29)}
+    float cw=.34+.26*smoothstep(.2,-.9,p.y); float cape=max(abs(p.z+.3+.1*smoothstep(.2,-.9,p.y)-.03*sin(p.x*22)-.35*p.x*p.x)-.03,max(abs(p.x)-cw,max(p.y-.2,-.93-p.y)))*.6; A(r,cape,#a01628,0);
+    A(r,T((p-vec3(0,.17,-.02))*vec3(1,1,1.15),.3,.085)-.02*noise(p*26),mix(#f4efe4,#2a2320,step(.72,noise(p*13))),0);
+    vec3 s=rz(p-vec3(.54,-.2,.38),-.08); A(r,L(s,vec3(0,-.72,0),vec3(0,.62,0),.032,.032),#e2a92f,1); A(r,S(s-vec3(0,.74,0),.11),#38d67a,2); A(r,T(rx(s-vec3(0,.74,0),1.57),.125,.024),#e2a92f,1); A(r,S(s-vec3(0,.6,0),.055),#e2a92f,1);` }

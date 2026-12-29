@@ -83,6 +83,53 @@ test('전투가 끝나면 정신력이 절반으로 가라앉는다', () => {
   expect(act(scenario, { ...fight(), sanity: -40 }, 'flee', dice(20, 10)).sanity).toBe(-20)
 })
 
+describe('스킬 효과와 유물', () => {
+  const armed = ({ skill = 'slash', relics = [], sanity = 0, hp = 12 } = {}) => {
+    const state = { ...fight(), relics, sanity, skills: [skill] }
+    state.combat.hp = hp
+    return state
+  }
+  // 앞앞 대 뒤로 이긴 뒤 2연타(뒤뒤)하고 추가 공격은 빗나간다.
+  const win = () => coins('HHT' + 'TT', 6, 1, 6, 1, 20, 2)
+
+  test('독은 턴이 끝날 때 피해를 주고 1 약해진다', () => {
+    // 3연타: (1 + d6(1)) × 3 = 6, 독 3
+    const state = act(scenario, armed({ skill: 'needle', hp: 30 }), 'skill:needle', coins('HHHT' + 'TTT', 6, 1, 6, 1, 6, 1, 20, 2))
+    expect(state.combat).toMatchObject({ hp: 30 - 6 - 3, poison: 2 })
+  })
+  test('흡혈은 준 피해의 일부를 회복한다', () => {
+    const start = armed({ skill: 'bite', hp: 30 })
+    start.character.hp = 10
+    // 2연타: (3 + d6(1)) × 2 = 8의 40%
+    expect(act(scenario, start, 'skill:bite', win()).character.hp).toBe(14)
+  })
+  test('막기는 졌을 때 피해를 줄인다', () => {
+    // 뒤뒤(6) 대 앞(5)은 이기므로 적을 강하게 해서 진다. 적 피해: (20 + 2) / 2
+    const start = armed({ skill: 'pan' })
+    start.combat.skills[0].base = 20
+    expect(act(scenario, start, 'skill:pan', coins('TTH' + 'TH' + 'H')).character.hp).toBe(30 - 11)
+  })
+  test('정신력을 쓰는 스킬은 이겨도 정신력이 깎인다', () => {
+    const state = act(scenario, armed({ skill: 'heart', hp: 99 }), 'skill:heart', coins('HT' + 'T', 6, 1, 20, 2))
+    expect(state).toMatchObject({ sanity: 10 - 20 })
+  })
+  test('숫돌은 피해를, 금 간 거울은 정신력이 음수일 때 피해를 올린다', () => {
+    const hp = (relics, sanity) => 30 - act(scenario, armed({ relics, sanity, hp: 30 }), 'skill:slash', win()).combat.hp
+    expect(hp([], 0)).toBe(6)
+    expect(hp(['whetstone'], 0)).toBe(8)
+    expect(hp(['mirror'], 0)).toBe(6)
+    expect(hp(['mirror'], -10)).toBe(10) // (3 × 1.5 → 5) × 2
+  })
+  test('메아리 조개는 추가 공격을, 모래시계는 쉬는 턴을 바꾼다', () => {
+    const state = act(scenario, armed({ relics: ['conch', 'hourglass'], hp: 30 }), 'skill:slash', coins('HHT' + 'TT', 6, 1, 6, 1, 20, 2, 20, 8, 6, 3))
+    expect(state).toMatchObject({ combat: { hp: 21 }, cooldowns: {} })
+  })
+  test('향로와 베개는 전투가 시작될 때 적을 약하게 한다', () => {
+    const state = act(scenario, { ...start(), relics: ['censer', 'pillow'] }, 'choice:2', dice(20, 15))
+    expect(state.combat).toMatchObject({ poison: 4, sanity: -20 })
+  })
+})
+
 test('쓴 스킬은 정해진 턴만큼 쉰다', () => {
   let state = act(scenario, fight(), 'skill:gamble', coins('TH' + 'H'))
   const gamble = () => getActions(scenario, state).find(action => action.id === 'skill:gamble')

@@ -3,6 +3,7 @@ import { MAX_FATE_POINTS } from '../engine/game.js'
 import { describeSkill } from '../engine/combat.js'
 import { SANITY_MAX, agilityBonus, damageDie, followUps, headsChance } from '../rules/skills.js'
 import { xpToNext } from '../engine/dungeon.js'
+import { RELICS } from '../rules/relics.js'
 import { isDeadEnd, isOpen, neighbor } from '../rules/maze.js'
 import { STATS } from '../rules/character.js'
 import { el } from './dom.js'
@@ -27,13 +28,14 @@ function sanityBar(sanity, chance) {
 }
 
 /** 소지품 칸. 같은 아이템은 하나로 묶어 개수를 붙이고, 시작 선물은 맨 앞에 둔다. */
-function itemList(scenario, items, gift) {
+function itemList(scenario, items, gift, relics) {
   const chips = [...new Set(items)].map(id => {
     const { name, heal, weapon, armor } = scenario.items[id]
     const effect = heal ? ` 회복 ${heal}` : weapon ? ` 피해 +${weapon}` : armor ? ` 방어 +${armor}` : ''
     const count = items.filter(item => item === id).length
     return el('li', {}, count > 1 ? `${name} ×${count}` : name, effect && el('small', {}, effect))
   })
+  chips.push(...relics.map(id => el('li', { className: 'relic' }, RELICS[id].name, el('small', {}, ` ${RELICS[id].text}`))))
   if (gift)
     chips.unshift(el('li', { className: gift.bad ? 'gift-chip bad' : 'gift-chip' }, gift.name, el('small', {}, ` ${gift.text}`)))
   return el('ul', { className: 'items', 'aria-label': '소지품' }, ...(chips.length ? chips : [el('li', { className: 'empty' }, '아직 없음')]))
@@ -133,7 +135,7 @@ export function dungeonMap({ size, cells, contents, stairs, position, facing, vi
 }
 
 /** 상태창에 들어갈 요소 목록. 전투 중이면 적의 상태도 붙는다. */
-export function sheet(scenario, { character, combat, dungeon, level, xp, fatePoints, curse, gift, sanity }) {
+export function sheet(scenario, { character, combat, dungeon, level, xp, fatePoints, curse, gift, sanity, relics }) {
   const { name, stats, hp, maxHp, items } = character
   const perks = {
     might: `한 대에 d${damageDie(stats.might)}`,
@@ -147,7 +149,7 @@ export function sheet(scenario, { character, combat, dungeon, level, xp, fatePoi
     el('div', { className: 'stats' }, ...Object.entries(STATS).map(([key, label]) =>
       el('div', { className: 'stat-box' }, el('span', {}, label), ' ', el('strong', {}, String(stats[key])), statChange(gift?.stats[key]),
         el('small', { className: 'perk' }, perks[key])))),
-    el('div', { className: 'bag' }, el('strong', {}, '소지품'), itemList(scenario, items, gift)),
+    el('div', { className: 'bag' }, el('strong', {}, '소지품'), itemList(scenario, items, gift, relics)),
   ]
   parts.push(el('p', { className: 'fate-points', title: '합에서 지면 코인 하나를 되살리고, 판정에 실패하면 다시 굴립니다. 자동으로 1점을 씁니다.' },
     el('strong', {}, '운명점 '),
@@ -157,6 +159,7 @@ export function sheet(scenario, { character, combat, dungeon, level, xp, fatePoi
   if (curse)
     parts.push(el('p', { className: 'curse' }, `불운: 내 판정 -${curse.penalty} (남은 ${curse.checks}번)`))
   const enemy = combat && el('div', { className: 'enemy' }, el('h2', {}, combat.name), hpBar('적 체력', combat.hp, combat.maxHp), sanityBar(combat.sanity, headsChance(combat.sanity)),
+    combat.poison ? el('p', { className: 'poison' }, `독 ${combat.poison} (턴마다 피해)`) : '',
     el('p', { className: 'intent' }, el('strong', {}, `준비: ${combat.skills[combat.next].name} `), describeSkill(combat.skills[combat.next])))
   if (dungeon)
     parts.push(el('div', { className: 'explore' }, dungeonView(scenario, { dungeon, combat }),

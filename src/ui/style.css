@@ -156,6 +156,8 @@ output.rolled { color: var(--crimson); animation: tumble 0.6s; }
 @keyframes break-coin { 40% { transform: scale(1.3) rotate(15deg); } to { transform: translateY(1.5rem) rotate(70deg) scale(0.3); opacity: 0; } }
 @keyframes shake { 20% { transform: translateX(-8px); } 50% { transform: translateX(7px); } 80% { transform: translateX(-4px); } }
 .perk { display: block; color: var(--faded); font-size: 0.68rem; }
+.items li.relic { border-color: var(--gold); background: #f7e3a5aa; }
+.poison { color: #3d7a2a; font-size: 0.8rem; line-height: 1.4; font-weight: bold; }
 .intent { font-size: 0.8rem; line-height: 1.4; margin-top: 0.3rem; }
 @keyframes roll-die { from { transform: translateY(-4rem) rotate(-540deg) scale(0.7); } 60% { transform: translateY(0.5rem) rotate(60deg) scale(1.05); } to { transform: none; } }
 @keyframes land { from { transform: scale(1.3); } }
@@ -191,7 +193,7 @@ output.rolled { color: var(--crimson); animation: tumble 0.6s; }
   .map small { display: none; }
   .map-grid { --cell: min(1.25rem, 9rem / var(--size)); }
   .cell { border-width: 1px; }
-  .items { margin: 0; }
+  .items { margin: 0; max-height: 3.6rem; overflow-y: auto; overscroll-behavior: contain; } /* 유물이 늘어도 글 칸을 밀어내지 않는다. */
   .items li { padding: 0 0.35rem; }
   .sheet h2 small { display: inline; }
   .sheet > .hp .hp-text { font-size: 1rem; }

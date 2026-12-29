@@ -3,7 +3,8 @@ import { josa } from '../src/josa.js'
 import { createCharacter, randomStats, validateCharacter } from '../src/rules/character.js'
 import { rollCheck } from '../src/rules/check.js'
 import { clash, clashOdds } from '../src/rules/clash.js'
-import { SKILLS, agilityBonus, damageDie, followUps, headsChance } from '../src/rules/skills.js'
+import { RELICS, offerRelics } from '../src/rules/relics.js'
+import { SKILLS, START_SKILLS, agilityBonus, learnSkill, damageDie, followUps, headsChance } from '../src/rules/skills.js'
 import { rollDice } from '../src/rules/dice.js'
 import { coins, dice, seeded } from './helpers.js'
 
@@ -51,6 +52,12 @@ describe('합', () => {
     expect(rounds.map(round => round.loser)).toEqual([null, 'player'])
     expect(won).toBe(false)
   })
+  test('첫 코인이 항상 앞면이면 던지지 않고, 예상 승률에도 반영된다', () => {
+    const sure = { ...me, sure: true }
+    expect(clash(sure, foe, coins('T' + 'TT' + 'T' + 'T')).rounds[0].player).toEqual([true, false])
+    expect(clashOdds(sure, foe)).toBeGreaterThan(clashOdds(me, foe))
+    expect(clashOdds({ ...sure, coins: 1 }, { ...foe, coins: 1 })).toBe(1)
+  })
   test('끝없이 비겨도 언젠가 끝난다', () => expect(clash(me, me, () => 0).won).toBe(true))
   test('예상 승률이 실제로 겨룬 결과와 맞는다', () => {
     const rng = seeded(5)
@@ -70,8 +77,21 @@ test('정신력이 앞면 확률을 정하고, 양 끝에서는 능력치와 저
   expect(headsChance(0)).toBe(0.5)
 })
 
-test('스킬마다 공격 횟수가 모두 다르다', () => {
-  expect(Object.values(SKILLS).map(skill => skill.coins).sort()).toEqual([1, 2, 3, 4, 5])
+test('무엇을 배워도 가진 스킬의 공격 횟수는 모두 다르고, 쉬지 않는 스킬이 하나는 있다', () => {
+  let owned = START_SKILLS
+  for (const id of [...Object.keys(SKILLS), ...Object.keys(SKILLS).reverse()]) {
+    owned = learnSkill(owned, id)
+    expect(owned).toContain(id)
+    const hits = owned.map(other => SKILLS[other].coins)
+    expect(new Set(hits).size).toBe(hits.length)
+    expect(owned.some(other => SKILLS[other].cooldown === 0)).toBe(true)
+  }
+  expect(owned).toHaveLength(6)
+})
+
+test('유물은 이미 가진 것을 빼고 겹치지 않게 나온다', () => {
+  const [owned, ...rest] = Object.keys(RELICS)
+  expect(offerRelics([owned], 99, seeded(1)).sort()).toEqual(rest.sort())
 })
 
 test('능력치가 오르면 피해 주사위, 앞면 확률, 추가 공격이 좋아진다', () => {

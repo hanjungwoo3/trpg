@@ -17,6 +17,12 @@ export function coins(faces, ...pairs) {
   return () => (values.length ? values.shift() : rest())
 }
 
+/** 처음 count번은 first로, 그 뒤로는 rest로 굴리는 rng. */
+export function chain(count, first, rest) {
+  let used = 0
+  return () => (used++ < count ? first() : rest())
+}
+
 /** 시드가 같으면 같은 순서로 나오는 난수(mulberry32). */
 export function seeded(seed) {
   return () => {
@@ -33,7 +39,8 @@ export function dungeonBot(actions, state) {
   const { hp, maxHp } = state.character
   if (hp <= maxHp * 0.4 && has('use:')) return has('use:')
   if (state.combat) return actions.filter(a => a.odds !== undefined && !a.disabled).sort((a, b) => b.odds - a.odds)[0].id
-  if (state.levelUps) return ['level:might', 'level:agility', 'level:wits'][state.level % 3]
+  if (has('level:')) return ['level:might', 'level:agility', 'level:wits'][state.level % 3]
+  if (state.rewards.length) return actions[0].id // 무작위로 나온 첫 번째 스킬이나 유물
   if (has('open')) return 'open'
   return (
     toward(state.dungeon, index => !state.dungeon.visited.includes(index)) ??

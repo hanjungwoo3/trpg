@@ -98,6 +98,18 @@
         { "name": "철컥철컥 연속 집기", "base": 6, "coin": 3, "coins": 4 },
         { "name": "경고음 삐익", "base": 7, "coin": 5, "coins": 1, "fear": 12 }
       ] },
+    "slimeking": { "name": "슬라임 대왕 출렁 1세", "face": "W( o_o )W", "text": "바닥이 출렁이더니 왕관을 쓴 거대한 슬라임이 솟아오른다. \"짐의 계단이다! 통행료는 간식이다!\"", "hp": 54, "defense": 10, "xp": 8, "flee": 11,
+      "skills": [
+        { "name": "왕관 박치기", "base": 4, "coin": 3, "coins": 2 },
+        { "name": "젤리 파도", "base": 4, "coin": 2, "coins": 4 },
+        { "name": "꿀꺽 삼키기", "base": 5, "coin": 8, "coins": 1, "fear": 10 }
+      ] },
+    "boneking": { "name": "해골 임금님 딸각 3세", "face": "W[ x_x ]W", "text": "낡은 왕좌에서 해골 임금님이 삐걱삐걱 일어선다. \"오백 년 만의 손님이군. 턱이 빠지게 반갑다!\" 정말로 턱이 빠졌다.", "hp": 110, "defense": 13, "xp": 12, "flee": 12,
+      "skills": [
+        { "name": "망토 휘두르기", "base": 7, "coin": 5, "coins": 2 },
+        { "name": "뼈다귀 난타", "base": 6, "coin": 2, "coins": 5 },
+        { "name": "임금님의 호통", "base": 7, "coin": 8, "coins": 1, "fear": 15 }
+      ] },
     "dragon": { "name": "꼬마 용 파삭이", "face": "~<( OwO )>~", "text": "보물 더미 위에서 꼬마 용이 하품하자 불꽃이 퐁 튀어나온다. \"드디어 놀아 줄 사람이 왔다! 진심으로 덤벼!\"", "hp": 185, "defense": 14, "xp": 0,
       "skills": [
         { "name": "불꽃 재채기", "base": 9, "coin": 4, "coins": 4 },
@@ -113,28 +125,30 @@
           {
             "name": "1층 이끼 굴",
             "text": "초록 이끼가 은은하게 빛나는 굴이다. 어디선가 통통 튀는 소리가 들린다.",
-            "size": 10,
+            "size": 8,
             "monsters": ["slime", "bat", "goblin", "mouse", "snail", "frog"],
-            "monsterCount": 20,
-            "chests": ["potion", "potion", "potion", "potion", "potion", "shield"],
-            "flavor": ["이끼 위로 작은 발자국이 이어진다.", "물방울이 또옥 떨어지며 메아리친다.", "벽에 '왼쪽이 정답'이라고 적혀 있다. 그 밑에는 '거짓말'이라고 적혀 있다.", "반딧불이 몇 마리가 길동무처럼 따라온다."]
+            "monsterCount": 13,
+            "chests": ["relic", "potion", "potion", "potion", "shield"],
+            "flavor": ["이끼 위로 작은 발자국이 이어진다.", "물방울이 또옥 떨어지며 메아리친다.", "벽에 '왼쪽이 정답'이라고 적혀 있다. 그 밑에는 '거짓말'이라고 적혀 있다.", "반딧불이 몇 마리가 길동무처럼 따라온다."],
+            "guardian": "slimeking"
           },
           {
             "name": "2층 달그락 회랑",
             "text": "돌기둥이 늘어선 회랑이다. 멀리서 뼈 부딪히는 소리가 박자를 맞춘다.",
-            "size": 10,
+            "size": 8,
             "monsters": ["goblin", "skeleton", "mushroom", "ghost", "spider", "mimic"],
-            "monsterCount": 22,
-            "chests": ["potion", "potion", "potion", "potion", "potion", "sword"],
-            "flavor": ["낡은 갑옷이 줄지어 서 있다. 하나가 윙크한 것 같다.", "바닥의 타일이 피아노처럼 소리를 낸다.", "누군가 먹다 남긴 도시락이 있다. 아직 따뜻하다.", "횃불이 당신을 향해 살짝 고개를 숙인다."]
+            "monsterCount": 13,
+            "chests": ["relic", "potion", "potion", "potion", "sword"],
+            "flavor": ["낡은 갑옷이 줄지어 서 있다. 하나가 윙크한 것 같다.", "바닥의 타일이 피아노처럼 소리를 낸다.", "누군가 먹다 남긴 도시락이 있다. 아직 따뜻하다.", "횃불이 당신을 향해 살짝 고개를 숙인다."],
+            "guardian": "boneking"
           },
           {
             "name": "3층 용의 놀이터",
             "text": "바닥이 따뜻하다. 금화로 쌓은 모래성과 그을린 장난감이 여기저기 흩어져 있다.",
-            "size": 10,
+            "size": 8,
             "monsters": ["skeleton", "ghost", "golem", "ember", "knight", "owl", "redbot", "bluebot"],
-            "monsterCount": 22,
-            "chests": ["potion", "potion", "potion", "potion", "potion", "armor"],
+            "monsterCount": 13,
+            "chests": ["relic", "potion", "potion", "potion", "armor"],
             "flavor": ["벽에 삐뚤빼뚤한 용 그림이 그려져 있다.", "그을린 공 하나가 또르르 굴러온다.", "멀리서 심심하다는 듯한 하품 소리가 들린다.", "금화 한 닢이 반짝인다. 자세히 보니 초콜릿이다."],
             "guardian": "dragon"
           }

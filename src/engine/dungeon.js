@@ -2,7 +2,9 @@ import { josa } from '../josa.js'
 import { rollCheck } from '../rules/check.js'
 import { rollDice } from '../rules/dice.js'
 import { distances, generateMaze, isDeadEnd, isOpen, neighbor, shuffle } from '../rules/maze.js'
+import { offerRelics } from '../rules/relics.js'
 import { startCombat } from './combat.js'
+import { gainRelic, rewardLevel, rewardRelic } from './rewards.js'
 import { addItem, addLog, checkHint, healActions, hurt, playerCheck, useItem } from './state.js'
 
 const CHEST = { stat: 'wits', dc: 12, damage: '1d4' }
@@ -106,19 +108,24 @@ function openChest(scenario, state, rng) {
   const check = playerCheck(state, '함정 해제', penalty => rollCheck(character.stats[CHEST.stat] - penalty, CHEST.dc, rng))
   addLog(state, 'text', check.success ? '바늘을 살짝 밀어내자 상자가 얌전히 열린다.' : '따끔! 바늘에 찔렸지만 상자는 열렸다.')
   if (!check.success) hurt(state, rollDice(CHEST.damage, rng))
-  if (character.hp > 0) addItem(scenario, state, chest)
+  if (character.hp === 0) return
+  if (chest === 'relic') gainRelic(state, offerRelics(state.relics, 1, rng)[0])
+  else addItem(scenario, state, chest)
 }
 
 /** 몬스터를 쓰러뜨린 뒤 처리. 마지막 층의 수호자였으면 던전의 승리 결과를, 아니면 null을 돌려준다. */
-export function winDungeonFight(scenario, state) {
+export function winDungeonFight(scenario, state, rng) {
   const { dungeon, combat } = state
   addLog(state, 'text', `${josa(combat.name, '을', '를')} 물리쳤다!`)
   dungeon.contents[dungeon.position] = null
   state.combat = null
   if (dungeon.position === dungeon.stairs && dungeon.floor === floorsOf(scenario, state).length - 1)
     return scenario.scenes[state.sceneId].dungeon.win
-  gainXp(state, combat.xp)
-  if (dungeon.position === dungeon.stairs) addLog(state, 'text', '아래층으로 내려가는 계단이 드러났다!')
+  gainXp(state, combat.xp, rng)
+  if (dungeon.position === dungeon.stairs) {
+    addLog(state, 'text', '아래층으로 내려가는 계단이 드러났다! 그 앞에 보스가 아끼던 보물이 놓여 있다.')
+    rewardRelic(state, rng)
+  }
   describePaths(state)
   return null
 }
@@ -134,16 +141,16 @@ export function fleeDungeonFight(state) {
   describePaths(state)
 }
 
-function gainXp(state, amount) {
+function gainXp(state, amount, rng) {
   const { character } = state
   state.xp += amount
   addLog(state, 'system', `경험치 +${amount}`)
   while (state.xp >= xpToNext(state.level)) {
     state.xp -= xpToNext(state.level)
     state.level++
-    state.levelUps++
     character.maxHp += 5
     character.hp = Math.min(character.maxHp, character.hp + Math.ceil(character.maxHp / 2))
     addLog(state, 'gift', `레벨 업! 레벨 ${state.level} (최대 체력 +5, 체력 절반 회복)`)
+    rewardLevel(state, rng)
   }
 }

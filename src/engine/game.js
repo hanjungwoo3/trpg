@@ -1,16 +1,18 @@
-import { josa } from '../josa.js'
 import { rollCheck } from '../rules/check.js'
 import { STATS, maxHpFor } from '../rules/character.js'
 import { rollDice, rollDie } from '../rules/dice.js'
+import { relicPower } from '../rules/relics.js'
+import { START_SKILLS } from '../rules/skills.js'
 import { combatActions, combatTurn, startCombat } from './combat.js'
 import { dungeonAct, dungeonActions, enterFloor, fleeDungeonFight, winDungeonFight } from './dungeon.js'
+import { rewardActions, takeReward } from './rewards.js'
 import { addItem, addLog, checkHint, heal, hurt, playerCheck, removeItem } from './state.js'
 
 /**
  * 게임 진행. 내보내는 함수는 받은 state를 바꾸지 않고 새 state를 돌려준다.
  * state는 그대로 JSON으로 저장되므로 함수나 클래스 인스턴스를 넣지 않는다.
  */
-export const STATE_VERSION = 9
+export const STATE_VERSION = 10
 /** 직접 행동을 이만큼 해야 운명의 주사위를 한 번 쓸 수 있다. */
 export const FATE_COST = 3
 export const MAX_FATE_POINTS = 3
@@ -25,7 +27,9 @@ export function newGame(scenario, character, gift, rng = Math.random) {
     flags: [],
     level: 1,
     xp: 0,
-    levelUps: 0,
+    rewards: [],
+    skills: [...START_SKILLS],
+    relics: [],
     fatePoints: 0,
     fateCharge: 0,
     curse: null,
@@ -67,8 +71,7 @@ export function getActions(scenario, state) {
   if (state.ended) return []
   const scene = scenario.scenes[state.sceneId]
   if (state.combat) return combatActions(scenario, state, fleeOf(scene, state.combat))
-  if (state.levelUps)
-    return Object.entries(STATS).map(([key, label]) => ({ id: `level:${key}`, label: `${josa(label, '을', '를')} 1 올린다` }))
+  if (state.rewards.length) return rewardActions(state)
   if (state.dungeon) return dungeonActions(scenario, state)
   return scene.choices.flatMap((choice, index) => {
     if (!meets(choice.requires, state)) return []
@@ -104,10 +107,8 @@ function perform(scenario, previous, actionId, rng) {
   addLog(state, 'action', action.label.replace(/ 합 승률.*/, ''))
 
   if (state.combat) takeCombatTurn(scenario, state, actionId, rng)
-  else if (state.levelUps) {
-    state.levelUps--
-    raiseStat(state.character, actionId.slice('level:'.length), 1)
-  } else if (state.dungeon) {
+  else if (state.rewards.length) takeReward(state, actionId, raiseStat)
+  else if (state.dungeon) {
     dungeonAct(scenario, state, actionId, rng)
     if (state.character.hp === 0) die(scenario, state, rng)
   } else {
@@ -195,7 +196,9 @@ function takeCombatTurn(scenario, state, actionId, rng) {
   if (state.character.hp === 0) return die(scenario, state, rng)
   if (result) state.sanity = Math.trunc(state.sanity / 2) // 싸움이 끝나면 마음이 가라앉는다.
   if (result === 'won') {
-    const outcome = scene.combat ? scene.combat.win : winDungeonFight(scenario, state)
+    const honey = relicPower(state.relics, 'victoryHeal')
+    if (honey) heal(state, honey)
+    const outcome = scene.combat ? scene.combat.win : winDungeonFight(scenario, state, rng)
     if (outcome) resolve(scenario, state, outcome, rng)
   }
   if (result === 'fled') {
