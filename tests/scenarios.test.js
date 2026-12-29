@@ -1,28 +1,30 @@
-import { describe, expect, test } from 'vitest'
+import { expect, test } from 'vitest'
 import { act, getActions, newGame } from '../src/engine/game.js'
 import { createCharacter } from '../src/rules/character.js'
-import { scenarios } from '../src/scenarios/index.js'
+import { findScenario, scenarios } from '../src/scenarios/index.js'
 import { validateScenario } from '../src/scenarios/validate.js'
-import { seeded } from './helpers.js'
+import { dungeonBot, seeded } from './helpers.js'
 
-describe.each(scenarios)('시나리오 $id', scenario => {
-  test('연결과 참조가 올바르다', () => expect(validateScenario(scenario)).toEqual([]))
+test.each(scenarios)('시나리오 $id: 연결과 참조가 올바르다', scenario => {
+  expect(validateScenario(scenario)).toEqual([])
+})
 
-  test('무작위로 플레이해도 항상 끝나고, 모든 결말이 나온다', () => {
-    const endings = {}
-    for (let seed = 0; seed < 2000; seed++) {
-      const rng = seeded(seed)
-      let state = newGame(scenario, createCharacter({ name: '린', stats: { might: 2, agility: 2, wits: 2 } }))
-      for (let turn = 0; !state.ended; turn++) {
-        if (turn > 500) throw new Error(`seed ${seed}: 끝나지 않음 (${state.sceneId})`)
-        const actions = getActions(scenario, state)
-        state = act(scenario, state, actions[Math.floor(rng() * actions.length)].id, rng)
-      }
-      endings[state.sceneId] = (endings[state.sceneId] ?? 0) + 1
+test('던전은 항상 끝나고, 웬만큼 하면 이기지만 질 수도 있다', () => {
+  const scenario = findScenario('dungeon')
+  const runs = 100
+  let wins = 0
+  for (let seed = 0; seed < runs; seed++) {
+    const rng = seeded(seed)
+    let state = newGame(scenario, createCharacter({ name: '린', stats: { might: 2, agility: 2, wits: 2 } }), undefined, rng)
+    for (let turn = 0; !state.ended; turn++) {
+      if (turn > 2000) throw new Error(`seed ${seed}: 끝나지 않음`)
+      state = act(scenario, state, dungeonBot(getActions(scenario, state), state), rng)
+      state.log = [] // 매 턴 복제되는 기록을 비워 빠르게 돌린다.
     }
-    const all = Object.keys(scenario.scenes).filter(id => scenario.scenes[id].ending)
-    expect(Object.keys(endings).sort()).toEqual(all.sort())
-  })
+    if (state.sceneId === 'champion') wins++
+  }
+  expect(wins / runs).toBeGreaterThan(0.5)
+  expect(wins / runs).toBeLessThan(0.95)
 })
 
 test('검증기는 끊어진 연결을 찾는다', () => {

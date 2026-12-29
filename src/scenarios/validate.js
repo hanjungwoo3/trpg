@@ -29,13 +29,25 @@ export function validateScenario(scenario) {
   visit(scenario.deathScene, 'deathScene')
   while (queue.length) {
     const id = queue.shift()
-    const { text, choices, combat, ending } = scenario.scenes[id]
+    const { text, choices, combat, dungeon, ending } = scenario.scenes[id]
     if (!text) errors.push(`${id}: text가 없음`)
-    if ([choices, combat, ending].filter(Boolean).length !== 1)
-      errors.push(`${id}: choices, combat, ending 중 정확히 하나가 필요함`)
+    if ([choices, combat, dungeon, ending].filter(Boolean).length !== 1)
+      errors.push(`${id}: choices, combat, dungeon, ending 중 정확히 하나가 필요함`)
     if (combat) {
       outcome(combat.win, `${id}.win`)
       if (combat.flee) outcome(combat.flee, `${id}.flee`)
+    }
+    if (dungeon) {
+      outcome(dungeon.win, `${id}.win`)
+      dungeon.floors.forEach((floor, i) => {
+        const where = `${id}.floors[${i}]`
+        for (const chest of floor.chests) item(chest, where)
+        for (const monster of [...floor.monsters, floor.guardian])
+          if (monster && !scenario.monsters[monster]) errors.push(`${where}: 없는 몬스터 "${monster}"`)
+        if (floor.monsterCount + floor.chests.length > floor.size ** 2 - 2) errors.push(`${where}: 칸이 모자람`)
+        if (!floor.flavor.length) errors.push(`${where}: flavor가 없음`)
+      })
+      if (!dungeon.floors.at(-1).guardian) errors.push(`${id}: 마지막 층에 guardian이 없으면 끝낼 수 없음`)
     }
     if (choices && !choices.some(c => !c.requires))
       errors.push(`${id}: 조건 없는 선택지가 하나는 있어야 함`)

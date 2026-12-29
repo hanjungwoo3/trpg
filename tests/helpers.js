@@ -1,3 +1,5 @@
+import { isOpen, neighbor } from '../src/rules/maze.js'
+
 /** d20 등에서 원하는 눈이 차례로 나오는 rng. dice(20, 15, 6, 3) → d20=15, d6=3 */
 export function dice(...pairs) {
   const values = []
@@ -15,5 +17,36 @@ export function seeded(seed) {
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+/** 던전을 웬만큼 하는 자동 플레이어. 난이도 확인용으로 다음 행동의 id를 돌려준다. */
+export function dungeonBot(actions, state) {
+  const has = prefix => actions.find(action => action.id.startsWith(prefix))?.id
+  const { hp, maxHp } = state.character
+  if (hp <= maxHp * 0.4 && has('use:')) return has('use:')
+  if (state.combat) return 'attack'
+  if (state.levelUps) return state.level % 2 ? 'level:agility' : 'level:might'
+  if (has('open')) return 'open'
+  return (
+    toward(state.dungeon, index => !state.dungeon.visited.includes(index)) ??
+    has('descend') ??
+    toward(state.dungeon, index => index === state.dungeon.stairs)
+  )
+}
+
+/** 조건에 맞는 가장 가까운 칸으로 가는 첫 이동의 id. 없으면 undefined. */
+function toward({ size, cells, position, facing }, isTarget) {
+  const queue = [{ index: position, first: null }]
+  const seen = new Set([position])
+  for (const { index, first } of queue) {
+    if (first !== null && isTarget(index))
+      return ['move:forward', 'move:right', 'move:back', 'move:left'][(first - facing + 4) % 4]
+    for (let dir = 0; dir < 4; dir++) {
+      const next = neighbor(size, index, dir)
+      if (!isOpen(cells, index, dir) || seen.has(next)) continue
+      seen.add(next)
+      queue.push({ index: next, first: first ?? dir })
+    }
   }
 }

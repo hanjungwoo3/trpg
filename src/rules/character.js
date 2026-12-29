@@ -2,6 +2,16 @@ export const STATS = { might: '힘', agility: '민첩', wits: '지혜' }
 export const STAT_POINTS = 6
 export const STAT_MAX = 4
 
+/** 능력치 점수를 1점씩 무작위로 나눈다. 최대치에 이른 능력치는 건너뛴다. */
+export function randomStats(rng = Math.random) {
+  const stats = Object.fromEntries(Object.keys(STATS).map(key => [key, 0]))
+  for (let i = 0; i < STAT_POINTS; i++) {
+    const open = Object.keys(stats).filter(key => stats[key] < STAT_MAX)
+    stats[open[Math.floor(rng() * open.length)]]++
+  }
+  return stats
+}
+
 export function validateCharacter({ name, stats }) {
   if (!name?.trim()) return '이름을 입력하세요.'
   const values = Object.keys(STATS).map(key => stats[key])
@@ -12,9 +22,11 @@ export function validateCharacter({ name, stats }) {
   return null
 }
 
+export const maxHpFor = stats => 14 + stats.might * 2
+
 export function createCharacter({ name, stats }) {
   const error = validateCharacter({ name, stats })
   if (error) throw new Error(error)
-  const maxHp = 14 + stats.might * 2
+  const maxHp = maxHpFor(stats)
   return { name: name.trim(), stats: { ...stats }, hp: maxHp, maxHp, items: [] }
 }

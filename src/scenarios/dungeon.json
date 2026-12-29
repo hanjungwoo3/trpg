@@ -1,0 +1,67 @@
+{
+  "id": "dungeon",
+  "title": "꼬마 용의 미궁",
+  "start": "maze",
+  "deathScene": "rescued",
+  "items": {
+    "potion": { "name": "딸기 물약", "heal": "2d4+4" },
+    "sword": { "name": "반짝이는 검", "weapon": 2 },
+    "shield": { "name": "냄비 뚜껑 방패", "armor": 1 },
+    "armor": { "name": "비늘 갑옷", "armor": 2 }
+  },
+  "monsters": {
+    "slime": { "name": "통통 슬라임", "face": "( o_o )", "text": "물컹! 젤리 같은 슬라임이 통통 튀며 길을 막는다.", "hp": 6, "attack": 1, "defense": 9, "damage": "1d4", "xp": 2, "flee": 9 },
+    "bat": { "name": "졸린 박쥐", "face": "^v(-_-)v^", "text": "천장에서 자던 박쥐가 떨어지더니 잠투정을 부린다.", "hp": 4, "attack": 3, "defense": 12, "damage": "1d3", "xp": 2, "flee": 12 },
+    "goblin": { "name": "딱지 치는 고블린", "face": "<( >_< )>", "text": "고블린이 벌떡 일어난다. \"통행료를 내든지, 한판 붙든지!\"", "hp": 9, "attack": 2, "defense": 11, "damage": "1d6", "xp": 3, "flee": 11 },
+    "skeleton": { "name": "달그락 해골 병사", "face": "[ x_x ]/", "text": "뼈 무더기가 달그락거리며 일어선다. 머리는 조금 뒤에 따라 올라온다.", "hp": 12, "attack": 3, "defense": 12, "damage": "1d6", "xp": 4, "flee": 10 },
+    "mushroom": { "name": "재채기 버섯", "face": "(~ *o* ~)", "text": "커다란 버섯이 코를 훌쩍인다. 에, 에, 에취!", "hp": 14, "attack": 3, "defense": 10, "damage": "1d8", "xp": 4, "flee": 9 },
+    "golem": { "name": "이끼 골렘", "face": "[# =_= #]", "text": "벽인 줄 알았던 바위가 기지개를 켠다. 이끼 골렘이다!", "hp": 20, "attack": 6, "defense": 13, "damage": "1d8", "xp": 6, "flee": 9 },
+    "dragon": { "name": "꼬마 용 파삭이", "face": "~<( OwO )>~", "text": "보물 더미 위에서 꼬마 용이 하품하자 불꽃이 퐁 튀어나온다. \"드디어 놀아 줄 사람이 왔다! 진심으로 덤벼!\"", "hp": 55, "attack": 8, "defense": 15, "damage": "2d6", "xp": 0 }
+  },
+  "scenes": {
+    "maze": {
+      "text": "마을 뒷산에 하룻밤 사이 미궁이 생겨났다. 가장 깊은 곳에는 심심한 꼬마 용이 산다는데, 이긴 사람에게 보물을 준다고 한다. 당신은 횃불을 들고 첫 계단을 내려간다.",
+      "dungeon": {
+        "floors": [
+          {
+            "name": "1층 이끼 굴",
+            "text": "초록 이끼가 은은하게 빛나는 굴이다. 어디선가 통통 튀는 소리가 들린다.",
+            "size": 10,
+            "monsters": ["slime", "slime", "bat", "goblin"],
+            "monsterCount": 20,
+            "chests": ["potion", "potion", "potion", "potion", "potion", "potion", "shield"],
+            "flavor": ["이끼 위로 작은 발자국이 이어진다.", "물방울이 또옥 떨어지며 메아리친다.", "벽에 '왼쪽이 정답'이라고 적혀 있다. 그 밑에는 '거짓말'이라고 적혀 있다.", "반딧불이 몇 마리가 길동무처럼 따라온다."]
+          },
+          {
+            "name": "2층 달그락 회랑",
+            "text": "돌기둥이 늘어선 회랑이다. 멀리서 뼈 부딪히는 소리가 박자를 맞춘다.",
+            "size": 10,
+            "monsters": ["goblin", "skeleton", "skeleton", "mushroom"],
+            "monsterCount": 22,
+            "chests": ["potion", "potion", "potion", "potion", "potion", "potion", "sword"],
+            "flavor": ["낡은 갑옷이 줄지어 서 있다. 하나가 윙크한 것 같다.", "바닥의 타일이 피아노처럼 소리를 낸다.", "누군가 먹다 남긴 도시락이 있다. 아직 따뜻하다.", "횃불이 당신을 향해 살짝 고개를 숙인다."]
+          },
+          {
+            "name": "3층 용의 놀이터",
+            "text": "바닥이 따뜻하다. 금화로 쌓은 모래성과 그을린 장난감이 여기저기 흩어져 있다.",
+            "size": 10,
+            "monsters": ["skeleton", "mushroom", "golem"],
+            "monsterCount": 22,
+            "chests": ["potion", "potion", "potion", "potion", "potion", "potion", "armor"],
+            "flavor": ["벽에 삐뚤빼뚤한 용 그림이 그려져 있다.", "그을린 공 하나가 또르르 굴러온다.", "멀리서 심심하다는 듯한 하품 소리가 들린다.", "금화 한 닢이 반짝인다. 자세히 보니 초콜릿이다."],
+            "guardian": "dragon"
+          }
+        ],
+        "win": { "text": "꼬마 용이 벌러덩 드러눕더니 깔깔 웃는다. \"졌다, 졌어! 이렇게 재밌던 건 백 년 만이야!\"", "next": "champion" }
+      }
+    },
+    "champion": {
+      "text": "파삭이가 꼬리로 보물 상자를 밀어 준다. 당신은 금화를 한 아름 안고, 꼬마 용을 어깨에 태운 채 마을로 돌아온다. 그날 밤 마을의 모닥불은 유난히 크고 따뜻했다.",
+      "ending": "미궁의 챔피언"
+    },
+    "rescued": {
+      "text": "눈앞이 빙글 돈다. 정신을 차리니 미궁 입구의 잔디밭이다. 박쥐들이 당신을 업어다 준 모양이다. 손에는 쪽지가 있다. \"또 놀러 와! - 파삭이\"",
+      "ending": "다음에는 꼭!"
+    }
+  }
+}

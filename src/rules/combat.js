@@ -12,11 +12,12 @@ function strike(modifier, defense, damage, bonus, rng) {
   return { check, damage: Math.max(1, total) }
 }
 
-export function playerAttack(character, enemy, rng) {
-  const { might } = character.stats
-  return strike(might, enemy.defense, PLAYER_DAMAGE, might, rng)
+export function playerAttack(character, enemy, rng, { penalty = 0, weapon = 0 } = {}) {
+  // 힘으로 내리치거나 지혜로 약점을 노린다.
+  const power = Math.max(character.stats.might, character.stats.wits)
+  return strike(power - penalty, enemy.defense, PLAYER_DAMAGE, power + weapon, rng)
 }
 
-export function enemyAttack(enemy, character, rng) {
-  return strike(enemy.attack, 10 + character.stats.agility, enemy.damage, 0, rng)
+export function enemyAttack(enemy, character, rng, armor = 0) {
+  return strike(enemy.attack, 10 + character.stats.agility + armor, enemy.damage, 0, rng)
 }
