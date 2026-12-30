@@ -3,11 +3,13 @@ import { rollCheck } from '../rules/check.js'
 import { clash, clashOdds, flipCoins, powerOf } from '../rules/clash.js'
 import { ALLIES } from '../rules/allies.js'
 import { describeAttack, matchup, scaled } from '../rules/elements.js'
+import { SLOTS, blockRate } from '../rules/gear.js'
 import { rollDie } from '../rules/dice.js'
 import { JOBS } from '../rules/jobs.js'
 import { GRUDGE, RACES } from '../rules/races.js'
 import { SKILLS, clampSanity, damageDie, followUps, headsChance, levelPower, masteryOf, practice } from '../rules/skills.js'
 import { allyTurn, healAlly, hurtAlly, isAllyUp, petTurn } from './ally.js'
+import { hitParts, wornGear } from './gear.js'
 import { fulfill, moveHint, rollStat } from './moves.js'
 import { addLog, changeSanity, checkHint, headsBonus, heal, healActions, hurt, logCheck, perkPower as power, playerCheck, removeItem, statOf, takePenalty, useItem } from './state.js'
 
@@ -16,8 +18,9 @@ const SANITY = { win: 10, lose: -12, potion: 15, failedFlee: -5 }
 
 const percent = ratio => `${Math.round(ratio * 100)}%`
 
-export const describeSkill = ({ attack, base, coin, coins, fear, poison, drain, guard, mend, calm, terrify, cost }) => [
+export const describeSkill = ({ attack, base, coin, coins, fear, poison, drain, guard, mend, calm, terrify, cost, aim, area }) => [
   attack && describeAttack(attack), `${coins}연타`, `기본 ${base}`, `코인 +${coin}`,
+  area && '광역', aim && !area && `노림: ${aim.map(part => SLOTS[part]).join('·')}`,
   fear && `정신력 -${fear}`,
   poison && `독 ${poison}`,
   drain && `흡혈 ${percent(drain)}`,
@@ -84,8 +87,18 @@ const canParley = ({ dungeon, combat }, flee) => dungeon && flee && ![combat, ..
 export const cheapestFood = (scenario, { character }) =>
   character.items.filter(id => scenario.items[id].food).sort((a, b) => scenario.items[a].food - scenario.items[b].food)[0]
 
-/** 마주 보는 적에게 이 공격이 주는 효과. 저항, 직업, 종족 특효를 셈한다. */
-const effectOf = (state, attack) => matchup(attack, state.combat, { strong: power(state, 'strong'), slay: power(state, `slay:${state.combat.race}`) })
+/** 적에게 이 공격이 주는 효과. 저항, 직업, 종족 특효를 셈한다. */
+const effectOf = (state, attack, unit = state.combat) => matchup(attack, unit, { strong: power(state, 'strong'), slay: power(state, `slay:${unit.race}`) })
+
+/** 광역 기술이 뒤의 적에게 주는 피해의 비율과, 적의 광역 공격이 동료에게 주는 피해의 비율. */
+const SPLASH = { enemy: 0.6, ally: 0.5 }
+
+/** 광역 기술이 뒤의 적에게 줄 효과. 고르기 전에 보여 준다. */
+const splashHint = (state, { attack, area }) =>
+  area && state.combat.others.length ? ` · 뒤: ${state.combat.others.map(unit => {
+    const { scale, heals } = effectOf(state, attack, unit)
+    return `${unit.name} ${heals ? '치료 ' : ''}×${scale}`
+  }).join(', ')}` : ''
 
 export function combatActions(scenario, state, flee) {
   const enemy = enemySide(state.combat)
@@ -97,7 +110,7 @@ export function combatActions(scenario, state, flee) {
     const odds = Math.round(clashOdds(side, enemy) * 100)
     return {
       id: `skill:${id}`,
-      label: `${skill.name} [${describeSkill(side)}] ${rest ? `${rest}턴 뒤 사용` : `합 승률 ${odds}%`}`,
+      label: `${skill.name} [${describeSkill(side)}] ${rest ? `${rest}턴 뒤 사용` : `합 승률 ${odds}%`}${splashHint(state, skill)}`,
       note: effect.note,
       odds,
       effect: effect.heals ? -effect.scale : effect.scale,
@@ -117,17 +130,17 @@ export function combatActions(scenario, state, flee) {
 /** 전투 한 턴. 이기면 'won', 도망치면 'fled', 계속되거나 쓰러졌으면 null. 협상이 되면 'befriended'(경험치 있음)나 'bribed'(없음). */
 export function combatTurn(scenario, state, actionId, fleeDc, rng) {
   const { character, combat: enemy } = state
-  const equipped = bonus => character.items.reduce((sum, id) => sum + (scenario.items[id][bonus] ?? 0), power(state, bonus))
+  const weapon = character.items.reduce((sum, id) => sum + (scenario.items[id].weapon ?? 0), power(state, 'weapon'))
   for (const id of Object.keys(state.cooldowns)) if (--state.cooldowns[id] <= 0) delete state.cooldowns[id]
 
   if (actionId === 'flee') {
     const check = playerCheck(state, '도주', penalty => rollCheck(statOf(state, 'agility') - penalty, fleeDc, rng))
     if (check.success) return 'fled'
     changeSanity(state, SANITY.failedFlee)
-    enemyStrike(state, enemySide(enemy).coins, equipped('armor'), rng)
+    enemyStrike(scenario, state, enemySide(enemy).coins, rng)
   } else if (actionId === 'defend') {
     const { tier } = rollStat(state, '방어', 'might', rng)
-    enemyStrike(state, enemySide(enemy).coins, equipped('armor'), rng, DEFEND[tier].guard)
+    enemyStrike(scenario, state, enemySide(enemy).coins, rng, DEFEND[tier].guard)
     if (character.hp === 0) return null
     changeSanity(state, DEFEND[tier].sanity)
     if (tier === 'full') {
@@ -141,11 +154,11 @@ export function combatTurn(scenario, state, actionId, fleeDc, rng) {
     if (tier !== 'miss') return tier === 'full' ? 'befriended' : 'bribed'
     addLog(state, 'text', `${josa(enemy.name, '은', '는')} 음식만 꿀꺽 삼키고 덤벼든다!`)
     for (const unit of [enemy, ...enemy.others]) unit.deaf = true
-    enemyStrike(state, enemySide(enemy).coins, equipped('armor'), rng)
+    enemyStrike(scenario, state, enemySide(enemy).coins, rng)
   } else if (actionId.startsWith('use:')) {
     useItem(scenario, state, actionId, rng)
     changeSanity(state, SANITY.potion)
-    enemyStrike(state, enemySide(enemy).coins, equipped('armor'), rng)
+    enemyStrike(scenario, state, enemySide(enemy).coins, rng)
   } else {
     const id = actionId.slice('skill:'.length)
     const rest = SKILLS[id].cooldown - power(state, 'cooldown')
@@ -154,13 +167,13 @@ export function combatTurn(scenario, state, actionId, fleeDc, rng) {
     const { won, left } = fight(state, me, rng)
     train(state, id, won)
     if (won) {
-      playerStrike(state, me, left, equipped('weapon'), rng)
+      playerStrike(state, me, left, weapon, rng)
       if (me.mend) {
         heal(state, me.mend)
         healAlly(state, me.mend)
       }
     }
-    else enemyStrike(state, left, equipped('armor'), rng, me.guard)
+    else enemyStrike(scenario, state, left, rng, me.guard)
     const mood = won ? SANITY.win + power(state, 'sanityWin') + (me.calm ?? 0) : Math.min(0, SANITY.lose + power(state, 'sanityLose'))
     changeSanity(state, mood - (me.cost ?? 0))
     enemy.sanity = clampSanity(enemy.sanity + (won ? SANITY.lose - (me.terrify ?? 0) : SANITY.win))
@@ -168,7 +181,7 @@ export function combatTurn(scenario, state, actionId, fleeDc, rng) {
   if (character.hp === 0) return null
   allyTurn(state, (unit, damage) => wound(state, damage, unit), rng)
   petTurn(state, (unit, damage) => wound(state, damage, unit), rng)
-  if (enemy.hp > 0) assist(state, equipped('armor'), rng)
+  if (enemy.hp > 0) assist(scenario, state, rng)
   if (character.hp === 0) return null
   for (const unit of [enemy, ...enemy.others]) sufferPoison(state, unit)
   if ([enemy, ...enemy.others].every(unit => unit.hp === 0)) {
@@ -216,19 +229,28 @@ function logClash(state, me, foe, { won, rounds }) {
 }
 
 /**
- * 남은 코인 수만큼 연달아 때리고 피해의 합을 돌려준다.
+ * 남은 코인 수만큼 연달아 때리고, 피해의 합(damage)과 배율을 곱하기 전의 합(raw)을 돌려준다.
+ * blocks는 한 번마다 맞는 부위와 방어구가 막는 비율(%)이다.
  * heals면 그 합만큼 피해 대신 적을 회복시킨다. note는 상성 설명이다.
  * 한 번의 피해 = 기본값을 원래 코인 수로 나눈 값 + 앞면이면 코인값 + 피해 주사위 + 보너스, 여기에 scale을 곱한다 (최소 1)
  */
-function strike(state, skill, coins, { die, bonus, mine, scale = 1, heals = false, note }, rng) {
+function strike(state, skill, coins, { die, bonus, mine, scale = 1, heals = false, note, blocks = [] }, rng) {
   const share = Math.ceil(skill.base / skill.coins)
   const hits = flipCoins(coins, skill, rng).map(heads => ({ heads, damage: share + (heads ? skill.coin : 0) + bonus }))
-  for (const hit of hits) hit.damage = scaled(Math.max(1, hit.damage + (die ? rollDie(die, rng) : 0)), scale)
+  let raw = 0
+  for (const [i, hit] of hits.entries()) {
+    const { part, block = 0 } = blocks[i] ?? {}
+    const full = Math.max(1, hit.damage + (die ? rollDie(die, rng) : 0))
+    raw += full
+    hit.damage = scaled(full, scale * (1 - block / 100))
+    if (part) hit.part = SLOTS[part]
+    if (block) hit.block = block
+  }
   const damage = hits.reduce((sum, hit) => sum + hit.damage, 0)
-  const each = [die && `d${die}`, bonus > 0 && `무기 ${bonus}`, bonus < 0 && `방어 ${bonus}`, scale !== 1 && `피해 ×${scale}`].filter(Boolean)
-  addLog(state, 'roll', `${skill.name} ${coins}연타: ${hits.map(hit => faces([hit.heads]) + hit.damage).join(' ')} → ${heals ? '적 회복' : '피해'} ${damage}${note ? ` · ${note}` : ''}${each.length ? ` (한 번마다 ${each.join(', ')})` : ''}`,
+  const each = [die && `d${die}`, bonus !== 0 && `${mine ? '무기' : '방어'} ${bonus > 0 ? '+' : ''}${bonus}`, scale !== 1 && `피해 ×${scale}`].filter(Boolean)
+  addLog(state, 'roll', `${skill.name} ${coins}연타: ${hits.map(hit => faces([hit.heads]) + hit.damage + (hit.part || hit.block ? `(${[hit.part, hit.block && `방어구 -${hit.block}%`].filter(Boolean).join(' ')})` : '')).join(' ')} → ${heals ? '적 회복' : '피해'} ${damage}${note ? ` · ${note}` : ''}${each.length ? ` (한 번마다 ${each.join(', ')})` : ''}`,
     { kind: 'strike', stage: true, success: mine && !heals, name: skill.name, hits, damage, heals, note })
-  return damage
+  return { damage, raw }
 }
 
 function wound(state, damage, enemy = state.combat) {
@@ -237,8 +259,7 @@ function wound(state, damage, enemy = state.combat) {
 }
 
 /** 저항이 100%를 넘는 공격은 적의 체력을 채운다. */
-function mend(state, amount) {
-  const { combat: enemy } = state
+function mend(state, amount, enemy = state.combat) {
   enemy.hp = Math.min(enemy.maxHp, enemy.hp + amount)
   addLog(state, 'system', `앗! ${josa(enemy.name, '이', '가')} 기운을 차렸다 (${enemy.hp}/${enemy.maxHp})`)
 }
@@ -247,17 +268,15 @@ function playerStrike(state, me, coins, weapon, rng) {
   const { combat: enemy } = state
   const die = damageDie(statOf(state, 'might'))
   const effect = effectOf(state, me.attack)
-  const scale = (state.sanity < 0 ? 1 + power(state, 'shakenDamage') : 1) * effect.scale
+  const mood = state.sanity < 0 ? 1 + power(state, 'shakenDamage') : 1
   const before = enemy.hp
-  const damage = strike(state, me, coins, { ...effect, die, bonus: weapon, mine: true, scale }, rng)
+  const { damage, raw } = strike(state, me, coins, { ...effect, die, bonus: weapon, mine: true, scale: mood * effect.scale }, rng)
   if (effect.heals) mend(state, damage)
   else wound(state, damage)
   const lands = !effect.heals && effect.scale > 0
   if (me.drain && lands) heal(state, Math.ceil((before - enemy.hp) * me.drain))
-  if (me.poison && lands && enemy.hp > 0) {
-    enemy.poison += me.poison
-    addLog(state, 'system', `${enemy.name}에게 독 ${me.poison} (모두 ${enemy.poison})`)
-  }
+  if (lands) envenom(state, me, enemy)
+  if (me.area) splash(state, me, raw * mood)
   const weaponEffect = effectOf(state, { [JOBS[state.character.job]?.weapon ?? 'slash']: 100 })
   for (let i = 0; i < followUps(statOf(state, 'wits')) + power(state, 'followUp') && enemy.hp > 0; i++) {
     const check = rollCheck(statOf(state, 'agility'), enemy.defense, rng)
@@ -269,6 +288,28 @@ function playerStrike(state, me, coins, weapon, rng) {
   }
 }
 
+function envenom(state, { poison }, unit) {
+  if (!poison || unit.hp === 0) return
+  unit.poison += poison
+  addLog(state, 'system', `${unit.name}에게 독 ${poison} (모두 ${unit.poison})`)
+}
+
+/** 광역 기술이 뒤의 적까지 휩쓴다. 저항은 적마다 따로 셈하므로, 치료되는 적도 있을 수 있다. */
+function splash(state, me, raw) {
+  const units = state.combat.others.filter(({ hp }) => hp > 0)
+  if (units.length) addLog(state, 'text', `「${me.name}」의 여파가 뒤까지 덮친다!`)
+  for (const unit of units) {
+    const { scale, heals, note } = effectOf(state, me.attack, unit)
+    if (note) addLog(state, 'system', `${unit.name}: ${note}`)
+    const amount = scaled(raw * SPLASH.enemy, scale)
+    if (heals) mend(state, amount, unit)
+    else if (amount) {
+      wound(state, amount, unit)
+      envenom(state, me, unit)
+    }
+  }
+}
+
 /** 독은 턴이 끝날 때마다 그 수치만큼 피해를 주고 1씩 약해진다. */
 function sufferPoison(state, enemy) {
   if (!enemy.poison || enemy.hp === 0) return
@@ -276,15 +317,23 @@ function sufferPoison(state, enemy) {
   wound(state, enemy.poison--, enemy)
 }
 
-function enemyStrike(state, coins, armor, rng, guard = 0) {
+/** 적의 공격. 부위를 노리면 그 부위의 방어구가, 광역이면 온몸의 방어구가 막고 동료도 함께 맞는다. */
+function enemyStrike(scenario, state, coins, rng, guard = 0) {
   const foe = enemySide(state.combat)
   const grudge = power(state, `slay:${RACES[state.combat.race]?.foe}`) > 0 ? GRUDGE : 0
-  const damage = strike(state, foe, coins, { bonus: -armor, mine: false, scale: (1 - guard) * (1 + grudge) }, rng)
-  const covered = isAllyUp(state) ? Math.min(state.ally.hp, Math.floor(damage * (ALLIES[state.ally.job].shield ?? 0))) : 0
+  const worn = wornGear(scenario, state)
+  const blocks = hitParts(foe, coins).map(part => ({ part, block: blockRate(worn, foe.attack, part) }))
+  const scale = (1 - guard) * (1 + grudge)
+  const { damage, raw } = strike(state, foe, coins, { bonus: -power(state, 'armor'), mine: false, scale, blocks, note: foe.area ? '광역 공격!' : '' }, rng)
+  const covered = isAllyUp(state) && !foe.area ? Math.min(state.ally.hp, Math.floor(damage * (ALLIES[state.ally.job].shield ?? 0))) : 0
   hurt(state, damage - covered)
   if (covered) {
     addLog(state, 'text', `${josa(state.ally.name, '이', '가')} 앞을 막아서며 대신 맞는다!`)
     hurtAlly(state, covered)
+  }
+  if (foe.area && isAllyUp(state)) {
+    addLog(state, 'text', `${state.ally.name}도 함께 휩쓸린다!`)
+    hurtAlly(state, scaled(raw * SPLASH.ally, scale))
   }
   if (foe.fear) changeSanity(state, -foe.fear)
 }
@@ -293,7 +342,8 @@ function enemyStrike(state, coins, armor, rng, guard = 0) {
 const AT_ALLY = { front: 0.3, back: 0.5 }
 
 /** 뒤에 있는 적이 저마다 코인 하나를 던져, 앞면이면 한 대씩 거든다. 동료가 있으면 앞의 적도 가끔 동료를 때린다. */
-function assist(state, armor, rng) {
+function assist(scenario, state, rng) {
+  const worn = wornGear(scenario, state)
   const damageOf = ({ skills, next }) => Math.ceil(skills[next].base / skills[next].coins) + skills[next].coin
   if (isAllyUp(state) && rng() < AT_ALLY.front) {
     addLog(state, 'text', `${josa(state.combat.name, '이', '가')} ${josa(state.ally.name, '을', '를')} 노린다!`)
@@ -309,7 +359,14 @@ function assist(state, armor, rng) {
       continue
     }
     addLog(state, 'text', `뒤에서 ${josa(unit.name, '이', '가')} 거든다! 「${unit.skills[unit.next].name}」`)
-    if (isAllyUp(state) && rng() < AT_ALLY.back) hurtAlly(state, damageOf(unit))
-    else hurt(state, Math.max(1, damageOf(unit) - armor))
+    const skill = unit.skills[unit.next]
+    if (isAllyUp(state) && !skill.area && rng() < AT_ALLY.back) {
+      hurtAlly(state, damageOf(unit))
+      continue
+    }
+    const [part] = hitParts(skill, 1)
+    if (part) addLog(state, 'system', `${josa(SLOTS[part], '을', '를')} 맞았다.`)
+    hurt(state, scaled(Math.max(1, damageOf(unit) - power(state, 'armor')), 1 - blockRate(worn, skill.attack, part) / 100))
+    if (skill.area && isAllyUp(state)) hurtAlly(state, scaled(damageOf(unit), SPLASH.ally))
   }
 }

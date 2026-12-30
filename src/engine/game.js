@@ -8,6 +8,7 @@ import { restAlly } from './ally.js'
 import { changeTarget, combatActions, combatTurn, startCombat } from './combat.js'
 import { dungeonAct, dungeonActions, enterFloor, fleeDungeonFight, settleDungeonFight, winDungeonFight } from './dungeon.js'
 import { applyEffects } from './effects.js'
+import { castFortune, settleFortune } from './fate.js'
 import { fulfill } from './moves.js'
 import { gainXp, rewardActions, takeReward } from './rewards.js'
 import { MAX_FATE_POINTS, MAX_FOOD, addLog, checkHint, gainFate, heal, perkPower, playerCheck, playerMove, statOf, weaken } from './state.js'
@@ -16,7 +17,7 @@ import { MAX_FATE_POINTS, MAX_FOOD, addLog, checkHint, gainFate, heal, perkPower
  * 게임 진행. 내보내는 함수는 받은 state를 바꾸지 않고 새 state를 돌려준다.
  * state는 그대로 JSON으로 저장되므로 함수나 클래스 인스턴스를 넣지 않는다.
  */
-export const STATE_VERSION = 15
+export const STATE_VERSION = 17
 /** 직접 행동을 이만큼 해야 운명의 주사위를 한 번 쓸 수 있다. */
 export const FATE_COST = 3
 export { MAX_FATE_POINTS }
@@ -35,6 +36,9 @@ export function newGame(scenario, character, gift, rng = Math.random, ally = nul
     skills: [...(JOBS[character.job]?.start ?? START_SKILLS)],
     mastery: {},
     relics: [],
+    affixes: {},
+    gear: {},
+    forge: {},
     fatePoints: 0,
     fateCharge: 0,
     curse: null,
@@ -87,7 +91,7 @@ export function getActions(scenario, state) {
   ]
   const scene = scenario.scenes[state.sceneId]
   if (state.combat) return combatActions(scenario, state, fleeOf(scene, state.combat))
-  if (state.rewards.length) return rewardActions(state)
+  if (state.rewards.length) return rewardActions(scenario, state)
   if (state.dungeon) return dungeonActions(scenario, state)
   return scene.choices.flatMap((choice, index) => {
     if (!meets(choice.requires, state)) return []
@@ -125,7 +129,7 @@ function perform(scenario, previous, actionId, rng) {
   if (actionId.startsWith('bargain:')) answerBargain(scenario, state, actionId === 'bargain:accept', rng)
   else if (actionId.startsWith('target:')) changeTarget(state, Number(actionId.slice('target:'.length)))
   else if (state.combat) takeCombatTurn(scenario, state, actionId, rng)
-  else if (state.rewards.length) takeReward(state, actionId, raiseStat)
+  else if (state.rewards.length) takeReward(scenario, state, actionId, raiseStat, rng)
   else if (state.dungeon) {
     dungeonAct(scenario, state, actionId, rng)
     if (state.character.hp === 0) die(scenario, state, rng)
@@ -148,7 +152,7 @@ export function getFate(scenario, state) {
   return sides >= 2 ? { sides, charge: state.fateCharge, ready: state.fateCharge >= FATE_COST } : null
 }
 
-/** 모은 턴을 모두 쓰고 선택지 수만큼의 면을 가진 주사위를 굴려, 나온 번호의 행동을 한다. 운명점 1점을 먼저 받는다. */
+/** 모은 턴을 모두 쓰고 선택지 수만큼의 면을 가진 주사위를 굴려, 나온 번호의 행동을 한다. 운명점 1점을 먼저 받고, 던전에서는 길흉(fate.js)이 따라온다. */
 export function actByFate(scenario, previous, rng = Math.random) {
   const fate = getFate(scenario, previous)
   if (!fate?.ready) throw new Error('지금은 운명의 주사위를 굴릴 수 없음')
@@ -160,7 +164,11 @@ export function actByFate(scenario, previous, rng = Math.random) {
   gainFate(state, 1)
   const xp = fulfill(state, 'fate')
   if (xp) gainXp(state, xp, rng)
-  return perform(scenario, state, getActions(scenario, state)[die - 1].id, rng)
+  const { id } = getActions(scenario, state)[die - 1]
+  castFortune(state, id, rng)
+  const next = perform(scenario, state, id, rng)
+  settleFortune(scenario, next, id, rng)
+  return next
 }
 
 function meets(requires, state) {

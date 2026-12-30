@@ -138,9 +138,9 @@ async function showClash(holder, { roll }, wait) {
 
 /** 이긴 쪽이 남은 코인 수만큼 연달아 때린다. */
 async function showStrike(holder, { roll }, wait) {
-  const hits = roll.hits.map(({ damage }) => {
+  const hits = roll.hits.map(({ damage, part }) => {
     const coin = el('span', { className: 'coin' })
-    return { coin, node: el('div', { className: 'hit' }, coin, el('span', {}, String(damage))) }
+    return { coin, node: el('div', { className: 'hit' }, coin, el('span', {}, String(damage)), part ? el('small', {}, part) : '') }
   })
   const power = el('span', { className: 'power' }, '0')
   const result = el('p', {}, `${roll.hits.length}연타`)

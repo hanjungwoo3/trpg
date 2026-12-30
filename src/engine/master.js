@@ -137,8 +137,8 @@ const MASTER_EFFECTS = {
   },
   reveal: (scenario, state) => {
     const { dungeon } = state
-    dungeon.known = dungeon.contents.flatMap((content, i) => (content?.chest || content?.event || i === dungeon.stairs ? [i] : []))
-    addLog(state, 'system', '지도에 사건과 계단의 위치가 표시되었다.')
+    dungeon.known = dungeon.contents.flatMap((content, i) => (content?.chest || content?.event || i === dungeon.stairs || i === dungeon.keyAt ? [i] : []))
+    addLog(state, 'system', `지도에 사건과 계단${dungeon.keyAt == null ? '' : ', 숨겨진 열쇠'}의 위치가 표시되었다.`)
   },
   spawn: (scenario, state, count, rng) => {
     const { dungeon } = state

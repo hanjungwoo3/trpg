@@ -1,5 +1,6 @@
 import { rollDice } from '../rules/dice.js'
 import { offerRelics } from '../rules/relics.js'
+import { findGear, gainGear } from './gear.js'
 import { gainRelic, gainXp } from './rewards.js'
 import { addItem, addLog, eat, gainFate, heal, hurt, removeItem, weaken } from './state.js'
 
@@ -16,10 +17,11 @@ const EFFECTS = {
   heal: (scenario, state, notation, rng) => heal(state, rollDice(notation, rng)),
   food: (scenario, state, amount) => eat(state, amount),
   removeItem: (scenario, state, id) => removeItem(state, id),
-  addItem: (scenario, state, id) => addItem(scenario, state, id),
+  addItem: (scenario, state, id) => (scenario.items[id].slot ? gainGear : addItem)(scenario, state, id),
+  gear: (scenario, state, _, rng) => findGear(scenario, state, rng),
   relic: (scenario, state, _, rng) => {
     const [id] = offerRelics(state.relics, 1, rng)
-    if (id) gainRelic(state, id)
+    if (id) gainRelic(state, id, rng)
     else gainXp(state, SPARE_RELIC_XP, rng)
   },
   fate: (scenario, state, points) => gainFate(state, points),

@@ -87,6 +87,10 @@ form { display: flex; flex-direction: column; gap: 0.75rem; }
 .items { list-style: none; margin: 0.3rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .items li { border: 1px solid var(--faded); border-radius: 4px; background: #fff7; padding: 0.1rem 0.45rem; }
 .items .empty { border-style: dashed; color: var(--faded); }
+.items.gear { display: grid; }
+.key-line { font-size: 0.8rem; line-height: 1.4; color: var(--faded); }
+.key-line.found { font-weight: bold; color: var(--green); }
+.cell.key { color: var(--gold); font-weight: bold; }
 .items .gift-chip { border-color: var(--gold); }
 .items .bad { border-color: var(--danger); color: var(--danger); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
@@ -229,8 +233,8 @@ output.rolled { color: var(--crimson); animation: tumble 0.6s; }
 .coin.broken { animation: break-coin 0.35s ease-in forwards; }
 .hits { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
 .hit { display: grid; justify-items: center; gap: 0.2rem; min-width: 2.4rem; font-weight: bold; }
-.hit span:last-child { visibility: hidden; }
-.hit.landed span:last-child { visibility: visible; animation: land 0.15s ease-out; }
+.hit .coin + span { visibility: hidden; }
+.hit.landed .coin + span { visibility: visible; animation: land 0.15s ease-out; }
 .impact { animation: shake 0.3s; }
 .impact p { font-size: 1.5rem; }
 @keyframes spin-coin { 50% { transform: scaleX(0.15); } }
@@ -284,7 +288,7 @@ output.rolled { color: var(--crimson); animation: tumble 0.6s; }
   .vitals > .enemy { grid-column: 1 / -1; }
   .enemy { border: 0; padding: 0; }
   .enemy h2 { white-space: normal; }
-  .stats, .job, .bag, .fate-points, .danger-line { grid-column: 1 / -1; }
+  .stats, .job, .bag, .fate-points, .danger-line, .key-line { grid-column: 1 / -1; }
   .danger-line { font-size: 0.7rem; }
   .explore { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: center; }
   .sheet:has(.enemy) .explore { grid-template-columns: 2fr 3fr; }

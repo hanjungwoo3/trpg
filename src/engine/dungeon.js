@@ -4,6 +4,7 @@ import { distances, generateMaze, isDeadEnd, isOpen, neighbor, shuffle } from '.
 import { restAlly } from './ally.js'
 import { cheapestFood, startCombat } from './combat.js'
 import { applyEffects } from './effects.js'
+import { findGear } from './gear.js'
 import { MAX_BOND } from '../rules/allies.js'
 import { readWeakness } from '../rules/elements.js'
 import { RACES } from '../rules/races.js'
@@ -43,11 +44,17 @@ const WANDER = 0.08
 /** 명성 높은 몬스터의 체력과 경험치 배수. */
 const RENOWN = { hp: 1.5, xp: 2 }
 
+/** 이긴 몬스터가 방어구를 떨어뜨릴 확률. 층에 gear가 있을 때만 굴린다. */
+const GEAR_DROP = 0.08
+
 /** 이긴 몬스터와 연 상자에서 음식이 덤으로 나올 확률. */
 const SNACK = { monster: 0.2, chest: 0.4 }
 
 const floorsOf = (scenario, state) => scenario.scenes[state.sceneId].dungeon.floors
 const pathsOf = ({ cells, position }) => MOVES.filter(move => isOpen(cells, position, move.dir))
+
+/** 이 층의 열쇠를 아직 못 찾아 계단을 내려갈 수 없는지. */
+const isLocked = ({ dungeon }) => (dungeon.keyAt ?? null) !== null
 
 export function enterFloor(scenario, state, floor, rng) {
   const config = floorsOf(scenario, state)[floor]
@@ -61,14 +68,17 @@ export function enterFloor(scenario, state, floor, rng) {
   const free = shuffle(cells.map((_, i) => i).filter(i => i !== start && i !== stairs), rng)
   if (floor === 0) startStory(scenario, state, rng)
   for (const event of drawEvents(scenario, state, floor, config.eventCount, rng)) contents[free.pop()] = { event }
+  // 다음 층이 있으면 빈칸 하나에 열쇠를 숨긴다. keyAt은 숨긴 칸이고, 찾았거나 필요 없으면 null이다.
+  const keyAt = floor < floorsOf(scenario, state).length - 1 ? (free.pop() ?? null) : null
   // 몬스터와 상자는 미리 놓지 않는다. 섞어 둔 순서대로, 처음 밟는 칸의 기척 판정에 걸릴 때마다 하나씩 나온다.
   const monsters = Array.from({ length: config.monsterCount }, () => ({ monster: config.monsters[Math.floor(rng() * config.monsters.length)] }))
   const pending = shuffle([...config.chests.map(chest => ({ chest })), ...monsters], rng)
   if (config.guardian) contents[stairs] = { monster: config.guardian }
 
   const facing = [0, 1, 2, 3].find(dir => isOpen(cells, start, dir))
-  state.dungeon = { floor, size, cells, contents, stairs, position: start, previous: start, facing, visited: [start], known: [], pending, dilemma: null }
+  state.dungeon = { floor, size, cells, contents, stairs, position: start, previous: start, facing, visited: [start], known: [], pending, dilemma: null, keyAt, hasKey: false }
   addLog(state, 'text', `[${config.name}] ${config.text}`)
+  if (isLocked(state)) addLog(state, 'system', '아래층으로 가는 문은 잠겨 있다. 이 층 어딘가에 숨겨진 열쇠를 찾아야 한다.')
   describePaths(state)
 }
 
@@ -79,7 +89,7 @@ export function dungeonActions(scenario, state) {
   const actions = pathsOf(dungeon).map(({ id, label }) => ({ id, label }))
   if (dungeon.contents[dungeon.position]?.chest)
     actions.unshift({ id: 'open', label: '상자를 연다' + moveHint(state, chestStat(state)).hint })
-  if (dungeon.position === dungeon.stairs) actions.unshift({ id: 'descend', label: '계단을 내려간다' })
+  if (dungeon.position === dungeon.stairs && !isLocked(state)) actions.unshift({ id: 'descend', label: '계단을 내려간다' })
   if (!dungeon.surveyed) actions.push({ id: 'survey', label: '주위를 살핀다' + moveHint(state, 'wits').hint })
   if (canCamp(scenario, state)) actions.push({ id: 'camp', label: `야영한다 (${scenario.items[cheapestFood(scenario, state)].name} 1개, 체력 절반 회복)` })
   return [...events, ...actions, ...(state.character.hp < state.character.maxHp ? healActions(scenario, state) : []), ...foodActions(scenario, state)]
@@ -168,10 +178,17 @@ function camp(scenario, state, rng) {
   meetMonster(scenario, state, rng)
 }
 
+const LOCKED = '아래층으로 가는 문이 굳게 잠겨 있다. 숨겨진 열쇠를 찾아 다시 와야 한다.'
+
 function arrive(scenario, state, rng) {
   const { dungeon } = state
   const isNew = !dungeon.visited.includes(dungeon.position)
   if (isNew) dungeon.visited.push(dungeon.position)
+  const foundKey = dungeon.position === dungeon.keyAt
+  if (foundKey) {
+    Object.assign(dungeon, { keyAt: null, hasKey: true })
+    addLog(state, 'gift', '벽돌 틈에서 무언가 반짝인다. 열쇠를 찾았다! 이제 아래층으로 가는 문을 열 수 있다.')
+  }
   let content = dungeon.contents[dungeon.position]
   if (content?.monster) return meetMonster(scenario, state, rng)
   if (patrol(scenario, state, rng)) {
@@ -184,14 +201,14 @@ function arrive(scenario, state, rng) {
     addLog(state, 'text', '지나온 길인데도 낯선 기척이 난다. 떠돌이 몬스터다!')
     return meetMonster(scenario, state, rng)
   }
-  if (isNew && !content && dungeon.position !== dungeon.stairs) {
+  if (isNew && !content && !foundKey && dungeon.position !== dungeon.stairs) {
     content = encounter(scenario, state, rng)
     if (content?.monster) return meetMonster(scenario, state, rng)
   }
   if (content?.chest) addLog(state, 'text', '먼지 쌓인 보물 상자가 놓여 있다. 자물쇠에 수상한 바늘이 보인다.')
   else if (content?.event) describeEvent(scenario, state)
-  else if (dungeon.position === dungeon.stairs) addLog(state, 'text', '아래층으로 내려가는 계단을 찾았다!')
-  else if (isNew) {
+  else if (dungeon.position === dungeon.stairs) addLog(state, 'text', isLocked(state) ? LOCKED : '아래층으로 내려가는 계단을 찾았다!')
+  else if (isNew && !foundKey) {
     const { flavor } = floorsOf(scenario, state)[dungeon.floor]
     addLog(state, 'text', flavor[Math.floor(rng() * flavor.length)])
   }
@@ -301,7 +318,7 @@ function openChest(scenario, state, rng) {
   if (damage) hurt(state, rollDice(damage, rng))
   if (character.hp === 0) return
   if (debility) weaken(state, debility)
-  applyEffects(scenario, state, [chest === 'relic' ? { relic: true } : { addItem: chest }], rng)
+  applyEffects(scenario, state, [['relic', 'gear'].includes(chest) ? { [chest]: true } : { addItem: chest }], rng)
   findSnack(scenario, state, SNACK.chest, rng)
   if (tier === 'miss') learnFromMiss(state, rng)
 }
@@ -324,9 +341,11 @@ export function winDungeonFight(scenario, state, rng) {
   }
   gainXp(state, combat.xp, rng)
   findSnack(scenario, state, SNACK.monster, rng)
+  if (floorsOf(scenario, state)[dungeon.floor].gear && rng() < GEAR_DROP) findGear(scenario, state, rng)
   if (renowned) rewardRelic(state, rng)
   if (dungeon.position === dungeon.stairs) {
     addLog(state, 'text', '아래층으로 내려가는 계단이 드러났다! 그 앞에 보스가 아끼던 보물이 놓여 있다.')
+    if (isLocked(state)) addLog(state, 'text', LOCKED)
     rewardRelic(state, rng)
     reviewFloor(state, rng)
   }

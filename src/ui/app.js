@@ -214,7 +214,7 @@ export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
       if (fate) {
         const reward = state.fatePoints < MAX_FATE_POINTS ? '운명점 +1' : '운명점 가득 참'
         const label = fate.ready
-          ? `0. 운명의 주사위 굴리기 (${reward})`
+          ? `0. 운명의 주사위 굴리기 (${reward}${state.dungeon ? ' · 길흉이 따름' : ''})`
           : `운명의 주사위: ${fate.charge}/${FATE_COST}턴 모음`
         buttons.push(el('button', { className: 'fate', disabled: !fate.ready, onclick: trustFate }, label))
       }

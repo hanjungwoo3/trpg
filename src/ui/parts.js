@@ -3,14 +3,15 @@ import { MAX_FATE_POINTS } from '../engine/game.js'
 import { describeSkill } from '../engine/combat.js'
 import { SANITY_MAX, agilityBonus, damageDie, followUps, headsChance, masteryOf, SKILLS } from '../rules/skills.js'
 import { DANGER_PACE, eventHere, storyOf } from '../engine/master.js'
+import { guardRate, wornGear } from '../engine/gear.js'
 import { groupName } from '../engine/dungeon.js'
 import { DEBILITIES, MAX_FOOD, headsBonus, isHungry, statOf } from '../engine/state.js'
-import { xpToNext } from '../engine/rewards.js'
+import { relicInfo, xpToNext } from '../engine/rewards.js'
 import { ATTACKS, resistances } from '../rules/elements.js'
+import { SLOTS, describeGear } from '../rules/gear.js'
 import { ALIGNMENTS, DEED_XP } from '../rules/alignments.js'
 import { JOBS } from '../rules/jobs.js'
 import { RACES } from '../rules/races.js'
-import { RELICS } from '../rules/relics.js'
 import { isDeadEnd, isOpen, neighbor } from '../rules/maze.js'
 import { STATS } from '../rules/character.js'
 import { el } from './dom.js'
@@ -51,17 +52,31 @@ function allyBar({ name, job, hp, maxHp }) {
 }
 
 /** 소지품 칸. 같은 아이템은 하나로 묶어 개수를 붙이고, 시작 선물은 맨 앞에 둔다. */
-function itemList(scenario, items, gift, relics) {
+function itemList(scenario, state) {
+  const { gift, relics, character: { items } } = state
   const chips = [...new Set(items)].map(id => {
-    const { name, heal, weapon, armor, food } = scenario.items[id]
-    const effect = food ? ` 배부름 +${food}` : heal ? ` 회복 ${heal}` : weapon ? ` 피해 +${weapon}` : armor ? ` 방어 +${armor}` : ''
+    const { name, heal, weapon, food } = scenario.items[id]
+    const effect = food ? ` 배부름 +${food}` : heal ? ` 회복 ${heal}` : weapon ? ` 피해 +${weapon}` : ''
     const count = items.filter(item => item === id).length
     return el('li', {}, count > 1 ? `${name} ×${count}` : name, effect && el('small', {}, effect))
   })
-  chips.push(...relics.map(id => el('li', { className: 'relic' }, RELICS[id].name, el('small', {}, ` ${RELICS[id].text}`))))
+  chips.push(...relics.map(id => relicInfo(state, id)).map(({ name, text }) => el('li', { className: 'relic' }, name, el('small', {}, ` ${text}`))))
   if (gift)
     chips.unshift(el('li', { className: gift.bad ? 'gift-chip bad' : 'gift-chip' }, gift.name, el('small', {}, ` ${gift.text}`)))
   return el('ul', { className: 'items', 'aria-label': '소지품' }, ...(chips.length ? chips : [el('li', { className: 'empty' }, '아직 없음')]))
+}
+
+/** 부위마다 입은 방어구. */
+function gearList(scenario, state) {
+  const worn = wornGear(scenario, state)
+  return el('ul', { className: 'items gear', 'aria-label': '방어구' }, ...Object.entries(SLOTS).map(([slot, label]) =>
+    el('li', { className: worn[slot] ? '' : 'empty' }, `${label}: ${worn[slot]?.name ?? '맨몸'}`, worn[slot] ? el('small', {}, ` ${describeGear(worn[slot])}`) : '')))
+}
+
+/** 열쇠를 찾아야 하는 층에서만 나오는 한 줄. */
+function keyLine({ hasKey, keyAt }) {
+  if (hasKey) return el('p', { className: 'key-line found' }, '열쇠를 찾았다: 계단의 문을 열 수 있다')
+  return keyAt == null ? '' : el('p', { className: 'key-line' }, '열쇠: 이 층 어딘가에 숨겨져 있다')
 }
 
 /** 선물로 바뀐 능력치에만 붙는 변화량. */
@@ -177,12 +192,12 @@ export function dungeonView(scenario, state) {
 }
 
 /** 가 본 칸과, 거기서 보이는 아직 안 가 본 칸(?)만 그리는 지도. 위쪽이 언제나 북쪽이다. */
-export function dungeonMap({ size, cells, contents, stairs, position, facing, visited, known = [] }) {
+export function dungeonMap({ size, cells, contents, stairs, position, facing, visited, known = [], keyAt }) {
   const seen = new Set(visited)
   const glimpsed = new Set(visited.flatMap(index =>
     [0, 1, 2, 3].filter(dir => isOpen(cells, index, dir)).map(dir => neighbor(size, index, dir))))
   const landmark = index =>
-    contents[index]?.chest ? ['chest', '■'] : contents[index]?.event ? ['event', '★'] : index === stairs ? ['stairs', '≡'] : null
+    known.includes(index) && index === keyAt ? ['key', '¶'] : contents[index]?.chest ? ['chest', '■'] : contents[index]?.event ? ['event', '★'] : index === stairs ? ['stairs', '≡'] : null
   const nodes = cells.map((_, index) => {
     if (!seen.has(index) && known.includes(index)) return el('span', { className: `cell ${landmark(index)[0]}` }, landmark(index)[1])
     if (!seen.has(index)) return el('span', { className: glimpsed.has(index) ? 'cell unknown' : 'cell' }, glimpsed.has(index) ? '?' : '')
@@ -196,7 +211,7 @@ export function dungeonMap({ size, cells, contents, stairs, position, facing, vi
   const grid = el('div', { className: 'map-grid', role: 'img', 'aria-label': `지도: ${cells.length}칸 중 ${visited.length}칸 탐험` }, ...nodes)
   grid.style.setProperty('--size', size)
   return el('div', { className: 'map' }, grid,
-    el('small', {}, '× 막다른 골목 · ? 안 가 본 길 · ! 몬스터 · ■ 상자 · ★ 사건 · ≡ 계단'))
+    el('small', {}, '× 막다른 골목 · ? 안 가 본 길 · ! 몬스터 · ■ 상자 · ★ 사건 · ≡ 계단 · ¶ 열쇠'))
 }
 
 /** 적의 종족과, 공격 종류별 저항(%). 저항이 0인 종류는 적지 않는다. */
@@ -226,8 +241,8 @@ function dangerLine(scenario, state) {
 
 /** 상태창의 두 묶음. 휴대폰에서는 vitals만 위에 고정되고 details는 본문 아래로 간다. */
 export function sheet(scenario, state) {
-  const { character, combat, dungeon, level, xp, fatePoints, curse, gift, sanity, relics } = state
-  const { name, job, stats, hp, maxHp, items } = character
+  const { character, combat, dungeon, level, xp, fatePoints, curse, gift, sanity } = state
+  const { name, job, stats, hp, maxHp } = character
   const perks = {
     might: `한 대에 d${damageDie(statOf(state, 'might'))}`,
     agility: `앞면 +${Math.round(agilityBonus(statOf(state, 'agility')) * 100)}%`,
@@ -235,7 +250,7 @@ export function sheet(scenario, state) {
   }
   const enemy = combat && el('div', { className: 'enemy' }, el('h2', {}, combat.name), elementLine(combat), hpBar('적 체력', combat.hp, combat.maxHp), sanityBar(combat.sanity, headsChance(combat.sanity)),
     combat.poison ? el('p', { className: 'poison' }, `독 ${combat.poison} (턴마다 피해)`) : '',
-    el('p', { className: 'intent' }, el('strong', {}, `준비: ${combat.skills[combat.next].name} `), describeSkill(combat.skills[combat.next])),
+    el('p', { className: 'intent' }, el('strong', {}, `준비: ${combat.skills[combat.next].name} `), describeSkill(combat.skills[combat.next]), Object.keys(state.gear).length ? ` → 방어구가 ${guardRate(scenario, state, combat.skills[combat.next])}% 막음` : ''),
     combat.others?.length ? el('p', { className: 'others' }, el('strong', {}, '뒤에: '), combat.others.map(({ name, hp, maxHp }) => `${name} ${hp}/${maxHp}`).join(', ')) : '')
   const scene = dungeon
     ? el('div', { className: 'explore' }, dungeonView(scenario, state), el('div', { className: 'side' }, enemy ?? '', dungeonMap(dungeon)))
@@ -248,7 +263,8 @@ export function sheet(scenario, state) {
     foodBar(state),
     state.ally ? allyBar(state.ally) : '',
     scene,
-    state.story ? dangerLine(scenario, state) : '')
+    state.story ? dangerLine(scenario, state) : '',
+    dungeon ? keyLine(dungeon) : '')
   const details = el('div', { className: 'details' },
     el('div', { className: 'stats' }, ...Object.entries(STATS).map(([key, label]) =>
       el('div', { className: 'stat-box' }, el('span', {}, label), ' ', el('strong', {}, String(statOf(state, key))), statChange(gift?.stats[key]),
@@ -259,7 +275,8 @@ export function sheet(scenario, state) {
     state.ally ? el('p', { className: 'job' }, el('strong', {}, `${josa(state.ally.name, '과', '와')}의 유대 ${state.ally.bond} `), '판정이 1만 모자라면 도와준다') : '',
     state.pet ? el('p', { className: 'job' }, el('strong', {}, `애완동물 ${state.pet.name} `), `턴마다 d4${state.pet.bonus ? ` +${state.pet.bonus}` : ''} 피해`) : '',
     el('p', { className: 'job' }, el('strong', {}, '숙련도 '), state.skills.map(id => `${SKILLS[id].name} ${state.mastery[id] ?? 0}% ${masteryOf(state.mastery[id]).name}`).join(' · ')),
-    el('div', { className: 'bag' }, el('strong', {}, '소지품'), itemList(scenario, items, gift, relics)),
+    el('div', { className: 'bag' }, el('strong', {}, '방어구'), gearList(scenario, state)),
+    el('div', { className: 'bag' }, el('strong', {}, '소지품'), itemList(scenario, state)),
     el('p', { className: 'fate-points', title: '합에서 지면 코인 하나를 되살리고, 판정에 실패하면 다시 굴립니다. 자동으로 1점을 씁니다.' },
       el('strong', {}, '운명점 '),
       el('span', { role: 'img', 'aria-label': `${MAX_FATE_POINTS}점 중 ${fatePoints}점` },

@@ -1,6 +1,7 @@
 import { EFFECT_KEYS } from '../engine/effects.js'
 import { MASTER_EFFECT_KEYS } from '../engine/master.js'
-import { resistError } from '../rules/elements.js'
+import { attackError, resistError } from '../rules/elements.js'
+import { SLOTS } from '../rules/gear.js'
 import { RACES } from '../rules/races.js'
 import { STATS } from '../rules/character.js'
 
@@ -33,11 +34,20 @@ export function validateScenario(scenario) {
     const wrong = resistError(enemy.resist) ?? (enemy.race && !RACES[enemy.race] ? `없는 종족 "${enemy.race}"` : null)
     if (wrong) errors.push(`${where}: ${wrong}`)
     if (!enemy.skills?.length) errors.push(`${where}: skills가 없음`)
+    for (const { name, attack, aim, area } of enemy.skills ?? []) {
+      const mistake = (attack && attackError(attack)) ?? (aim?.some(part => !SLOTS[part]) ? '없는 부위' : aim && area ? 'aim과 area는 함께 쓸 수 없음' : null)
+      if (mistake) errors.push(`${where}: "${name}" ${mistake}`)
+    }
     for (const { name, base, coin, coins } of enemy.skills ?? [])
       if (!name || !(base >= 0) || !(coin > 0) || !(coins >= 1)) errors.push(`${where}: 잘못된 스킬 "${name}"`)
     if (new Set(enemy.skills?.map(skill => skill.coins)).size !== (enemy.skills?.length ?? 0)) errors.push(`${where}: 공격 횟수(coins)가 같은 스킬이 있음`)
   }
 
+  for (const [id, { slot, defense, resist }] of Object.entries(scenario.items)) {
+    if (!slot) continue
+    const mistake = !SLOTS[slot] ? `없는 부위 "${slot}"` : !(defense >= 0) ? 'defense가 없음' : resistError(resist)
+    if (mistake) errors.push(`items.${id}: ${mistake}`)
+  }
   for (const [id, monster] of Object.entries(scenario.monsters ?? {})) skills(monster, `monsters.${id}`)
   const effects = (list, where) => {
     for (const effect of list ?? []) {
@@ -85,10 +95,12 @@ export function validateScenario(scenario) {
       for (const snack of dungeon.snacks ?? []) item(snack, `${id}.snacks`)
       dungeon.floors.forEach((floor, i) => {
         const where = `${id}.floors[${i}]`
-        for (const chest of floor.chests) if (chest !== 'relic') item(chest, where)
+        for (const chest of floor.chests) if (!['relic', 'gear'].includes(chest)) item(chest, where)
+        if (floor.chests.includes('gear') && !floor.gear?.length) errors.push(`${where}: gear 상자가 있는데 gear 목록이 없음`)
+        for (const id of floor.gear ?? []) if (!scenario.items[id]?.slot) errors.push(`${where}: 방어구가 아님 "${id}"`)
         for (const monster of [...floor.monsters, floor.guardian])
           if (monster && !scenario.monsters[monster]) errors.push(`${where}: 없는 몬스터 "${monster}"`)
-        if (floor.monsterCount + floor.chests.length + (floor.eventCount ?? 0) + 1 > floor.size ** 2 - 2) errors.push(`${where}: 칸이 모자람`)
+        if (floor.monsterCount + floor.chests.length + (floor.eventCount ?? 0) + 2 > floor.size ** 2 - 2) errors.push(`${where}: 칸이 모자람`)
         if (!floor.flavor.length) errors.push(`${where}: flavor가 없음`)
       })
       if (!dungeon.floors.at(-1).guardian) errors.push(`${id}: 마지막 층에 guardian이 없으면 끝낼 수 없음`)

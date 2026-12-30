@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'vitest'
-import { act, getActions, newGame } from '../src/engine/game.js'
+import { act, actByFate, FATE_COST, getActions, newGame } from '../src/engine/game.js'
 import { createAlly } from '../src/rules/allies.js'
 import { createCharacter } from '../src/rules/character.js'
+import { perkPower } from '../src/engine/state.js'
+import { AFFIXES } from '../src/rules/fortune.js'
 import { JOBS } from '../src/rules/jobs.js'
 import { distances, generateMaze, isOpen, neighbor } from '../src/rules/maze.js'
 import { chain, coins, dice, seeded } from './helpers.js'
@@ -10,7 +12,7 @@ const monster = { name: '쥐', face: '(rat)', text: '찍', hp: 12, defense: 10, 
 const floor = { name: '층', text: 't', size: 2, monsters: ['rat'], monsterCount: 0, chests: [], flavor: ['f'] }
 const scenario = {
   id: 'd', title: 'd', start: 'maze', deathScene: 'dead',
-  items: { potion: { name: '물약', heal: '1d4' }, sword: { name: '검', weapon: 2 }, shield: { name: '방패', armor: 2 } },
+  items: { potion: { name: '물약', heal: '1d4' }, sword: { name: '검', weapon: 2 }, shield: { name: '방패', slot: 'arms', defense: 40 }, cap: { name: '모자', slot: 'head', defense: 20, resist: { fire: 30 } }, helm: { name: '투구', slot: 'head', defense: 50 } },
   monsters: { rat: monster },
   scenes: {
     maze: { text: 'm', dungeon: { floors: [floor, { ...floor, guardian: 'rat' }], win: { next: 'won' } } },
@@ -90,13 +92,11 @@ test('상자는 함정 판정을 하고 한 번만 열린다', () => {
   expect(miss).toMatchObject({ xp: 1, character: { hp: 23, items: ['sword'] } })
 })
 
-test('검은 피해를, 방패는 방어를 올린다', () => {
+test('검은 피해를 올린다', () => {
   const foe = { monster: 'rat' }
-  const armed = act(scenario, start({ contents: [null, foe, null, null], items: ['sword', 'shield'] }), 'move:right', zero)
+  const armed = act(scenario, start({ contents: [null, foe, null, null], items: ['sword'] }), 'move:right', zero)
   // 2연타 (2 + d6(1) + 검 2) × 2 = 10, 추가 공격은 빗나감
   expect(act(scenario, armed, 'skill:slash', coins('HHT' + 'TT', 6, 1, 6, 1, 20, 2)).combat.hp).toBe(2)
-  // 합 패배, 적 공격 앞 5 - 방패 2 = 3
-  expect(act(scenario, armed, 'skill:gamble', coins('TH' + 'H')).character.hp).toBe(27)
 })
 
 test('계단으로 다음 층에 가고, 마지막 층의 수호자를 이기면 승리한다', () => {
@@ -402,5 +402,135 @@ describe('종족, 명성, 새 직업', () => {
     state.character.items = ['bread']
     expect(act(config, state, 'skill:slash', zero).log.map(entry => entry.text)).toContain('뭉치가 달려들어 문다!')
     expect(act(config, state, 'parley', chain(2, dice(6, 6, 6, 6), zero)).pet).toEqual({ name: '쥐', bonus: 3 })
+  })
+})
+
+describe('방어구와 광역', () => {
+  const foe = (skill, over) => ({ ...monster, hp: 60, skills: [{ ...monster.skills[0], ...skill }], ...over })
+  const fight = (config, setup = () => {}, group) => {
+    const state = start({ contents: [null, { monster: 'rat', ...(group && { group }) }, null, null] })
+    setup(state)
+    return act(config, state, 'move:right', zero)
+  }
+  // 합에 져서 앞면 한 대(5)를 맞는다. 그 뒤의 난수는 모두 0.99라 동료나 뒤의 적은 움직이지 않는다.
+  const lose = (config, state) => act(config, state, 'skill:gamble', chain(3, coins('TH' + 'H'), () => 0.99))
+  const withFoe = (skill, over) => ({ ...scenario, monsters: { rat: foe(skill, over) } })
+
+  test('빈 부위면 바로 입고, 입고 있으면 갈아입을지 고른다', () => {
+    const open = (chest, gear) => {
+      const state = act(scenario, start({ contents: [null, { chest }, null, null] }), 'move:right', zero)
+      state.gear = gear
+      return act(scenario, state, 'open', dice(6, 6, 6, 6))
+    }
+    expect(open('cap', {})).toMatchObject({ gear: { head: 'cap' }, rewards: [], character: { items: [] } })
+    const state = open('helm', { head: 'cap' })
+    expect(ids(state)).toEqual(['gear:helm', 'gear:none'])
+    expect(act(scenario, state, 'gear:helm').gear).toEqual({ head: 'helm' })
+    expect(act(scenario, state, 'gear:none')).toMatchObject({ gear: { head: 'cap' }, rewards: [] })
+  })
+
+  test('맞은 부위의 방어력과 저항만큼 피해가 준다', () => {
+    const hp = (skill, gear) => {
+      const config = withFoe(skill)
+      return lose(config, fight(config, state => { state.gear = gear })).character.hp
+    }
+    expect(hp({ aim: ['head'] }, {})).toBe(25)
+    expect(hp({ aim: ['arms'] }, { arms: 'shield' })).toBe(27) // 5 × 0.6
+    expect(hp({ aim: ['legs'] }, { arms: 'shield' })).toBe(25)
+    expect(hp({ aim: ['head'], attack: { fire: 100 } }, { head: 'cap' })).toBe(27) // 5 × 0.5 = 2.5 → 3
+    expect(hp({ area: true }, { head: 'helm', arms: 'shield' })).toBe(26) // 평균 23%: 5 × 0.77 = 3.85 → 4
+  })
+
+  test('연타는 노리는 부위를 돌아가며 때리고, 기록에 부위가 남는다', () => {
+    const config = withFoe({ coins: 3, aim: ['head', 'legs'] })
+    const state = act(config, fight(config), 'defend', chain(2, dice(6, 1, 6, 1), () => 0.99))
+    expect(state.log.find(({ roll }) => roll?.kind === 'strike').roll.hits.map(hit => hit.part)).toEqual(['머리', '다리', '머리'])
+  })
+
+  test('적의 광역 공격은 동료도 함께 맞는다', () => {
+    const config = withFoe({ area: true })
+    const state = lose(config, fight(config, state => { state.ally = createAlly({ name: '루나', job: 'warrior' }) }))
+    expect(state).toMatchObject({ character: { hp: 25 }, ally: { hp: 31 } }) // 5 × 0.5 = 2.5 → 3, 대신 맞지는 않는다
+  })
+
+  test('내 광역 기술은 뒤의 적도 저마다의 저항으로 때리고, 미리 보여 준다', () => {
+    const config = { ...scenario, monsters: { rat: foe(), bat: foe({}, { name: '박쥐', resist: { cold: -50 } }), fish: foe({}, { name: '물고기', resist: { cold: 200 } }) } }
+    const state = fight(config, state => { state.skills = ['tide'] }, [{ monster: 'bat' }, { monster: 'fish', hp: 10 }])
+    expect(getActions(config, state)[0].label).toContain('뒤: 박쥐 ×1.5, 물고기 치료 ×1')
+    // 4연타 × (2 + 코인 4 + d6 1) = 28. 박쥐 28 × 0.6 × 1.5 = 25, 물고기는 17 회복. 추가 공격은 빗나간다.
+    const next = act(config, state, 'skill:tide', chain(14, coins('HHHHT' + 'HHHH', 6, 1, 6, 1, 6, 1, 6, 1, 20, 2), () => 0.99))
+    expect(next.combat).toMatchObject({ hp: 32, others: [{ name: '박쥐', hp: 35 }, { name: '물고기', hp: 27 }] })
+  })
+})
+
+describe('열쇠', () => {
+  const locked = over => {
+    const state = start({ stairs: 1 })
+    Object.assign(state.dungeon, { keyAt: 2, hasKey: false }, over)
+    return state
+  }
+  test('열쇠를 찾기 전에는 계단을 내려갈 수 없다', () => {
+    let state = act(scenario, locked(), 'move:right', zero)
+    expect(ids(state)).not.toContain('descend')
+    expect(state.log.some(({ text }) => text.includes('잠겨'))).toBe(true)
+    state = act(scenario, act(scenario, state, 'move:left', () => 0.99), 'move:down', () => 0.99)
+    expect(state.dungeon).toMatchObject({ keyAt: null, hasKey: true })
+    state = act(scenario, act(scenario, state, 'move:up', () => 0.99), 'move:right', () => 0.99)
+    expect(ids(state)).toContain('descend')
+  })
+  test('다음 층이 있는 층에만, 시작과 계단이 아닌 칸에 숨긴다', () => {
+    for (let seed = 0; seed < 30; seed++) {
+      const { dungeon } = newGame(scenario, createCharacter({ name: '린', stats: { might: 2, agility: 2, wits: 2 } }), undefined, seeded(seed))
+      expect(dungeon.keyAt).not.toBeNull()
+      expect([dungeon.position, dungeon.stairs]).not.toContain(dungeon.keyAt)
+    }
+    expect(act(scenario, start({ stairs: 0 }), 'descend', seeded(3)).dungeon.keyAt).toBeNull()
+  })
+})
+
+describe('운명의 주사위의 길흉', () => {
+  const fate = (state, rng, config = scenario) => actByFate(config, { ...state, fateCharge: FATE_COST }, rng)
+  const texts = state => state.log.map(({ text }) => text).join('\n')
+  const right = [3, 1] // 오른쪽, 아래, 살펴보기 가운데 첫 번째
+
+  test('이동하면 무언가를 찾거나 곤란한 일을 겪고, 길흉은 상태에 남지 않는다', () => {
+    const good = fate(start(), dice(...right, 6, 4, 1, 1, 3, 3)) // 길, 빈칸의 글, 콧노래
+    expect(good).toMatchObject({ sanity: 12, dungeon: { position: 1 } })
+    expect(good).not.toHaveProperty('luck')
+    expect(fate(start(), dice(...right, 6, 3, 1, 1, 3, 2)).sanity).toBe(-12)
+    expect(fate(start(), dice(...right, 6, 6, 1, 1, 3, 2)).character.items).toEqual(['potion'])
+  })
+
+  test('길흉의 피해로는 쓰러지지 않는다', () => {
+    const state = start()
+    state.character.hp = 2
+    expect(fate(state, dice(...right, 6, 1, 1, 1, 3, 1, 4, 4, 4, 4))).toMatchObject({ character: { hp: 1 }, ended: false })
+  })
+
+  test('판정이 있는 행동이면 그 판정에 더하고, 직접 고르면 아무 일도 없다', () => {
+    const lucky = fate(start(), dice(3, 3, 6, 6, 6, 3, 6, 4)) // 7 + 지혜 1 + 대길 2 = 10
+    expect(texts(lucky)).toContain('= 10 → 완전한 성공')
+    expect(texts(act(scenario, start(), 'survey', dice(6, 3, 6, 4)))).toContain('= 8 ')
+  })
+
+  test('유물은 길흉에 따라 좋거나 나쁜 속성이 덧붙고, 그만큼 효과가 바뀐다', () => {
+    const pick = die => {
+      const state = start()
+      state.rewards = [{ kind: 'relic', options: ['whetstone', 'cloak'] }]
+      return fate(state, chain(2, dice(2, 1, 6, die), seeded(1)))
+    }
+    const [best, worst] = [pick(6), pick(1)]
+    expect(best.affixes.whetstone).toHaveLength(2)
+    expect(best.affixes.whetstone.some(id => AFFIXES[id].bad)).toBe(false)
+    expect(worst.affixes.whetstone.every(id => AFFIXES[id].bad)).toBe(true)
+    expect(perkPower({ ...best, affixes: { whetstone: ['dull'] } }, 'weapon')).toBe(0)
+  })
+
+  test('상자의 방어구는 길흉만큼 방어력이 달라진다', () => {
+    const state = act(scenario, start({ contents: [null, { chest: 'cap' }, null, null] }), 'move:right', zero)
+    const actions = ids(state).length
+    const next = fate(state, dice(actions, ids(state).indexOf('open') + 1, 6, 6, 6, 6, 6, 6))
+    expect(next).toMatchObject({ gear: { head: 'cap' }, forge: { cap: 10 } })
+    expect(texts(next)).toContain('모자 +10 (머리 · 방어 30%')
   })
 })

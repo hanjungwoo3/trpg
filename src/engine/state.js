@@ -1,5 +1,6 @@
 import { STATS } from '../rules/character.js'
 import { JOBS } from '../rules/jobs.js'
+import { affixPower } from '../rules/fortune.js'
 import { relicPower } from '../rules/relics.js'
 import { rollDice } from '../rules/dice.js'
 import { agilityBonus, clampSanity } from '../rules/skills.js'
@@ -9,8 +10,8 @@ export const MAX_FATE_POINTS = 3
 /** 배부름(state.food)은 100에서 시작해 한 걸음마다 1씩 준다. HUNGRY 이하면 배가 고프다. */
 export const MAX_FOOD = 100
 export const HUNGRY = 30
-/** 유물과 직업의 특기를 더한 효과. */
-export const perkPower = (state, key) => relicPower(state.relics, key) + (JOBS[state.character.job]?.effect[key] ?? 0)
+/** 유물(덧붙은 속성까지)과 직업의 특기를 더한 효과. */
+export const perkPower = (state, key) => relicPower(state.relics, key) + affixPower(state.affixes, key) + (JOBS[state.character.job]?.effect[key] ?? 0)
 
 /** 쇠약: 능력치마다 하나씩 걸리고, 야영하면 낫는다. */
 export const DEBILITIES = { might: '기운 빠짐', agility: '손 떨림', wits: '멍함' }
