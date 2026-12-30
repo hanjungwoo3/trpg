@@ -15,7 +15,7 @@ test('던전은 항상 끝나고, 웬만큼 하면 이기지만 질 수도 있�
   let wins = 0
   for (let seed = 0; seed < runs; seed++) {
     const rng = seeded(seed)
-    let state = newGame(scenario, createCharacter({ name: '린', stats: { might: 2, agility: 2, wits: 2 } }), undefined, rng)
+    let state = newGame(scenario, createCharacter({ name: '린', stats: { might: 2, agility: 2, wits: 2 }, job: 'warrior' }), undefined, rng, { name: '루나', job: 'priest' })
     for (let turn = 0; !state.ended; turn++) {
       if (turn > 2000) throw new Error(`seed ${seed}: 끝나지 않음`)
       state = act(scenario, state, dungeonBot(getActions(scenario, state), state), rng)

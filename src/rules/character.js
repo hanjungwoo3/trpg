@@ -1,3 +1,5 @@
+import { JOBS } from './jobs.js'
+
 export const STATS = { might: '힘', agility: '민첩', wits: '지혜' }
 export const STAT_POINTS = 6
 export const STAT_MAX = 4
@@ -24,9 +26,10 @@ export function validateCharacter({ name, stats }) {
 
 export const maxHpFor = stats => 26 + stats.might * 2
 
-export function createCharacter({ name, stats }) {
+/** job은 JOBS의 id. 없으면 특기도 직업 스킬도 없는 모험가다. */
+export function createCharacter({ name, stats, job = null, alignment = null }) {
   const error = validateCharacter({ name, stats })
   if (error) throw new Error(error)
-  const maxHp = maxHpFor(stats)
-  return { name: name.trim(), stats: { ...stats }, hp: maxHp, maxHp, items: [] }
+  const maxHp = maxHpFor(stats) + (JOBS[job]?.maxHp ?? 0)
+  return { name: name.trim(), job, alignment, stats: { ...stats }, hp: maxHp, maxHp, items: [] }
 }

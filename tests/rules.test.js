@@ -1,10 +1,12 @@
 import { describe, expect, test } from 'vitest'
 import { josa } from '../src/josa.js'
 import { createCharacter, randomStats, validateCharacter } from '../src/rules/character.js'
-import { rollCheck } from '../src/rules/check.js'
+import { moveOdds, rollCheck, rollMove } from '../src/rules/check.js'
 import { clash, clashOdds } from '../src/rules/clash.js'
 import { RELICS, offerRelics } from '../src/rules/relics.js'
-import { SKILLS, START_SKILLS, agilityBonus, learnSkill, damageDie, followUps, headsChance } from '../src/rules/skills.js'
+import { STEADY, attackError, matchup, readWeakness, resistError, resistances } from '../src/rules/elements.js'
+import { JOBS } from '../src/rules/jobs.js'
+import { SKILLS, START_SKILLS, agilityBonus, learnSkill, damageDie, followUps, headsChance, masteryOf, practice } from '../src/rules/skills.js'
 import { rollDice } from '../src/rules/dice.js'
 import { coins, dice, seeded } from './helpers.js'
 
@@ -104,4 +106,66 @@ test('능력치가 오르면 피해 주사위, 앞면 확률, 추가 공격이 �
 test('받침에 맞는 조사를 붙인다', () => {
   expect(josa('꼬마 용', '을', '를')).toBe('꼬마 용을')
   expect(josa('지혜', '을', '를')).toBe('지혜를')
+})
+
+describe('2d6 판정', () => {
+  test.each([[10, 'full'], [9, 'partial'], [7, 'partial'], [6, 'miss']])('합계 %i은 %s', (total, tier) =>
+    expect(rollMove(total - 7, dice(6, 3, 6, 4))).toMatchObject({ total, tier }))
+  test('보정치 0이면 성공 1/6, 실패 5/12', () => {
+    const { full, partial, miss } = moveOdds(0)
+    expect(full).toBeCloseTo(1 / 6)
+    expect(miss).toBeCloseTo(5 / 12)
+    expect(full + partial + miss).toBeCloseTo(1)
+  })
+})
+
+describe('공격력과 저항', () => {
+  test.each([
+    [{ fire: 100 }, {}, 1], [undefined, { fire: 50 }, 1], [{ fire: 100 }, { fire: -50 }, 1.5], [{ fire: 100 }, { fire: 200 }, -1],
+    [{ slash: 50, fire: 50 }, { slash: 50, fire: -50 }, 1], // 0.25 + 0.75
+    [{ slash: 100 }, { physical: 100 }, 0], [{ slash: 50, fire: 50 }, { physical: 100 }, 0.5], [{ energy: 100 }, { magic: 100 }, 0],
+  ])('%o 공격 → 저항 %o: %d배', (attack, resist, value) => {
+    const { scale, heals } = matchup(attack, { resist })
+    expect(heals ? -scale : scale).toBe(value)
+  })
+  test('약점일 때의 보너스를 더하고 종족 특효를 곱한다. 통하지 않는 공격은 그대로다', () => {
+    expect(matchup({ fire: 100 }, { resist: { fire: -50 } }, { strong: 0.4, slay: 0.5 }).scale).toBe(2.85)
+    expect(matchup({ fire: 100 }, { resist: { fire: 100 } }, { strong: 0.4, slay: 0.5 }).scale).toBe(0)
+  })
+  test('묶어 적은 저항을 종류별 값이 덮어쓴다', () => {
+    expect(resistances({ resist: { magic: 100, cold: -20 } })).toMatchObject({ fire: 100, cold: -20, slash: 0 })
+    expect(resistError({ physical: 120 })).toContain('100 이하')
+    expect(resistError({ wind: 10 })).toContain('없는 저항')
+  })
+  test('겉모습에서 약점과 면역을 읽는다', () => {
+    expect(readWeakness({ resist: { physical: 100, fire: 200, cold: -50 } })).toBe('냉기에 약해 보인다. 물리 공격은 통하지 않을 것 같다. 화염을 맞으면 오히려 기운을 차릴 것 같다.')
+    expect(readWeakness({})).toBe('')
+  })
+  test('기술의 공격력은 합이 100%이고, 쉬지 않는 3연타는 적을 치료하지 않는 종류만 쓴다', () => {
+    expect(attackError({ fire: 50, cold: 50 })).toContain('함께')
+    for (const { name, attack, coins, cooldown } of Object.values(SKILLS)) {
+      expect(attackError(attack), name).toBeNull()
+      if (coins === 3) expect([cooldown, Object.keys(attack).every(key => STEADY.includes(key))], name).toEqual([0, true])
+    }
+  })
+  test('숙련도는 쓸수록 오르고 100에서 멈춘다', () => {
+    expect(practice(undefined, true)).toBe(2)
+    expect(practice(99, false)).toBe(100)
+    expect([0, 30, 60, 100].map(points => masteryOf(points).power)).toEqual([0, 1, 2, 3])
+  })
+})
+
+describe('직업', () => {
+  test('모든 스킬은 정확히 한 직업의 것이고, 시작 스킬에는 쉬지 않는 3연타가 있다', () => {
+    const all = Object.values(JOBS).flatMap(({ start, learn }) => [...start, ...learn])
+    expect(all.sort()).toEqual(Object.keys(SKILLS).sort())
+    for (const { start } of Object.values(JOBS)) {
+      expect(start.map(id => SKILLS[id].coins)).toEqual([3, 2, 1])
+      expect(start.some(id => ['fire', 'cold', 'poison', 'energy'].some(key => SKILLS[id].attack[key]))).toBe(true)
+    }
+  })
+  test('추천 능력치로 캐릭터를 만들 수 있고 전사는 체력이 높다', () => {
+    for (const [job, { stats }] of Object.entries(JOBS)) expect(createCharacter({ name: '린', stats, job }).job).toBe(job)
+    expect(createCharacter({ name: '린', stats: { might: 2, agility: 2, wits: 2 }, job: 'warrior' }).maxHp).toBe(38)
+  })
 })

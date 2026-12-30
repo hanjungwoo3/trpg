@@ -1,13 +1,26 @@
 import { act, actByFate, FATE_COST, getActions, getFate, MAX_FATE_POINTS, newGame } from '../engine/game.js'
 import { STATS, STAT_MAX, STAT_POINTS, createCharacter, randomStats, validateCharacter } from '../rules/character.js'
 import { randomGift } from '../rules/gifts.js'
+import { ALIGNMENTS, DEED_XP } from '../rules/alignments.js'
+import { ALLIES } from '../rules/allies.js'
+import { JOBS } from '../rules/jobs.js'
 import { randomName } from '../rules/names.js'
+import { SKILLS } from '../rules/skills.js'
 import { findScenario, scenarios } from '../scenarios/index.js'
 import { clearSave, load, save } from '../storage.js'
 import { el } from './dom.js'
 import { movePad } from './pad.js'
 import { animateEntries, logEntry, sheet } from './parts.js'
 import { showStage } from './stage.js'
+
+/** 기술이 지금 마주 보는 적에게 주는 영향. effect는 피해 배율이고 음수면 치료다. */
+function impactOf(effect) {
+  if (effect < 0) return { className: 'heals', text: `✚ 적을 치료 ×${-effect}` }
+  if (effect === 0) return { className: 'useless', text: '✕ 안 통함' }
+  if (effect > 1) return { className: 'strong', text: `▲ 효과 좋음 ×${effect}` }
+  if (effect < 1) return { className: 'weak', text: `▼ 효과 약함 ×${effect}` }
+  return { className: 'plain', text: '● 보통 ×1' }
+}
 
 const ARROWS = { ArrowUp: 'move:up', ArrowLeft: 'move:left', ArrowRight: 'move:right', ArrowDown: 'move:down' }
 
@@ -32,13 +45,18 @@ export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
         : '',
       ...scenarios.map(scenario =>
         el('button', { onclick: () => showCreate(scenario) }, `새 게임: ${scenario.title}`)),
+      el('p', { className: 'credit' }, '일부 규칙은 Sage LaTorra와 Adam Koebel의 Dungeon World(CC BY 3.0)를 바탕으로 고쳐 만들었습니다.'),
     )
   }
 
   function showCreate(scenario) {
     onKey = null
-    const stats = Object.fromEntries(Object.keys(STATS).map(key => [key, 2]))
+    let job = 'warrior'
+    let allyJob = 'priest'
+    let alignment = 'good'
+    const stats = { ...JOBS[job].stats }
     const name = el('input', { id: 'name', maxLength: 20, autocomplete: 'off', value: randomName(rng) })
+    const allyName = randomName(rng, name.value)
     const reroll = el('button', {
       type: 'button',
       onclick: () => {
@@ -75,7 +93,36 @@ export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
       return { key, value, minus, plus, node: el('div', { className: 'stat' }, el('span', {}, label), minus, value, plus) }
     })
 
+    // 직업을 고르면 어울리는 능력치로 바꿔 준다. 주사위에 맡긴 뒤에는 능력치를 건드리지 않는다.
+    const jobButtons = Object.entries(JOBS).map(([id, { name, text, start }]) => el('button', {
+      type: 'button', value: id,
+      onclick: () => {
+        job = id
+        if (!rolled) Object.assign(stats, JOBS[id].stats)
+        refresh()
+      },
+    }, el('strong', {}, name), text, el('br', {}), `시작: ${start.map(skill => SKILLS[skill].name).join(', ')}`))
+
+    const allyButtons = Object.entries(ALLIES).map(([id, { text }]) => el('button', {
+      type: 'button', value: id,
+      onclick: () => {
+        allyJob = id
+        refresh()
+      },
+    }, el('strong', {}, JOBS[id].name), text))
+
+    const alignmentButtons = Object.entries(ALIGNMENTS).map(([id, { name, text }]) => el('button', {
+      type: 'button', value: id,
+      onclick: () => {
+        alignment = id
+        refresh()
+      },
+    }, el('strong', {}, name), text))
+
     function refresh() {
+      for (const button of alignmentButtons) button.setAttribute('aria-pressed', String(button.value === alignment))
+      for (const button of allyButtons) button.setAttribute('aria-pressed', String(button.value === allyJob))
+      for (const button of jobButtons) button.setAttribute('aria-pressed', String(button.value === job))
       const left = STAT_POINTS - Object.values(stats).reduce((a, b) => a + b, 0)
       remaining.textContent = `남은 점수: ${left}`
       for (const { key, value, minus, plus } of rows) {
@@ -93,11 +140,13 @@ export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
 
     const form = el('form', {},
       el('label', { htmlFor: 'name' }, '이름'), el('div', { className: 'name-row' }, name, reroll),
-      remaining, ...rows.map(row => row.node), rollStats, rollNote, start)
+      el('fieldset', { className: 'jobs' }, el('legend', {}, '직업'), ...jobButtons),
+      el('fieldset', { className: 'jobs allies' }, el('legend', {}, `동료 ${allyName} (스스로 싸웁니다)`), ...allyButtons),
+      el('fieldset', { className: 'jobs' }, el('legend', {}, `성향 (층마다 한 번 경험치 +${DEED_XP})`), ...alignmentButtons), remaining, ...rows.map(row => row.node), rollStats, rollNote, start)
     form.onsubmit = event => {
       event.preventDefault()
       if (start.disabled) return
-      const state = newGame(scenario, createCharacter({ name: name.value, stats }), rolled ? randomGift(stats, rng) : undefined, rng)
+      const state = newGame(scenario, createCharacter({ name: name.value, stats, job, alignment }), rolled ? randomGift(stats, rng) : undefined, rng, { name: allyName, job: allyJob })
       save(state)
       showGame(scenario, state)
     }
@@ -111,12 +160,15 @@ export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
 
   function showGame(scenario, initial) {
     let state = initial
-    let shown = 0
+    // 이어할 때는 마지막 행동의 글부터 보여 준다. 행동한 적이 없으면 처음부터다.
+    let shown = Math.max(0, state.log.findLastIndex(entry => entry.type === 'action'))
+    let opened = false
     const status = el('header', { className: 'sheet', 'aria-label': '상태창' })
     const log = el('section', { className: 'log', role: 'log', 'aria-label': '이야기' })
     const actions = el('nav', { className: 'actions', 'aria-label': '행동' })
     root.className = 'table'
-    root.replaceChildren(status, el('div', { className: 'page' }, el('h1', {}, scenario.title), log, actions))
+    const page = el('div', { className: 'page' }, el('h1', {}, scenario.title), log, actions)
+    root.replaceChildren(status, page)
 
     const choose = id => advance(act(scenario, state, id, rng))
     const trustFate = () => advance(actByFate(scenario, state, rng))
@@ -142,18 +194,22 @@ export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
     function render() {
       status.replaceChildren(...sheet(scenario, state))
 
-      // 새로 생긴 기록만 덧붙여야 화면 낭독기가 지난 이야기를 다시 읽지 않는다.
+      // 책장을 넘기듯 지난 글은 지우고 이번 행동의 글만 남긴다.
       const added = state.log.slice(shown).map(logEntry)
-      if (shown) animateEntries(added)
-      log.append(...added)
+      if (opened) animateEntries(added)
+      opened = true
+      log.replaceChildren(...added)
       shown = state.log.length
 
       const available = getActions(scenario, state)
       const isMove = ({ id }) => id.startsWith('move:')
       const moves = available.filter(isMove).map(({ id }) => id)
       const others = available.filter(action => !isMove(action)) // 숫자 키는 이동을 뺀 행동에 붙는다.
-      const buttons = others.map(({ id, label, disabled }, i) =>
-        el('button', { value: id, disabled: !!disabled, onclick: () => choose(id) }, `${i + 1}. ${label}`))
+      const buttons = others.map(({ id, label, disabled, effect }, i) => {
+        const impact = effect === undefined ? null : impactOf(effect)
+        return el('button', { value: id, disabled: !!disabled, className: impact ? `skill ${impact.className}` : '', onclick: () => choose(id) },
+          el('span', {}, `${i + 1}. ${label}`), impact ? el('strong', { className: 'impact-tag' }, impact.text) : '')
+      })
       const fate = getFate(scenario, state)
       if (fate) {
         const reward = state.fatePoints < MAX_FATE_POINTS ? '운명점 +1' : '운명점 가득 참'
@@ -181,7 +237,8 @@ export function mountApp(root, { rng = Math.random, stage = showStage } = {}) {
       }
       const focusable = [...buttons, ...actions.querySelectorAll('.pad button')]
       focusable.find(button => !button.disabled)?.focus({ preventScroll: true })
-      added[0]?.scrollIntoView({ block: 'start' })
+      scrollTo(0, 0)
+      if (state.ended) log.lastElementChild.scrollIntoView({ block: 'center' }) // 마지막 전투 기록이 길어도 결말이 먼저 보인다.
     }
     render()
   }

@@ -1,0 +1,416 @@
+{
+  "stories": {
+    "birthday": {
+      "name": "백 년 만의 생일",
+      "intro": "오늘은 꼬마 용 파삭이의 백 번째 생일. 초대장을 아무리 보내도 손님이 없자, 파삭이는 자정에 마을을 통째로 잔칫상 위로 옮겨 올 작정이다. 집도, 우물도, 자고 있는 촌장님도 함께!",
+      "danger": "자정의 초대장",
+      "guardians": {
+        "slimeking": "잔치 접수대에 왕관을 쓴 거대한 슬라임이 앉아 있다. \"초대장 없는 손님은 짐을 이겨야 들어간다! 아니면 간식을 내놓거나!\"",
+        "boneking": "해골 임금님이 왕좌에서 축사를 연습하고 있다. \"친애하는 손님 여러분... 앗, 진짜 손님이군! 잔치 전에 몸 좀 풀어 볼까?\"",
+        "dragon": "고깔모자를 쓴 파삭이가 케이크 뒤에서 튀어나온다. \"진짜 왔다! 생일 선물은 신나는 한판 승부로 받을게!\""
+      },
+      "steps": [
+        { "text": "어디선가 폭죽 터지는 소리가 난다. 벽에 걸린 시계들이 한꺼번에 아홉 시를 알린다. 마음이 급해진다.", "effects": [{ "sanity": -10 }] },
+        { "text": "복도에 색종이가 날린다. 잔치를 도우러 온 몬스터들이 우르르 몰려든다.", "effects": [{ "spawn": 2 }] },
+        { "text": "달콤한 냄새가 퍼진다. 케이크를 미리 맛본 보스들이 기운을 차렸다.", "effects": [{ "bossHp": 10 }] },
+        { "text": "댕, 댕, 댕... 자정이다! 머리 위에서 마을이 통째로 덜컹거리는 소리가 들린다.", "effects": [{ "bossHp": 10 }] }
+      ],
+      "events": ["postmouse", "cakeghost", "balloon"],
+      "victory": "자정이 되기 전이었다. 마을은 제자리에 있고, 파삭이는 난생처음 초대장 없이 찾아온 손님과 촛불을 껐다.",
+      "late": "이미 자정이 지나 마을은 미궁 천장에 거꾸로 매달려 있었다. 다행히 촌장님은 아직 주무신다. 파삭이가 머쓱하게 웃으며 마을을 하나씩 되돌려 놓는다."
+    },
+    "lullaby": {
+      "name": "잠들지 못하는 용",
+      "intro": "파삭이가 아끼던 자장가 오르골이 사라졌다. 벌써 이레째 잠들지 못한 파삭이가 발을 쿵쿵 구를 때마다 뒷산이 조금씩 무너진다. 더 늦기 전에 재워야 한다.",
+      "danger": "무너지는 뒷산",
+      "guardians": {
+        "slimeking": "왕관을 쓴 거대한 슬라임이 귀마개를 낀 채 솟아오른다. \"윗집 아니, 아랫집 용 때문에 한숨도 못 잤다! 짐은 지금 몹시 예민하다!\"",
+        "boneking": "눈 밑이 퀭한 해골 임금님이 일어선다. 원래 퀭했는지는 알 수 없다. \"조용히 해 주겠나, 아니면 조용히 시켜 줄까?\"",
+        "dragon": "눈이 새빨간 파삭이가 베개를 껴안고 있다. \"안 졸려! 하나도 안 졸려! 지칠 때까지 놀아 주면... 조금 졸릴지도 몰라.\""
+      },
+      "steps": [
+        { "text": "쿵! 천장에서 돌가루가 떨어진다. 멀리서 \"안 졸리다니까!\" 하는 외침이 들린다.", "effects": [{ "sanity": -10 }] },
+        { "text": "쿵, 쿵! 잠을 설친 몬스터들이 씩씩거리며 복도로 나온다.", "effects": [{ "spawn": 2 }] },
+        { "text": "기둥에 금이 간다. 잠이 모자란 보스들이 점점 사나워진다.", "effects": [{ "bossHp": 10 }] },
+        { "text": "우르르! 뒷산의 한쪽이 무너졌다. 파삭이는 졸려서 더 심통이 났다.", "effects": [{ "bossHp": 10 }] }
+      ],
+      "events": ["springbox", "choirbats", "pillowfort"],
+      "victory": "실컷 뛰어논 파삭이가 하품을 한다. 당신이 자장가 첫 마디를 흥얼거리자마자 눈이 스르르 감긴다. 뒷산은 무사하다.",
+      "late": "파삭이는 마침내 꾸벅꾸벅 졸기 시작했지만 뒷산은 반쪽이 되었다. 마을 사람들은 전망이 좋아졌다며 의외로 기뻐한다."
+    },
+    "crown": {
+      "name": "자라나는 미궁",
+      "intro": "파삭이가 장난감 상자에서 꺼낸 '무럭무럭 왕관' 때문에 미궁이 자라고 있다. 매시간 방이 하나씩 늘고, 어제는 마을 우물 바닥에 문이 생겼다. 마을까지 미궁이 되기 전에 왕관을 벗겨야 한다.",
+      "danger": "마을로 뻗는 미궁",
+      "guardians": {
+        "slimeking": "왕관을 두 개 겹쳐 쓴 거대한 슬라임이 솟아오른다. \"하나는 가짜라고? 상관없다. 많을수록 임금답다!\"",
+        "boneking": "해골 임금님이 새로 생긴 방의 도배를 살피다 돌아본다. \"궁궐이 넓어지는데 왜 말리나? 청소할 사람이 없는 건 인정하네만.\"",
+        "dragon": "제 머리보다 큰 왕관을 쓴 파삭이가 비틀거린다. \"안 벗겨져! 힘껏 부딪치면 벗겨질지도 몰라. 간다!\""
+      },
+      "steps": [
+        { "text": "방금 지나온 벽에 문이 하나 더 생겼다. 문은 모르는 척 휘파람을 분다. 길을 잃을 것만 같다.", "effects": [{ "sanity": -10 }] },
+        { "text": "새로 생긴 방에서 몬스터들이 이삿짐을 들고 나온다.", "effects": [{ "spawn": 2 }] },
+        { "text": "왕관이 웅웅 울린다. 보스들의 몸집이 한 뼘씩 커졌다.", "effects": [{ "bossHp": 10 }] },
+        { "text": "위쪽에서 비명과 함께 빵 냄새가 난다. 미궁이 마을 빵집까지 닿았다!", "effects": [{ "bossHp": 10 }] }
+      ],
+      "events": ["mole", "wallpaper", "doorkid"],
+      "victory": "왕관이 데구루루 굴러 떨어지자 미궁이 바람 빠지듯 줄어든다. 우물 바닥의 문도 얌전히 사라졌다.",
+      "late": "왕관은 벗겨졌지만 빵집 지하는 그대로 미궁으로 남았다. 빵집은 '미궁 맛집'으로 소문이 나 줄이 끊이지 않는다."
+    }
+  },
+  "events": {
+    "postmouse": {
+      "name": "길 잃은 배달부", "face": "<:3 )~[✉]",
+      "text": "우체부 모자를 쓴 생쥐가 산더미 같은 초대장 앞에서 울고 있다. \"자정까지 다 돌려야 하는데, 주소가 전부 '아무나'래요.\"",
+      "options": [
+        { "label": "초대장 뭉치를 번쩍 들어 숨긴다", "stat": "might",
+          "full": { "text": "초대장이 감쪽같이 사라졌다. 생쥐는 처음으로 휴가를 얻었다며 꾸벅 인사한다.", "effects": [{ "delay": 40, "xp": 2 }] },
+          "partial": { "text": "숨기기는 했는데 초대장 하나가 빽 소리를 지른다.", "choose": [
+            { "label": "입을 틀어막는다. 손을 물리더라도", "text": "앙! 종이에 물리면 의외로 아프다.", "effects": [{ "damage": "1d6", "delay": 40 }] },
+            { "label": "그냥 도망친다", "text": "초대장 절반은 숨겼다. 이만하면 됐다.", "effects": [{ "delay": 15 }] }
+          ] },
+          "miss": { "text": "뭉치가 와르르 무너지며 초대장들이 새처럼 날아간다.", "effects": [{ "hasten": 15 }] } },
+        { "label": "진짜 주소를 함께 추리한다", "stat": "wits",
+          "full": { "text": "'아무나'는 당신이었다! 생쥐가 감격하며 비밀 지도를 내민다.", "effects": [{ "delay": 25, "reveal": true }] },
+          "partial": { "text": "반쯤 맞혔다. 생쥐가 간식을 나눠 주지만 시간이 꽤 흘렀다.", "effects": [{ "addItem": "potion", "hasten": 10 }] },
+          "miss": { "text": "당신도 헷갈리기 시작했다. 아무나란 대체 누구인가?", "effects": [{ "sanity": -15 }] } }
+      ]
+    },
+    "cakeghost": {
+      "name": "케이크 굽는 유령", "face": "~(>o<)~[iii]",
+      "text": "앞치마를 두른 유령이 삼 층 케이크 앞에서 떨고 있다. \"초가 백 개나 되는데 불이 무서워요. 이게 완성되면 잔치가 시작될 텐데...\"",
+      "options": [
+        { "label": "촛불을 하나씩 재빨리 끈다", "stat": "agility",
+          "full": { "text": "후, 후, 후! 케이크는 미완성이 되었고 유령은 안심하며 한 조각을 떼어 준다.", "effects": [{ "delay": 40, "heal": "2d6" }] },
+          "partial": { "text": "아흔아홉 개를 껐다. 마지막 하나가 옷자락에 옮겨붙는다.", "choose": [
+            { "label": "케이크에 뛰어들어 끈다", "text": "푹신하다. 케이크는 망했지만 잔치도 늦어졌다. 온몸이 끈적하고 부끄럽다.", "effects": [{ "delay": 40, "sanity": -15 }] },
+            { "label": "손으로 두드려 끈다", "text": "앗 뜨거! 그래도 케이크는 지켰다.", "effects": [{ "damage": "2d4", "heal": "1d4", "maxHp": 3 }] }
+          ] },
+          "miss": { "text": "입김이 너무 약했다. 촛불이 화가 나서 덤벼든다!", "effects": [{ "fight": "ember" }] } },
+        { "label": "한 입만 먹어 본다", "stat": "wits",
+          "full": { "text": "독도 함정도 아닌, 그냥 아주 맛있는 케이크다. 온몸에 힘이 솟는다.", "effects": [{ "maxHp": 6, "food": 60 }] },
+          "partial": { "text": "맛있지만 너무 달다. 유령이 새로 굽느라 허둥댄다.", "effects": [{ "food": 60, "hasten": 10 }] },
+          "miss": { "text": "장식용 비누였다. 말할 때마다 거품이 나온다.", "effects": [{ "damage": "2d4", "sanity": -10 }] } }
+      ]
+    },
+    "balloon": {
+      "name": "삐친 풍선", "face": "( `3´ )~~~",
+      "text": "용 모양 풍선이 천장 구석에서 등을 돌리고 있다. \"파삭이는 해마다 나만 데리고 잔치했는데. 올해는 진짜 손님을 부른대.\"",
+      "options": [
+        { "label": "함께 가자고 설득한다", "stat": "wits",
+          "full": { "text": "풍선이 못 이기는 척 내려온다. \"파삭이가 간지럼을 타는 곳, 알려 줄까?\"", "effects": [{ "delay": 30, "bossHp": -15 }] },
+          "partial": { "text": "풍선이 조건을 건다. \"나를 웃겨 봐. 아니면 맛있는 거라도 주든가.\"", "choose": [
+            { "label": "온 힘을 다해 우스꽝스러운 춤을 춘다", "text": "풍선이 깔깔 웃다 바람이 샜다. 당신의 자존심도 조금 샜다.", "effects": [{ "sanity": -20, "bossHp": -15 }] },
+            { "label": "그냥 달래 주고 간다", "text": "풍선이 훌쩍이며 손을 흔든다. 마음이 조금 따뜻해졌다.", "effects": [{ "sanity": 15 }] }
+          ] },
+          "miss": { "text": "풍선이 더 삐쳐서 파삭이에게 일러바치러 간다.", "effects": [{ "hasten": 20 }] } },
+        { "label": "끈을 낚아채 천장까지 날아오른다", "stat": "agility",
+          "full": { "text": "천장에 숨겨 둔 생일 선물 더미를 찾아냈다!", "effects": [{ "relic": true }] },
+          "partial": { "text": "선물을 집었지만 풍선이 몸을 비튼다. 꽤 높은 곳에서 떨어졌다.", "effects": [{ "addItem": "potion", "damage": "2d6" }] },
+          "miss": { "text": "빵! 풍선이 터지는 소리에 온 층이 깨어난다.", "effects": [{ "spawn": 2, "damage": "1d6" }] } }
+      ]
+    },
+    "springbox": {
+      "name": "태엽 더미", "face": "{@} {@}",
+      "text": "톱니와 태엽이 산처럼 쌓여 있다. 그 속에서 희미하게 자장가 한 소절이 새어 나온다. 오르골의 태엽이 이 안에 있다!",
+      "options": [
+        { "label": "소리를 따라 태엽을 찾는다", "stat": "wits",
+          "full": { "text": "찾았다! 태엽을 감자 부드러운 소리가 퍼지고, 발 구르는 소리가 한동안 잦아든다.", "effects": [{ "delay": 40, "sanity": 10 }] },
+          "partial": { "text": "태엽을 찾았는데 톱니 틈에 손이 끼었다.", "choose": [
+            { "label": "억지로 뺀다", "text": "손등이 긁혔지만 태엽은 멀쩡하다.", "effects": [{ "damage": "1d6", "delay": 40 }] },
+            { "label": "태엽을 놓고 손만 뺀다", "text": "태엽은 또르르 굴러 사라졌다. 대신 반짝이는 것을 하나 주웠다.", "effects": [{ "xp": 3 }] }
+          ] },
+          "miss": { "text": "더미가 무너지며 요란한 행진곡이 울린다. 자장가와는 정반대다.", "effects": [{ "hasten": 15 }] } },
+        { "label": "더미를 통째로 뒤엎는다", "stat": "might",
+          "full": { "text": "바닥에서 태엽과 함께 물약 상자가 나왔다.", "effects": [{ "delay": 20, "addItem": "potion" }] },
+          "partial": { "text": "태엽은 나왔지만 톱니 하나가 이마에 명중했다.", "effects": [{ "delay": 20, "damage": "1d6" }] },
+          "miss": { "text": "더미 밑에서 자던 생쥐가 벌떡 일어난다. \"내 침대!\"", "effects": [{ "fight": "mouse" }] } }
+      ]
+    },
+    "choirbats": {
+      "name": "박쥐 합창단", "face": "^v(^o^)v^♪",
+      "text": "박쥐 합창단이 자장가를 연습 중이다. 그런데 모두 자기 노래에 취해 첫 소절에서 잠들어 버린다. 지휘자가 필요해 보인다.",
+      "options": [
+        { "label": "지휘봉을 잡는다", "stat": "agility",
+          "full": { "text": "완벽한 박자! 자장가가 아래층까지 울려 퍼지고 쿵쿵 소리가 멎는다.", "effects": [{ "delay": 40, "sanity": 15 }] },
+          "partial": { "text": "노래는 끝까지 갔지만 당신도 눈이 감긴다.", "choose": [
+            { "label": "꾹 참고 한 곡 더 지휘한다", "text": "두 번째 곡까지 해냈다. 눈꺼풀이 천근만근이다.", "effects": [{ "delay": 45, "sanity": -20 }] },
+            { "label": "딱 오 분만 잔다", "text": "개운하다! 그런데 정말 오 분이었을까?", "effects": [{ "heal": "3d6", "hasten": 15 }] }
+          ] },
+          "miss": { "text": "박자가 꼬여 자장가가 군가로 변했다. 아래층에서 신이 난 발소리가 들린다.", "effects": [{ "hasten": 20 }] } },
+        { "label": "노랫말을 고쳐 준다", "stat": "wits",
+          "full": { "text": "박쥐들이 감동해 단장의 보물을 선물한다.", "effects": [{ "relic": true }] },
+          "partial": { "text": "박쥐들이 고마워하며 딸기 물약을 준다. 저작권료라고 한다.", "effects": [{ "addItem": "potion", "sanity": -5 }] },
+          "miss": { "text": "\"우리 할머니가 쓴 가사야!\" 박쥐 한 마리가 달려든다.", "effects": [{ "fight": "bat" }] } }
+      ]
+    },
+    "pillowfort": {
+      "name": "베개 요새", "face": "[~][~][~]",
+      "text": "베개로 쌓은 요새가 길을 막고 있다. 꼭대기에 자장가 오르골의 몸통이 놓여 있다. 파삭이가 만들고 잊어버린 모양이다.",
+      "options": [
+        { "label": "요새를 타고 오른다", "stat": "agility",
+          "full": { "text": "오르골이 완성되었다! 자장가를 들은 파삭이의 하품 소리가 여기까지 들린다.", "effects": [{ "delay": 30, "bossHp": -15 }] },
+          "partial": { "text": "오르골에 손이 닿은 순간 요새가 기울기 시작한다.", "choose": [
+            { "label": "오르골을 안고 떨어진다", "text": "쿵! 오르골은 무사하다. 엉덩이는 무사하지 않다.", "effects": [{ "damage": "2d6", "bossHp": -15 }] },
+            { "label": "베개를 잡고 버틴다", "text": "오르골은 깊은 틈으로 사라졌다. 베개는 아주 푹신하다.", "effects": [{ "heal": "2d6" }] }
+          ] },
+          "miss": { "text": "요새가 무너지며 깃털이 폭풍처럼 날린다. 한참을 헤맸다.", "effects": [{ "hasten": 15, "sanity": -10 }] } },
+        { "label": "베개 더미에 몸을 던져 쉰다", "stat": "might",
+          "full": { "text": "이보다 좋은 침대는 없었다. 몸도 마음도 가뿐하다.", "effects": [{ "heal": "6d6", "sanity": 20 }] },
+          "partial": { "text": "잘 잤지만 너무 오래 잤다.", "effects": [{ "heal": "5d6", "hasten": 20 }] },
+          "miss": { "text": "베개 속에 자던 기사가 있었다. \"무례하다!\"", "effects": [{ "fight": "knight" }] } }
+      ]
+    },
+    "mole": {
+      "name": "지도 그리는 두더지", "face": "(=.. )=[#]",
+      "text": "안경 쓴 두더지가 지도를 그리다 지우고, 그리다 지운다. \"또 방이 늘었어! 이번 주만 여든 번째 개정판이라고!\"",
+      "options": [
+        { "label": "새로 생긴 문을 힘으로 틀어막는다", "stat": "might",
+          "full": { "text": "문이 끄응 하더니 벽으로 돌아간다. 두더지가 완성된 지도를 건넨다.", "effects": [{ "delay": 35, "reveal": true }] },
+          "partial": { "text": "문이 닫히기 직전이다. 문틈에서 무언가가 반짝인다.", "choose": [
+            { "label": "문을 끝까지 닫는다", "text": "쾅! 어깨가 뻐근하지만 미궁이 잠시 멈췄다.", "effects": [{ "damage": "1d6", "delay": 40 }] },
+            { "label": "반짝이는 것을 꺼낸다", "text": "물약을 꺼내는 사이 문은 방 두 개를 더 낳았다.", "effects": [{ "addItem": "potion", "hasten": 10 }] }
+          ] },
+          "miss": { "text": "문이 약이 올라 벌컥 열리며 당신을 튕겨 낸다.", "effects": [{ "damage": "1d6", "hasten": 10 }] } },
+        { "label": "미궁이 자라는 규칙을 찾아 준다", "stat": "wits",
+          "full": { "text": "\"왼쪽, 왼쪽, 간식 창고 순서였군!\" 두더지가 지도와 간식을 나눠 준다.", "effects": [{ "reveal": true, "addItem": "potion" }] },
+          "partial": { "text": "절반쯤 알아냈다. 지도는 얻었지만 머리가 지끈거린다.", "effects": [{ "reveal": true, "sanity": -15 }] },
+          "miss": { "text": "당신이 그린 지도를 따라가니 당신이 나왔다.", "effects": [{ "sanity": -15 }] } }
+      ]
+    },
+    "wallpaper": {
+      "name": "갓 태어난 방", "face": "[ ^_^ ]",
+      "text": "벽지도 덜 마른 새 방이 당신을 보고 방긋 웃는다. 아직 무슨 방이 될지 정하지 못한 모양이다. 문고리를 꼬리처럼 흔든다.",
+      "options": [
+        { "label": "침실이 되라고 속삭인다", "stat": "wits",
+          "full": { "text": "폭신한 침대가 솟아난다. 방은 임무를 다한 듯 더 자라지 않는다.", "effects": [{ "heal": "4d6", "delay": 30 }] },
+          "partial": { "text": "방이 잘못 알아듣고 침대 대신 다른 것을 만들려 한다.", "choose": [
+            { "label": "그대로 두고 본다", "text": "약국이 되었다! 미궁은 신이 나서 더 자란다.", "effects": [{ "addItem": "potion", "hasten": 15 }] },
+            { "label": "꾸짖어 멈추게 한다", "text": "방이 풀이 죽어 작아진다. 미안한 마음이 든다.", "effects": [{ "delay": 30, "sanity": -15 }] }
+          ] },
+          "miss": { "text": "방은 감옥이 되기로 했다. 창살을 비집고 나오느라 고생했다.", "effects": [{ "damage": "2d6" }] } },
+        { "label": "번개처럼 벽지를 뜯어낸다", "stat": "agility",
+          "full": { "text": "벽지 뒤에서 왕관의 보석 하나가 나왔다. 미궁이 움찔한다.", "effects": [{ "delay": 40, "bossHp": -8 }] },
+          "partial": { "text": "보석을 봤지만 풀이 손에 붙어 한참을 떼어 냈다.", "effects": [{ "bossHp": -8, "hasten": 10 }] },
+          "miss": { "text": "방이 울음을 터뜨리자 몬스터들이 달래러 온다.", "effects": [{ "spawn": 2 }] } }
+      ]
+    },
+    "doorkid": {
+      "name": "수다쟁이 문", "face": "[| o_o |]",
+      "text": "입 달린 문이 말을 건다. \"나는 왕관이 처음 만든 문이야. 왕관의 약점을 알지. 하지만 공짜로는 안 열려!\"",
+      "options": [
+        { "label": "어깨로 들이받는다", "stat": "might",
+          "full": { "text": "\"아야! 알았어, 알았어! 왕관은 왼쪽으로 돌리면 헐거워져!\"", "effects": [{ "bossHp": -15, "delay": 20 }] },
+          "partial": { "text": "문이 삐걱 열리다 만다. 어깨가 욱신거린다.", "choose": [
+            { "label": "한 번 더 들이받는다", "text": "꽝! 문도 당신도 나란히 앓는 소리를 낸다. 약점은 알아냈다.", "effects": [{ "damage": "2d6", "bossHp": -15 }] },
+            { "label": "틈새로 손만 넣어 본다", "text": "물약 하나를 집었다. 문이 혀를 찬다.", "effects": [{ "addItem": "potion" }] }
+          ] },
+          "miss": { "text": "문은 사실 당기는 문이었다.", "effects": [{ "damage": "2d6", "sanity": -10 }] } },
+        { "label": "수다를 끝까지 들어 준다", "stat": "wits",
+          "full": { "text": "세 시간 같은 십 분이었다. 감동한 문이 간직하던 보물을 내준다.", "effects": [{ "relic": true }] },
+          "partial": { "text": "정말로 세 시간이 지났다. 그래도 쓸 만한 이야기를 들었다.", "effects": [{ "xp": 5, "hasten": 20 }] },
+          "miss": { "text": "문이 옆 벽의 문도 소개해 준다. 그 옆의 문도.", "effects": [{ "hasten": 20, "sanity": -10 }] } }
+      ]
+    },
+    "altar": {
+      "name": "먼지 쌓인 제단", "face": "_/=♦=\\_",
+      "text": "이름 모를 신의 제단이다. 접시 위에 '소원은 한 번에 하나씩, 새치기 금지'라고 적혀 있다.",
+      "options": [
+        { "label": "공손하게 기도한다", "stat": "wits",
+          "full": { "text": "따뜻한 빛이 내려온다. 신이 오랜만의 손님을 반기는 모양이다.", "effects": [{ "maxHp": 5, "fate": 1 }] },
+          "partial": { "text": "목소리가 들린다. \"소원에는 값이 있느니라. 무엇을 내겠느냐?\"", "choose": [
+            { "label": "피를 조금 바친다", "text": "따끔하더니 온몸이 단단해진다.", "effects": [{ "damage": "2d4", "maxHp": 6 }] },
+            { "label": "평정심을 바친다", "text": "머릿속이 시끄러워졌지만 운명이 당신 편에 섰다.", "effects": [{ "sanity": -25, "fate": 2 }] }
+          ] },
+          "miss": { "text": "재채기가 터져 먼지가 제단을 덮쳤다. 신이 토라졌다.", "effects": [{ "curse": { "penalty": 2, "checks": 3 } }] } },
+        { "label": "물약을 바친다", "item": "potion",
+          "done": { "text": "접시가 물약을 꿀꺽 마시고 트림과 함께 보물을 내놓는다.", "effects": [{ "removeItem": "potion", "relic": true }] } }
+      ]
+    },
+    "prisoner": {
+      "name": "갇힌 모험가", "face": "|(T_T)|",
+      "text": "새장 속에 모험가가 앉아 있다. \"사흘 전에 '당기시오'를 밀었더니 이렇게 됐어요. 도와주시면 은혜를 갚을게요!\"",
+      "options": [
+        { "label": "창살을 휜다", "stat": "might",
+          "full": { "text": "창살이 엿가락처럼 휜다. 모험가가 아껴 둔 보물을 쥐여 주고 달려 나간다.", "effects": [{ "relic": true }] },
+          "partial": { "text": "창살이 휘는 순간 천장의 경보 종이 흔들린다.", "choose": [
+            { "label": "종을 몸으로 막는다", "text": "종은 조용해졌고 당신의 등은 시끄럽게 아프다.", "effects": [{ "damage": "2d4", "xp": 4 }] },
+            { "label": "모험가부터 꺼낸다", "text": "댕! 댕! 모험가는 물약을 건네고 먼저 달아난다.", "effects": [{ "addItem": "potion", "spawn": 2 }] }
+          ] },
+          "miss": { "text": "창살이 튕겨 이마를 때린다. 모험가가 미안해하며 밴드를 건넨다.", "effects": [{ "damage": "2d4" }] } },
+        { "label": "열쇠 구멍을 살핀다", "stat": "agility",
+          "full": { "text": "딸깍! 모험가가 그동안 벽에 새긴 지도를 보여 준다.", "effects": [{ "reveal": true, "xp": 3 }] },
+          "partial": { "text": "열리긴 했는데 한참이 걸렸다. 모험가가 물약을 나눠 준다.", "effects": [{ "addItem": "potion", "hasten": 10 }] },
+          "miss": { "text": "딸깍 소리와 함께 새장이 하나 더 떨어진다. 빠져나오느라 시간을 썼다.", "effects": [{ "hasten": 15 }] } }
+      ]
+    },
+    "spring": {
+      "name": "수상한 샘", "face": "(~~~)°o",
+      "text": "무지갯빛 샘이 보글거린다. 표지판에 '마셔도 됨'이라고 적혀 있고, 그 밑에 작은 글씨로 '아마도'라고 적혀 있다.",
+      "options": [
+        { "label": "꿀꺽꿀꺽 들이켠다", "stat": "might",
+          "full": { "text": "사이다 맛이다! 몸속에서 힘이 톡톡 터진다.", "effects": [{ "heal": "4d6", "maxHp": 4 }] },
+          "partial": { "text": "기운은 나는데 세상이 두 겹으로 보인다.", "effects": [{ "heal": "3d6", "sanity": -15 }] },
+          "miss": { "text": "비눗물이었다. 표지판의 '아마도'가 더 크게 보인다.", "effects": [{ "damage": "2d4" }] } },
+        { "label": "바닥에 가라앉은 것을 건진다", "stat": "agility",
+          "full": { "text": "물 한 방울 튀기지 않고 물약 두 병을 건졌다.", "effects": [{ "addItem": "potion" }, { "addItem": "potion" }] },
+          "partial": { "text": "손끝에 두 가지가 걸렸다. 한 손으로는 하나뿐이다.", "choose": [
+            { "label": "묵직한 병을 잡는다", "text": "딸기 물약이다. 아직 시원하다.", "effects": [{ "addItem": "potion" }] },
+            { "label": "반짝이는 동전을 잡는다", "text": "누군가의 소원이 담긴 동전이다. 운이 따를 것 같다.", "effects": [{ "fate": 1 }] }
+          ] },
+          "miss": { "text": "바닥에서 개구리가 솟아오른다. \"내 목욕물이야!\"", "effects": [{ "fight": "frog" }] } }
+      ]
+    },
+    "merchant": {
+      "name": "버섯 상인", "face": "(~ ^_^ ~)[$]",
+      "text": "버섯 모자를 쓴 상인이 좌판을 편다. \"어서 오세요! 환불은 안 되지만 후회는 됩니다.\"",
+      "options": [
+        { "label": "물약 한 병과 보물을 바꾼다", "item": "potion",
+          "done": { "text": "상인이 물약을 품에 안고 좋아한다. \"이거 손해 보는 장사인데!\" 표정은 아니다.", "effects": [{ "removeItem": "potion", "relic": true }] } },
+        { "label": "외상을 부탁하며 흥정한다", "stat": "wits",
+          "full": { "text": "당신의 말솜씨에 상인이 물약을 그냥 준다. 그러고는 고맙다고까지 한다.", "effects": [{ "addItem": "potion", "xp": 2 }] },
+          "partial": { "text": "\"좋아요. 대신 일을 좀 도와주세요.\"", "choose": [
+            { "label": "무거운 짐을 나른다", "text": "허리가 뻐근하지만 품삯으로 물약을 받았다.", "effects": [{ "damage": "1d6", "addItem": "potion" }] },
+            { "label": "간판에 그림을 그려 준다", "text": "시간은 꽤 걸렸지만 보람차다.", "effects": [{ "xp": 4, "hasten": 15 }] }
+          ] },
+          "miss": { "text": "정신을 차리니 빈 자루를 보물이라며 칭찬하고 있다.", "effects": [{ "sanity": -20 }] } }
+      ]
+    },
+    "ledge": {
+      "name": "낭떠러지 너머", "face": "__|   ♦ |__",
+      "text": "바닥이 뚝 끊겨 있다. 건너편 바위 위에서 무언가가 반짝인다. 아래에서는 누군가 \"푹신해요!\" 하고 외치는데, 믿어도 될지 모르겠다.",
+      "options": [
+        { "label": "도움닫기로 뛰어넘는다", "stat": "agility",
+          "full": { "text": "깃털처럼 내려앉았다. 반짝이던 것은 진짜 보물이다!", "effects": [{ "relic": true }] },
+          "partial": { "text": "가장자리에 매달렸다. 한 손에는 보물, 다른 손에는 바위.", "choose": [
+            { "label": "보물을 쥔 채 떨어진다", "text": "하나도 안 푹신했다. 그래도 보물은 손안에 있다.", "effects": [{ "damage": "3d6", "relic": true }] },
+            { "label": "보물을 놓고 기어오른다", "text": "보물은 떨어졌지만 살아 있음에 감사하게 된다.", "effects": [{ "sanity": 10, "xp": 2 }] }
+          ] },
+          "miss": { "text": "떨어졌다. 푹신하다던 목소리가 사과한다.", "effects": [{ "damage": "1d6", "debility": "agility" }] } },
+        { "label": "돌기둥을 밀어 다리를 놓는다", "stat": "might",
+          "full": { "text": "쿠웅! 튼튼한 다리가 놓였다. 건너편에서 물약과 옛 모험가의 일기를 찾았다.", "effects": [{ "addItem": "potion", "xp": 3 }] },
+          "partial": { "text": "다리는 놓였지만 소리가 너무 컸다.", "effects": [{ "addItem": "potion", "spawn": 1 }] },
+          "miss": { "text": "기둥이 반대로 넘어져 발등을 찧었다.", "effects": [{ "damage": "1d6", "debility": "might" }] } }
+      ]
+    },
+    "sphinx": {
+      "name": "수수께끼 석상", "face": "/(-_-)\\",
+      "text": "석상이 입을 연다. \"아침에는 네 발, 낮에는 두 발... 아, 이건 너무 유명하지. 새로 만들었으니 들어 보게.\"",
+      "options": [
+        { "label": "수수께끼에 답한다", "stat": "wits",
+          "full": { "text": "정답! 석상이 기뻐하며 세상의 이치를 하나 알려 준다.", "effects": [{ "xp": 6, "sanity": 10 }] },
+          "partial": { "text": "\"반만 맞았네. 상도 반만 주지. 어느 쪽 반을 가질 텐가?\"", "choose": [
+            { "label": "지식을 고른다", "text": "석상이 속삭인다. 아는 것이 늘었지만 머리가 무겁다.", "effects": [{ "xp": 5, "sanity": -15 }] },
+            { "label": "간식을 고른다", "text": "석상이 숨겨 둔 도시락을 내민다. 돌 맛이 조금 난다.", "effects": [{ "food": 60 }] }
+          ] },
+          "miss": { "text": "석상이 정답을 설명하기 시작한다. 아주, 아주 길다.", "effects": [{ "hasten": 20 }] } },
+        { "label": "석상의 코를 간지럽힌다", "stat": "agility",
+          "full": { "text": "에취! 석상의 입에서 물약이 튀어나온다.", "effects": [{ "addItem": "potion" }] },
+          "partial": { "text": "에취! 물약이 튀어나와 이마에 정통으로 맞았다.", "effects": [{ "addItem": "potion", "damage": "1d6" }] },
+          "miss": { "text": "석상이 저주를 재채기한다.", "effects": [{ "curse": { "penalty": 2, "checks": 3 } }] } }
+      ]
+    },
+    "library": {
+      "name": "속삭이는 책장", "face": "[|||||||]",
+      "text": "책들이 소곤거리다 당신을 보고 조용해진다. 한 권이 슬쩍 앞으로 나와 표지를 팔랑인다. 『모험가가 자주 하는 실수 백 가지』",
+      "options": [
+        { "label": "차분히 읽는다", "stat": "wits",
+          "full": { "text": "당신이 저지른 실수가 마흔두 개나 있다. 덕분에 많이 배웠다.", "effects": [{ "xp": 7 }] },
+          "partial": { "text": "마지막 장에서 책이 묻는다. \"시간을 줄래, 기억을 줄래?\"", "choose": [
+            { "label": "시간을 준다", "text": "끝까지 읽었다. 얼마나 지났는지는 모르겠다.", "effects": [{ "xp": 6, "hasten": 15 }] },
+            { "label": "어릴 적 부끄러운 기억을 준다", "text": "오히려 좋다! 마음이 한결 가볍다.", "effects": [{ "sanity": 25 }] }
+          ] },
+          "miss": { "text": "책이 당신을 읽기 시작했다. 혹평이다.", "effects": [{ "sanity": -10, "debility": "wits" }] } },
+        { "label": "책장을 밀어 뒤를 본다", "stat": "might",
+          "full": { "text": "비밀 공간이다! 벽 가득 이 층의 지도가 그려져 있다.", "effects": [{ "reveal": true, "addItem": "potion" }] },
+          "partial": { "text": "지도를 찾았지만 백과사전이 발등에 떨어졌다.", "effects": [{ "reveal": true, "damage": "1d6" }] },
+          "miss": { "text": "책장이 통째로 기울며 책이 우박처럼 쏟아진다.", "effects": [{ "damage": "2d6" }] } }
+      ]
+    },
+    "campfire": {
+      "name": "꺼지지 않는 모닥불", "face": "\\(,,)/",
+      "text": "아무도 없는데 모닥불이 타고 있다. 옆에는 구워 먹다 만 마시멜로와 방명록이 놓여 있다.",
+      "options": [
+        { "label": "망을 보며 푹 쉰다", "stat": "agility",
+          "full": { "text": "작은 소리에도 깨어나며 알차게 쉬었다. 몸이 가볍다.", "effects": [{ "heal": "5d6", "sanity": 15 }] },
+          "partial": { "text": "몸은 녹았는데 가까이서 발소리가 들린다.", "choose": [
+            { "label": "얼른 짐을 챙긴다", "text": "아쉽지만 무사히 자리를 떴다.", "effects": [{ "heal": "2d6" }] },
+            { "label": "마시멜로까지 다 먹는다", "text": "달콤하다! 그 사이 구경꾼이 모여들었다.", "effects": [{ "food": 50, "heal": "3d6", "spawn": 2 }] }
+          ] },
+          "miss": { "text": "모닥불이 하품하며 일어난다. 불씨 몬스터였다!", "effects": [{ "fight": "ember" }] } },
+        { "label": "방명록을 읽는다", "stat": "wits",
+          "full": { "text": "앞서 다녀간 이들의 조언이 빼곡하다. 지름길도 적혀 있다.", "effects": [{ "xp": 3, "delay": 25 }] },
+          "partial": { "text": "조언 절반, 낙서 절반이다. 재미있게 읽느라 시간이 갔다.", "effects": [{ "xp": 4, "hasten": 10 }] },
+          "miss": { "text": "마지막 장에 당신의 이름이 이미 적혀 있다. 오싹하다.", "effects": [{ "sanity": -20 }] } }
+      ]
+    },
+    "armory": {
+      "name": "떠드는 무기고", "face": "/|\\ † /|\\",
+      "text": "녹슨 검과 방패들이 옛 무용담을 떠들고 있다. \"이봐, 젊은이! 나를 뽑아 봐! 어깨가 근질근질하다고!\"",
+      "options": [
+        { "label": "바위에 박힌 검을 뽑는다", "stat": "might",
+          "full": { "text": "쑥! 검이 환호한다. 온몸에 전설의 기운이 스민다.", "effects": [{ "maxHp": 5, "xp": 3 }] },
+          "partial": { "text": "검이 반쯤 뽑혔다. \"조금만 더! 아니면 그만두든가!\"", "choose": [
+            { "label": "이를 악물고 당긴다", "text": "뽑았다! 허리에서 이상한 소리가 났지만 검은 만족했다.", "effects": [{ "damage": "2d6", "maxHp": 6 }] },
+            { "label": "손을 털고 물러선다", "text": "검이 투덜대며 물약 있는 곳을 알려 준다.", "effects": [{ "addItem": "potion", "sanity": -10 }] }
+          ] },
+          "miss": { "text": "손이 미끄러져 뒤로 굴렀다. 무기들이 배를 잡고 웃는다. 배는 없지만.", "effects": [{ "damage": "1d6", "sanity": -10 }] } },
+        { "label": "무용담을 받아 적는다", "stat": "wits",
+          "full": { "text": "보스를 이긴 기술이 섞여 있다! 약점을 외워 두었다.", "effects": [{ "bossHp": -10 }] },
+          "partial": { "text": "쓸모 있는 이야기 하나에 자랑이 아홉이다.", "effects": [{ "bossHp": -6, "hasten": 15 }] },
+          "miss": { "text": "이야기가 꼬리를 문다. 삼백 년 치다.", "effects": [{ "hasten": 20 }] } }
+      ]
+    },
+    "mirror": {
+      "name": "거짓말하는 거울", "face": "(o_o)|(o_o)",
+      "text": "거울 속의 당신이 먼저 손을 흔든다. \"안녕, 가짜. 진짜인 내가 충고 하나 해 줄까?\"",
+      "options": [
+        { "label": "거울과 말싸움한다", "stat": "wits",
+          "full": { "text": "거울 속의 당신이 말문이 막혀 고개를 숙인다. 자신감이 하늘을 찌른다.", "effects": [{ "sanity": 40 }] },
+          "partial": { "text": "거울이 제안한다. \"비긴 걸로 하고 하나씩 바꾸자.\"", "choose": [
+            { "label": "상처를 바꾼다", "text": "몸이 말끔해진 대신 거울 속의 짜증이 옮아왔다.", "effects": [{ "heal": "5d6", "sanity": -25 }] },
+            { "label": "운을 바꾼다", "text": "어깨가 뻐근하지만 운이 트인 기분이다.", "effects": [{ "damage": "2d4", "fate": 2 }] }
+          ] },
+          "miss": { "text": "졌다. 거울이 하는 말이 다 맞는 것 같다.", "effects": [{ "sanity": -25 }] } },
+        { "label": "거울 속으로 손을 뻗는다", "stat": "agility",
+          "full": { "text": "거울 속의 당신이 차고 있던 유물을 낚아챘다!", "effects": [{ "relic": true }] },
+          "partial": { "text": "물약을 꺼냈지만 거울 속의 당신도 무언가를 가져갔다. 양말 한 짝이다.", "effects": [{ "addItem": "potion", "sanity": -10 }] },
+          "miss": { "text": "거울이 입을 쩍 벌린다. 거울이 아니었다!", "effects": [{ "fight": "mimic" }] } }
+      ]
+    },
+    "nest": {
+      "name": "커다란 둥지", "face": "\\_(O)_/",
+      "text": "둥지 안에 머리통만 한 알이 놓여 있다. 알이 데굴데굴 구르며 추운 듯 떤다. 어미 새는 보이지 않는다.",
+      "options": [
+        { "label": "꼭 안아 데워 준다", "stat": "might",
+          "full": { "text": "알이 따끈해지자 깃털 하나가 떨어진다. 행운의 깃털이다.", "effects": [{ "fate": 1, "sanity": 15 }] },
+          "partial": { "text": "알이 품에서 잠들었다. 내려놓으면 깰 것 같다.", "choose": [
+            { "label": "깰 때까지 안고 있는다", "text": "오래 걸렸지만 알이 꼬옥 기대 왔다. 마음이 든든하다.", "effects": [{ "sanity": 30, "hasten": 15 }] },
+            { "label": "살금살금 내려놓는다", "text": "둥지 밑에 물약이 있었다. 알은 조금 삐쳤다.", "effects": [{ "addItem": "potion", "sanity": -5 }] }
+          ] },
+          "miss": { "text": "어미가 돌아왔다. 오해를 풀 시간은 없어 보인다!", "effects": [{ "fight": "owl" }] } },
+        { "label": "둥지의 반짝이는 것만 슬쩍한다", "stat": "agility",
+          "full": { "text": "숨도 쉬지 않고 보물을 빼냈다. 양심이 조금 찔린다.", "effects": [{ "relic": true, "sanity": -10 }] },
+          "partial": { "text": "병 하나를 집는 순간 알이 삐악 소리친다.", "effects": [{ "addItem": "potion", "spawn": 1 }] },
+          "miss": { "text": "알이 굴러와 정강이를 들이받는다. 껍데기가 바위 같다.", "effects": [{ "damage": "1d6", "debility": "agility" }] } }
+      ]
+    },
+    "gambler": {
+      "name": "내기꾼 해골", "face": "[ ^_x ]⚂",
+      "text": "해골이 컵과 주사위를 흔든다. \"한판 어때? 난 이미 뼈밖에 안 남았으니 잃을 게 없지!\"",
+      "options": [
+        { "label": "컵을 눈으로 좇는다", "stat": "agility",
+          "full": { "text": "손놀림을 꿰뚫어 봤다. 해골이 판돈을 통째로 밀어 준다.", "effects": [{ "relic": true }] },
+          "partial": { "text": "\"비겼군! 두 배로 갈까, 여기서 접을까?\"", "choose": [
+            { "label": "두 배로 간다. 몸을 걸고", "text": "주사위가 멈춘다. 이겼는데 해골이 던진 턱뼈에 맞았다.", "effects": [{ "damage": "2d6", "fate": 2 }] },
+            { "label": "접는다", "text": "해골이 아쉬워하며 개평으로 물약을 준다.", "effects": [{ "addItem": "potion" }] }
+          ] },
+          "miss": { "text": "졌다. 해골이 당신의 운을 주머니에 넣는다.", "effects": [{ "curse": { "penalty": 2, "checks": 3 } }] } },
+        { "label": "속임수를 짚어 낸다", "stat": "wits",
+          "full": { "text": "\"들켰네!\" 해골이 입막음으로 물약과 비법을 건넨다.", "effects": [{ "addItem": "potion", "xp": 3 }] },
+          "partial": { "text": "속임수는 맞혔는데 해골이 섭섭해한다. 괜히 미안하다.", "effects": [{ "xp": 4, "sanity": -10 }] },
+          "miss": { "text": "\"생사람 잡네! 난 죽었지만!\" 해골이 친구를 부른다.", "effects": [{ "fight": "skeleton" }] } }
+      ]
+    }
+  }
+}

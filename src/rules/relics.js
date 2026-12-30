@@ -17,6 +17,13 @@ export const RELICS = {
   conch: { name: '메아리 조개', text: '추가 공격 +1회', effect: { followUp: 1 } },
   medal: { name: '도박사의 메달', text: '내 코인값 +1', effect: { coin: 1 } },
   pillow: { name: '졸음 베개', text: '적이 정신력 -20으로 시작', effect: { drowsy: 20 } },
+  // 종족 특효. 그 종족에게 주는 피해가 커지지만, 천적인 종족(races.js의 foe)에게는 더 아프게 맞는다.
+  holywater: { name: '성수 묻힌 손수건', text: '언데드에게 피해 +50%, 인간형에게 받는 피해 +30%', effect: { 'slay:undead': 0.5 } },
+  badge: { name: '보안관 배지', text: '인간형에게 피해 +50%, 언데드에게 받는 피해 +30%', effect: { 'slay:humanoid': 0.5 } },
+  tuningfork: { name: '정령의 소리굽쇠', text: '정령에게 피해 +50%, 악마에게 받는 피해 +30%', effect: { 'slay:elemental': 0.5 } },
+  saltpouch: { name: '굵은소금 주머니', text: '악마에게 피해 +50%, 정령에게 받는 피해 +30%', effect: { 'slay:demon': 0.5 } },
+  slipper: { name: '벌레 잡는 슬리퍼', text: '거미·벌레에게 피해 +50%, 파충류에게 받는 피해 +30%', effect: { 'slay:arachnid': 0.5 } },
+  dragontooth: { name: '용의 젖니', text: '파충류에게 피해 +50%, 거미·벌레에게 받는 피해 +30%', effect: { 'slay:reptile': 0.5 } },
 }
 
 export const relicPower = (relics, key) => relics.reduce((sum, id) => sum + (RELICS[id].effect[key] ?? 0), 0)

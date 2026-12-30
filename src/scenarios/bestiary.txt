@@ -1,0 +1,513 @@
+# 한 줄에 하나: id | 이름 | 종족 싸움법 몸 | 등장 글.  이름 앞의 !는 우두머리. 형식과 뜻은 bestiary.js에 있다.
+== 1
+slime-mob|녹색 점액|elemental brute ooze|천장에서 초록 방울이 뚝 떨어져 발치에 고인다. 고인 것이 천천히 고개를 든다.
+frost-ooze|서리 진액|elemental brute cold|바닥의 살얼음이 당신 쪽으로 기어온다. 지나간 자리마다 하얀 성에가 핀다.
+corrosive-slime|부식성 슬라임|elemental venom poison|치이익, 돌바닥이 녹는 소리가 먼저 들린다. 노란 거품 덩어리가 모퉁이를 돌아 나온다.
+blightborn-slime|콜록 슬라임|elemental venom ooze|얼룩덜룩한 슬라임이 기침을 할 때마다 작은 방울이 튄다. 옮고 싶지는 않다.
+toxic-ooze|보라 끈적이|elemental quick poison|끈적한 보라색 덩어리가 벽을 타고 놀랄 만큼 빠르게 미끄러져 내려온다.
+mud-pie|진흙 파이|elemental brute ooze|누군가 정성껏 빚은 진흙 파이가 놓여 있다. 한 입 권하듯 스르르 다가온다.
+mud-elemental|진흙 정령|elemental brute ooze|질퍽, 질퍽. 발자국만 먼저 다가오더니 그 위로 진흙 몸이 솟는다.
+acid-slug|산성 민달팽이|beast venom poison|벽에 은빛 줄이 반짝인다. 줄 끝에서 팔뚝만 한 민달팽이가 연기를 피우고 있다.
+rotworm|통통 썩은벌레|beast brute flesh|흙이 들썩이더니 통통한 벌레가 머리를 내민다. 고블린의 도시락에서 도망친 모양이다.
+bloodworm|붉은 지렁이|beast quick blood|팔뚝 굵기의 붉은 지렁이가 횃불의 온기를 쫓아 몸을 튼다.
+giant-ice-worm|거대 얼음벌레|beast venom cold|얼음 부스러기가 후드득 떨어진다. 투명한 벌레가 천장에서 당신을 구경하고 있다.
+mongbat|몽실 원숭이박쥐|beast quick wing|원숭이 얼굴에 박쥐 날개를 단 녀석이 거꾸로 매달려 혀를 내민다.
+greater-mongbat|대장 원숭이박쥐|beast brute wing|덩치 큰 원숭이박쥐가 가슴을 두드린다. 겁은 많아 보이지만 뒤에 관객이 있다.
+vampire-mongbat|흡혈 원숭이박쥐|beast quick wing|망토를 두른 척 날개를 접은 원숭이박쥐가 뾰족한 이를 자랑한다.
+daemon-mongbat|뿔 난 원숭이박쥐|demon quick wing|머리에 작은 뿔이 돋은 원숭이박쥐가 깔깔거리며 당신의 횃불을 훔쳐보고 있다.
+vampire-bat|흡혈박쥐|beast quick wing|어둠이 한 조각 떨어져 나와 귓가를 스친다. 목덜미가 서늘하다.
+zombie|느릿느릿 좀비|undead brute rot|누군가 벽에 이마를 콩콩 부딪치고 있다. 당신을 보더니 방향을 바꾼다.
+headless-one|머리 없는 자|humanoid brute flesh|머리 없는 몸이 두 손으로 앞을 더듬는다. 당신의 발소리에 어깨가 휙 돌아온다.
+headless-miner|머리 없는 광부|humanoid blade flesh|목 위에 안전모만 둥둥 떠 있는 광부가 곡괭이를 고쳐 쥔다.
+chest-guardian|상자 지킴이|humanoid brute armor|빈 상자 위에 앉아 졸던 지킴이가 벌떡 일어난다. 지킬 것은 이미 없다.
+ratman|쥐 인간|humanoid blade fur|낡은 조끼를 입은 쥐가 두 발로 서서 녹슨 칼을 흔든다. 수염이 바르르 떨린다.
+ratman-archer|쥐 인간 궁수|humanoid quick fur|찍, 하는 소리와 함께 화살이 발 앞에 꽂힌다. 난간 위에서 꼬리가 흔들린다.
+ratman-mage|쥐 인간 마법사|humanoid mage fur|촛농 묻은 고깔을 쓴 쥐가 치즈로 그린 마법진 한가운데 서 있다.
+ratman-assassin|쥐 인간 암살자|humanoid quick fur|아무도 없는데 치즈 냄새가 난다. 뒤를 돌아보니 복면을 쓴 쥐가 멈칫한다.
+clan-ribbon-plague-rat|리본 단 콜록쥐|beast venom fur|분홍 리본을 단 쥐가 재채기를 한다. 벽의 이끼가 시들었다.
+clan-ribbon-supplicant|리본단 신입|humanoid mage fur|리본을 어설프게 묶은 쥐가 외운 주문을 손바닥에서 훔쳐보고 있다.
+clan-ribbon-courtier|리본단 신사|humanoid blade fur|비단 리본을 맨 쥐가 깊이 절을 하고, 일어서며 칼을 뽑는다.
+clan-scratch-scrounger|긁개단 넝마주이|humanoid quick fur|쓰레기 더미가 부스럭거린다. 주머니가 열두 개인 쥐가 당신의 가방을 눈여겨본다.
+clan-scratch-savage-wolf|긁개단 늑대|beast quick fur|목줄에 '물지 않음'이라고 적힌 늑대가 이를 드러낸다. 글씨에 줄이 그어져 있다.
+clan-scratch-henchrat|긁개단 똘마니|humanoid brute fur|몽둥이를 어깨에 멘 큼직한 쥐가 길을 막는다. "형님이 아무도 들이지 말랬어."
+clan-chitter-tinkerer|딸깍단 땜장이|humanoid mage fur|돋보기를 쓴 쥐가 태엽을 감다 말고 고개를 든다. 태엽이 계속 돌아간다. 째깍.
+clan-chitter-assistant|딸깍단 조수|humanoid quick fur|나사를 한 움큼 문 쥐가 당신과 부딪친다. 나사가 와르르, 화도 와르르 쏟아진다.
+green-goblin|초록 고블린|humanoid blade flesh|초록 고블린이 버섯 우산 밑에서 뛰쳐나온다. "여긴 우리 야영지야!"
+green-goblin-scout|초록 고블린 정찰병|humanoid quick flesh|덤불이 한 걸음 다가온다. 덤불에 고블린 다리가 달려 있다.
+green-goblin-alchemist|초록 고블린 연금술사|humanoid venom cloth|부글부글 끓는 병을 양손에 든 고블린이 어느 쪽을 던질지 고민하고 있다.
+gray-goblin|잿빛 고블린|humanoid blade flesh|벽과 같은 색의 고블린이 벽인 척 서 있다. 재채기만 참았으면 완벽했다.
+gray-goblin-keeper|잿빛 고블린 관리인|humanoid brute armor|열쇠 꾸러미가 짤랑거린다. 고블린 관리인이 출입 명부를 내민다. 당신 이름은 없다.
+gray-goblin-mage|잿빛 고블린 마법사|humanoid mage cloth|지팡이를 거꾸로 든 고블린이 헛기침을 한다. 거꾸로인 것을 알려 줄 틈은 없다.
+enslaved-green-goblin|붙잡힌 초록 고블린|humanoid blade flesh|발목에 사슬을 찬 고블린이 당신을 감독관으로 착각하고 삽을 치켜든다.
+enslaved-gray-goblin|붙잡힌 잿빛 고블린|humanoid brute flesh|돌을 나르던 고블린이 돌을 내려놓을 곳을 찾다가 당신을 고른다.
+enslaved-goblin-scout|붙잡힌 고블린 정찰병|humanoid quick flesh|탈출로를 살피던 고블린이 당신과 눈이 마주친다. 비밀을 본 사람은 당신뿐이다.
+enslaved-goblin-keeper|붙잡힌 고블린 관리인|humanoid brute armor|동료를 감시하라고 명령받은 고블린이 한숨을 쉬며 몽둥이를 든다.
+enslaved-goblin-alchemist|붙잡힌 고블린 연금술사|humanoid venom cloth|억지로 약을 달이던 고블린이 국자를 휘두른다. 국자가 지나간 자리에 연기가 난다.
+enslaved-goblin-mage|붙잡힌 고블린 마법사|humanoid mage cloth|수갑 찬 손으로 주문을 외우려니 불꽃이 자꾸 엉뚱한 곳으로 튄다.
+gremlin|나사 도둑 그렘린|humanoid quick fur|어디선가 끼익 소리가 난다. 문고리를 분해하던 작은 녀석이 드라이버를 겨눈다.
+grubber|땅굴 좀도둑|beast quick fur|발밑이 볼록 솟는다. 앞발에 금화를 쥔 털북숭이가 고개를 내밀고 얼어붙는다.
+imp|날개 달린 꼬마 악마|demon quick demon|천장에서 키득거리는 소리가 난다. 꼬마 악마가 당신의 그림자에 낙서를 하고 있다.
+horde-minion|심부름꾼 꼬마 악마|demon quick demon|제 몸보다 큰 자루를 끄는 꼬마 악마가 당신도 자루에 들어갈지 눈대중을 한다.
+gibberling|구시렁이|demon quick flesh|긴 팔을 질질 끌며 누군가 끝없이 중얼거린다. 가만히 들어 보니 당신 흉이다.
+scorpion|동굴 전갈|arachnid venom shell|딸깍, 딸깍. 집게가 박자를 맞추고 꼬리 끝의 침에 이슬이 맺힌다.
+clockwork-scorpion|태엽 전갈|construct venom metal|등에 태엽을 단 전갈이 째깍째깍 다가온다. 멈출 때까지 기다리기엔 너무 가깝다.
+giant-spider|커다란 왕거미|arachnid venom shell|거미줄에 걸린 것은 이슬이 아니라 여덟 개의 눈이다. 모두 당신을 본다.
+wolf-spider|늑대거미|arachnid quick fur|털이 북슬한 거미가 네 다리로 땅을 파고 나머지 네 다리로 당신을 가리킨다.
+trapdoor-spider|뚜껑문 거미|arachnid brute shell|바닥의 돌 하나가 찻잔 뚜껑처럼 살짝 들린다. 안쪽에서 눈이 반짝인다.
+sentinel-spider|문지기 거미|arachnid blade shell|거미 한 마리가 굴 입구에 꼿꼿이 서 있다. 다리 두 개로 창까지 들었다.
+giant-beetle|짐꾼 딱정벌레|arachnid brute shell|짐을 가득 진 딱정벌레가 좁은 길에서 당신과 마주쳤다. 비킬 생각은 없어 보인다.
+iron-beetle|무쇠 딱정벌레|arachnid brute metal|벽을 갉던 딱정벌레가 돌아본다. 껍데기에 당신의 얼굴이 둥글게 비친다.
+fire-beetle|난로 딱정벌레|arachnid brute fire|등딱지가 벌겋게 달아오른 딱정벌레다. 추운 날이었다면 반가웠을 것이다.
+deathwatch-beetle|똑딱 딱정벌레|arachnid brute shell|벽 속에서 똑, 딱, 똑, 딱. 소리가 멈추자 벽이 열리고 더듬이가 나온다.
+deathwatch-beetle-hatchling|새끼 똑딱벌레|arachnid quick shell|주먹만 한 딱정벌레가 있는 힘껏 똑딱거린다. 어른 흉내를 내는 중이다.
+solen-worker|일개미 병정|arachnid brute shell|제 몸의 열 배쯤 되는 과자 부스러기를 진 개미가 당신을 장애물로 분류했다.
+solen-warrior|싸움개미|arachnid venom shell|송아지만 한 개미가 턱을 부딪친다. 침이 떨어진 바닥이 보글거린다.
+fire-ant|불개미|arachnid quick fire|바닥에 빨간 점선이 이어진다. 점 하나하나가 손바닥만 한 개미다. 뜨겁다.
+ant-lion|개미사자|arachnid brute shell|모래 구덩이의 비탈이 스르르 무너진다. 바닥에서 커다란 턱이 하품을 한다.
+skittering-hopper|팔짝이|beast quick shell|귀뚜라미를 닮은 것이 머리 위를 훌쩍 넘더니, 넘은 김에 당신을 걷어찬다.
+chicken-lizard|닭 도마뱀|reptile quick wing|꼬꼬댁 소리에 돌아보니 비늘 덮인 닭이 땅을 긁고 있다. 닭인지 도마뱀인지 스스로도 모른다.
+battle-chicken-lizard|투계 도마뱀|reptile quick scale|발목에 작은 박차를 찬 닭 도마뱀이 목깃을 세운다. 이긴 횟수가 부리에 새겨져 있다.
+lizardman|도마뱀 인간|reptile blade scale|우산을 창처럼 든 도마뱀 인간이 혀를 날름거린다. 비가 오지 않는데도 우산이 젖어 있다.
+lizardman-squatter|눌러앉은 도마뱀 인간|reptile brute scale|방 한가운데 이불을 편 도마뱀 인간이 발끈한다. "여기 내가 먼저 왔거든!"
+lizardman-defender|방패 든 도마뱀 인간|reptile brute scale|거북 등딱지를 방패로 든 도마뱀 인간이 문지방 위에 버티고 선다.
+lizardman-witchdoctor|도마뱀 인간 주술사|reptile mage scale|깃털 가면 뒤에서 방울 소리가 난다. 도마뱀 주술사가 솥에 당신의 이름을 묻는다.
+slith|미끌이 슬리드|reptile quick scale|젖은 돌 위로 긴 것이 미끄러진다. 멈춘 자리에서 납작한 머리가 솟는다.
+stone-slith|돌비늘 슬리드|reptile brute stone|자갈 더미가 숨을 쉰다. 돌 비늘이 하나씩 서면서 드르륵 소리를 낸다.
+toxic-slith|독 슬리드|reptile venom poison|연둣빛 꼬리가 물웅덩이를 스치자 물이 보글보글 끓는다.
+lava-lizard|용암 도마뱀|reptile quick fire|벽난로도 없는데 벽이 뜨겁다. 붉은 도마뱀이 벽에 붙어 등을 데우고 있다.
+magma-lizard|마그마 도마뱀|reptile brute fire|발자국이 붉게 빛나다 식는다. 발자국의 주인이 콧김으로 연기를 뿜는다.
+kepetch|털뭉치 케페치|beast quick fur|양털 뭉치가 데굴데굴 굴러온다. 멈추고 나서야 이빨이 달렸다는 것을 안다.
+kepetch-ambusher|숨은 케페치|beast quick fur|털뭉치가 바위인 척 웅크리고 있다. 다만 바위는 쉭쉭 소리를 내지 않는다.
+savage-pack-wolf|굶주린 무리 늑대|beast quick fur|어둠 속에서 노란 눈이 둘, 넷, 여섯. 다행히 다가오는 것은 두 개뿐이다.
+leather-wolf|가죽 늑대|construct quick flesh|꿰맨 자국이 난 늑대가 삐걱이며 짖는다. 단추로 된 한쪽 눈이 달랑거린다.
+hellcat-small|불꽃 아기 고양이|beast quick fire|야옹. 귀여운 소리와 함께 꼬리 끝에 불이 붙은 고양이가 기지개를 켠다.
+skree|벼랑 스크리|beast quick wing|비탈에서 돌이 구르고, 그 돌보다 먼저 긴 부리가 내려온다.
+gazer-larva|아기 눈알이|demon mage flesh|동그란 눈알 하나가 둥실 떠서 눈을 끔뻑인다. 세상에 온 지 사흘쯤 되어 보인다.
+bogling|늪 꼬마|fey brute plant|물풀을 뒤집어쓴 아이가 첨벙인다. 가까이 보니 물풀이 곧 아이다.
+whipping-vine|채찍 덩굴|fey quick plant|짝! 덩굴이 허공을 때린다. 지나가려면 박자를 잘 맞춰야 할 것 같다.
+tangling-roots|엉킨 뿌리|fey brute wood|바닥의 뿌리가 신발 끈을 풀려고 한다. 고개를 숙이자 이번엔 머리카락을 잡는다.
+pixie|장난꾸러기 픽시|fey mage wing|반짝이는 가루가 떨어진다. 손바닥만 한 픽시가 당신의 코끝을 겨누고 웃는다.
+fairy|꼬마 요정|fey mage wing|꽃잎 치마를 입은 요정이 허리에 손을 얹는다. "신발 벗고 들어왔어야지!"
+brigand|서툰 산적|humanoid blade flesh|"가진 것을 다 내놔라!" 산적의 목소리가 뒤집힌다. 오늘이 첫날인 모양이다.
+black-order-thief|검은 복면 도둑|humanoid quick cloth|주머니가 가벼워진 느낌이 든다. 복면 쓴 사람이 당신의 동전을 세고 있다.
+seeker-of-adventure|길 잃은 모험 지망생|humanoid blade flesh|지도를 거꾸로 든 여행자가 당신을 던전의 주인으로 오해하고 칼을 뽑는다.
+squire|훈련병 향사|humanoid blade armor|투구가 커서 자꾸 눈을 가리는 훈련병이 당신을 연습 상대로 정했다.
+troglodyte|굴속 원시인|humanoid brute flesh|벽화를 그리던 사람이 붓을 든 채 돌아본다. 벽화 속 사냥감이 당신을 닮았다.
+restless-soul|잠 못 드는 영혼|undead siren ghost|베개를 안은 희미한 형체가 복도를 오간다. "양을 구천 마리나 셌는데..."
+patchwork-skeleton|조각보 해골|undead blade bone|왼팔은 사람, 오른팔은 곰, 갈비뼈는 우산살이다. 그래도 자세만은 당당하다.
+dull-copper-elemental|칙칙한 구리 정령|elemental brute metal|광택 없는 구리 덩어리가 소매로 제 몸을 닦고 있다. 닦아도 칙칙하다.
+copper-elemental|구리 정령|elemental brute metal|동전 냄새가 난다. 구리 덩어리가 일어서자 어디선가 거스름돈 소리가 난다.
+quartz-elemental|석영 정령|elemental brute crystal|벽에서 뾰족한 결정이 자라더니 팔이 되고, 주먹이 된다.
+stone-elemental|돌 정령|elemental brute stone|자갈이 떼굴떼굴 모여 무릎이 되고 어깨가 된다. 마지막 돌멩이가 머리로 뛰어오른다.
+sand-vortex|모래 회오리|elemental quick air|바람도 없는데 모래가 맴돈다. 눈을 비비는 사이 한 걸음 가까워졌다.
+sea-horse|길 잃은 해마|beast quick water|물웅덩이에서 말 머리가 쏙 올라온다. 바다가 어느 쪽인지 묻는 눈치다.
+plague-beast-spawn|얼룩 새끼 괴물|beast venom ooze|두꺼비였다가 뱀이었다가, 정하지 못한 얼룩 덩어리가 꿈틀거리며 다가온다.
+silenii|피리 부는 털보|fey siren fur|염소 다리를 가진 털보가 피리를 분다. 다리가 저절로 춤을 추려고 한다.
+grobu|순둥이 검은 곰|beast brute fur|커다란 검은 곰이 목에 이름표를 달고 있다. 주인을 부르는지 크게 운다.
+hungry-ogre|배고픈 오거|humanoid brute flesh|천둥소리인 줄 알았더니 배에서 나는 소리다. 오거가 숟가락을 들고 당신을 본다.
+soulbound-apprentice-mage|영혼 묶인 견습생|humanoid mage cloth|반투명한 견습생이 숙제 두루마리를 끌고 다닌다. 끝을 보지 못해 떠나지 못했다.
+air-elemental-shame|수줍은 바람 정령|elemental mage air|옷자락이 저절로 펄럭인다. 투명한 누군가가 얼굴을 가린 채 바람을 일으킨다.
+== 2
+skeleton|칼 든 해골|undead blade bone|뼈가 하나씩 굴러와 제자리에 끼워진다. 마지막으로 칼이 손에 날아든다.
+skeletal-mage|해골 마법사|undead mage bone|로브 속에서 턱뼈가 딱딱 부딪친다. 주문인지 추위인지 알 수 없다.
+bone-magi|뼈다귀 마도사|undead mage bone|손가락뼈 마디마다 촛불이 켜진다. 열 개가 다 켜지면 큰일 날 것 같다.
+skeletal-knight|해골 기사|undead brute bone|금 간 문장을 단 해골이 칼을 세워 인사한다. 예의는 죽지 않았다.
+bone-knight|맹세를 잊은 뼈 기사|undead blade bone|"내가 지키던 것이... 뭐였지?" 녹슨 투구 속에서 메아리가 되묻는다.
+bone-swordslinger|쌍칼 해골|undead blade bone|칼 두 자루가 허공에서 춤추고, 뒤늦게 해골이 따라와 손잡이를 잡는다.
+skeletal-steed|해골 말|undead quick bone|따그닥 소리가 비어 있다. 갈비뼈 사이로 바람이 지나가는 말이 콧김을 뿜는 시늉을 한다.
+skeletrex|갑옷 입은 뼈다귀|undead brute bone|갈비뼈 위에 갈비뼈를 덧댄 해골이 쿵쿵 걸어온다. 뼈로 만든 갑옷이다.
+mummy|붕대 감은 미라|undead brute rot|풀린 붕대가 복도 끝까지 이어진다. 따라가 보니 미라가 한쪽 끝을 밟고 쩔쩔매고 있다.
+unfrozen-mummy|녹다 만 미라|undead brute cold|얼음에서 반쯤 녹아 나온 미라가 이를 딱딱 부딪친다. 고드름이 붕대에 매달려 있다.
+ghoul|입맛 다시는 구울|undead quick rot|냄비 뚜껑 여는 소리에 구울이 고개를 든다. 냄비에는 장화가 끓고 있다.
+wight|창백한 와이트|undead siren rot|촛불이 파랗게 바뀐다. 창백한 얼굴이 불빛 가장자리에 멈춰 선다.
+wraith|떠도는 망령|undead siren ghost|빈 두건이 고개를 기울인다. 안쪽은 어둡고, 그 어둠이 당신의 이름을 안다.
+spectre|옛 미궁의 유령|undead siren ghost|벽에서 옛 석공이 걸어 나온다. 자기가 쌓은 벽이라 막히지 않는 모양이다.
+shade|그늘진 그림자|undead siren ghost|횃불을 들었는데도 그림자가 하나 더 있다. 그림자가 먼저 손을 흔든다.
+phantom|무도회의 유령|undead siren ghost|음악 없는 왈츠가 이어진다. 드레스 자락만 있는 유령이 다음 상대로 당신을 고른다.
+wailing-banshee|울보 밴시|undead siren ghost|흐느낌이 복도를 채운다. 손수건을 꺼내려는 순간 울음이 비명으로 바뀐다.
+angered-spirit|단단히 화난 영혼|undead brute ghost|접시가 날아온다. 찬장도 없는데 접시가 또 날아온다. 누군가 몹시 화가 났다.
+bound-soul|사슬 묶인 영혼|undead siren ghost|쇠사슬 끄는 소리가 난다. 사슬은 무거운데 끄는 이는 비쳐 보인다.
+spectral-armor|떠다니는 갑옷|undead blade metal|갑옷 한 벌이 둥둥 떠서 제 투구를 찾고 있다. 투구는 당신 발밑에 있다.
+spectral-spellbinder|책갈피 유령|undead mage ghost|책장이 저절로 넘어간다. 읽다 만 곳을 놓친 유령이 원망스레 돌아본다.
+gargoyle-shade|가고일의 그림자|undead siren ghost|석상은 가만히 있는데 석상의 그림자가 날개를 편다.
+cursed-undead-brigand|저주받은 인부|undead blade rot|삽을 끄는 인부들의 노래가 들린다. 끝 소절을 모르는지 처음으로 돌아간다.
+zealot-of-khaldun-knight|무덤 지기 기사|undead blade armor|두건 위에 투구를 쓴 기사가 무릎을 꿇고 있다. 기도가 끝나자 일어나는 것은 뼈다.
+zealot-of-khaldun-summoner|무덤 지기 소환사|undead mage cloth|향 연기 속에서 누군가 이름들을 읽는다. 방금 당신 차례가 되었다.
+vile-cadaver|고약한 시체|undead venom rot|코가 먼저 알아차린다. 눈은 나중에 알아차리고 후회한다.
+rotting-corpse|부푼 시체|undead venom rot|풍선처럼 부푼 것이 뒤뚱거린다. 바늘은 절대 꺼내지 않는 것이 좋겠다.
+undead-guardian|무덤 수호자|undead blade rot|석관 뚜껑이 밀린다. "면회 시간은 삼백 년 전에 끝났습니다."
+putrid-undead-guardian|썩은 무덤 수호자|undead venom rot|제복은 바스러졌지만 완장만은 빳빳하다. 냄새가 경고를 대신한다.
+undead-gargoyle|되살아난 가고일|undead brute stone|부러진 날개를 끈으로 묶은 가고일이 받침대에서 내려온다. 쿵.
+putrid-undead-gargoyle|곰팡이 핀 가고일|undead venom stone|돌 틈마다 버섯이 자란 가고일이 콜록인다. 포자가 달빛처럼 흩날린다.
+effete-undead-gargoyle|지친 언데드 가고일|undead brute stone|날개를 지팡이 삼은 가고일이 한숨을 쉰다. "꼭 싸워야 하나?" 그러면서 일어난다.
+effete-putrid-gargoyle|삭은 가고일|undead venom stone|만지면 부서질 듯한 가고일이다. 부서진 조각들도 저마다 당신을 노려본다.
+ophidian-warrior|뱀족 전사|reptile blade scale|사람의 어깨에 뱀의 목이 올라앉았다. 두 갈래 혀가 당신의 실력을 맛본다.
+ophidian-shaman|뱀족 주술사|reptile mage scale|방울뱀 꼬리로 박자를 맞추며 주문이 이어진다. 박자가 점점 빨라진다.
+ophidian-apprentice-mage|뱀족 견습 마법사|reptile mage scale|어려 보이는 뱀 마법사가 주문을 틀릴 때마다 꼬리로 제 머리를 친다.
+ophidian-knight-errant|뱀족 떠돌이 기사|reptile venom scale|독이 흐르는 마법 창을 든 뱀 기사가 고향의 노래를 흥얼거리다 멈춘다.
+ophidian-healer|뱀족 치료사|reptile mage scale|약초 가방을 멘 뱀이 당신의 맥을 짚더니 고개를 젓는다. "곧 다치겠군."
+ophidian-enforcer|뱀족 집행자|reptile brute scale|굵은 꼬리가 길을 가로막는다. "통행증." 꼬리가 바닥을 탁 친다.
+ophidian-berserker|뱀족 광전사|reptile quick scale|제 꼬리를 물고 빙빙 돌던 뱀이 당신을 보자 꼬리를 뱉는다.
+ophidian-avenger|뱀족 복수자|reptile venom scale|이름이 빼곡한 두루마리를 든 뱀이 빈칸에 당신을 적어 넣는다.
+naba|머리띠 두른 뱀 주술사|reptile mage scale|구슬 머리띠를 두른 뱀이 연기로 글씨를 쓴다. 읽을 수는 없지만 욕인 것은 알겠다.
+terathan-drone|거미족 일꾼|arachnid brute shell|벽돌을 나르던 거미 인간이 벽돌의 새 쓰임새를 생각해 낸 표정이다.
+terathan-warrior|거미족 전사|arachnid blade shell|여덟 다리로 진형을 그리며 거미 전사가 다가온다. 혼자서도 진형이다.
+terathan-avenger|거미족 복수자|arachnid venom shell|검은 거미 인간이 소리 없이 천장에서 내려온다. 실 끝이 떨리지도 않는다.
+giant-black-widow|검은과부거미|arachnid venom shell|검은 드레스 같은 배에 붉은 무늬가 선명하다. 거미가 우아하게 자리를 권한다.
+frost-spider|서리거미|arachnid venom cold|눈으로 짠 거미줄에 입김이 얼어붙는다. 하얀 거미가 실을 당겨 본다.
+malefic|심술쟁이 늪거미|arachnid venom poison|늪물 위에 거미줄이 돗자리처럼 깔렸다. 한가운데서 심술궂은 눈이 웃는다.
+rune-beetle|룬 딱정벌레|arachnid venom shell|등딱지의 글자가 차례로 빛난다. 마지막 글자가 켜지면 무슨 일이 날까.
+orc-monster|오크 싸움꾼|humanoid blade flesh|돼지코가 킁킁거린다. "사람 냄새! 점심 냄새!" 오크가 도끼 자루에 침을 뱉는다.
+orc-footsoldier|오크 보병|humanoid blade armor|왼발, 왼발, 왼발. 오른발을 모르는 오크 병사가 행진하다 당신과 부딪친다.
+orc-scout|오크 정찰병|humanoid quick flesh|나뭇가지를 머리에 꽂은 오크가 숨을 참고 있다. 얼굴이 점점 빨개진다.
+orc-mage|오크 마법사|humanoid mage flesh|책을 거꾸로 들고도 주문이 나간다. 오크 마법사 자신이 제일 놀란 얼굴이다.
+orc-captain|오크 대장|humanoid blade armor|갑옷 단추가 하나 모자란 오크가 뒤를 향해 외친다. "돌격!" 뒤에는 아무도 없다.
+orc-chopper|오크 도끼꾼|humanoid brute flesh|쿵, 쿵. 돌기둥을 나무로 착각한 오크가 도끼질을 하다 땀을 닦는다.
+orc-bomber|오크 폭탄꾼|humanoid mage fire|심지가 타는 소리가 난다. 앞치마 가득 폭탄을 담은 오크가 하나를 권한다.
+orc-brute|오크 덩치|humanoid brute flesh|천장에 머리가 닿는 오크가 작은 오크를 깔고 앉아 쉬고 있다.
+ogre|멍한 오우거|humanoid brute flesh|손가락으로 무언가를 세던 오우거가 다섯에서 막힌다. 당신이 방해한 탓이란다.
+ettin|두 머리 에틴|humanoid brute flesh|"저 녀석 먹자." "아니, 놀자." 한 몸의 두 머리가 다투더니 동시에 당신을 본다.
+troll|다리 밑 트롤|humanoid brute flesh|강도 없는 곳에 다리를 놓고 트롤이 앉아 있다. 그래도 통행료는 받는다.
+cave-troll|동굴 트롤|humanoid brute stone|바위를 베고 자던 트롤이 눈을 뜬다. 베개를 집어 든다.
+cave-troll-wrong|탈옥한 트롤|humanoid brute flesh|휘어진 쇠창살을 목걸이처럼 건 트롤이 간수를 찾는다. 당신도 제복처럼 보이는 모양이다.
+frost-troll|서리 트롤|humanoid brute cold|수염에 고드름이 달린 트롤이 눈덩이를 뭉친다. 안에 돌이 들었다.
+savage-warrior-male|흰 칠을 한 전사|humanoid blade flesh|온몸에 흰 칠을 하고 검은 무늬를 그린 전사가 창끝으로 땅에 선을 긋는다.
+savage-warrior-female|검은 무늬 전사|humanoid quick flesh|북소리도 없이 발을 구르는 춤이 이어진다. 춤이 끝나는 곳이 당신 앞이다.
+savage-rider|뿔등말 기수|humanoid blade fur|뼈 창을 든 기수가 뿔 돋은 짐승 위에서 휘파람을 분다. 짐승이 먼저 달린다.
+savage-shaman|사슴 가면 주술사|humanoid mage cloth|사슴 가면이 끄덕인다. 연기가 사슴 모양으로 피어올라 당신을 둘러싼다.
+yomotsu-warrior|저승굴 전사|humanoid blade flesh|납작한 투구를 쓴 전사가 무릎걸음으로 다가온다. 칼집에서 찬 바람이 샌다.
+yomotsu-priest|저승굴 사제|humanoid mage cloth|나무 염주가 구른다. 사제의 얼굴이 한 번은 노인, 한 번은 아이로 바뀐다.
+yomotsu-elder|저승굴 장로|humanoid siren cloth|웃음소리에 손끝이 저린다. 허리 굽은 장로가 배를 잡고 웃으며 번개를 튕긴다.
+juka-warrior|과거에서 온 전사|humanoid blade armor|낡은 시계 문양을 단 전사가 연도를 묻는다. 대답이 마음에 들지 않은 모양이다.
+juka-mage|과거에서 온 마법사|humanoid mage armor|아주 옛날 말로 된 주문이 울린다. 사투리까지 섞여 있다.
+meer-warrior|고양이족 전사|humanoid quick fur|수염을 가다듬은 고양이 전사가 창을 돌린다. 꼬리만은 솔직하게 신났다.
+meer-mage|고양이족 마법사|humanoid mage fur|고양이 마법사가 하악 소리를 내자 벌 떼와 까마귀가 한꺼번에 돌아본다.
+meer-captain|고양이족 대장|humanoid quick fur|석궁을 멘 고양이가 망토를 털고 인사한다. 화살 끝에 방울이 달려 있다.
+minotaur-scout|미노타우로스 정찰병|humanoid quick fur|미궁의 갈림길마다 뿔로 긁은 표시가 있다. 표시를 하던 뿔이 이쪽을 본다.
+minotaur|미궁의 미노타우로스|humanoid brute fur|발굽이 바닥을 긁는다. 한 번, 두 번. 세 번째에는 옆으로 뛰어야 한다.
+ronin|주인 없는 무사|humanoid blade armor|삿갓을 눌러쓴 무사가 국수 그릇을 내려놓는다. 젓가락이 칼로 바뀌는 것은 순식간이다.
+fan-dancer|부채춤꾼|humanoid quick cloth|부채가 펼쳐질 때마다 꽃잎이 흩날린다. 꽃잎이 스친 소매가 반듯하게 잘린다.
+black-order-mage|검은 두건 마법사|humanoid mage cloth|검은 두건 속에서 책 넘기는 소리가 난다. 책은 보이지 않는다.
+black-order-assassin|검은 두건 암살자|humanoid quick cloth|촛불이 하나씩 꺼진다. 마지막 촛불 옆에 복면이 떠 있다.
+executioner|두건 쓴 처형꾼|humanoid brute cloth|커다란 도끼를 숫돌에 가는 소리가 난다. 목둘레를 재는 눈빛이 꼼꼼하다.
+evil-mage|못된 마법사|humanoid mage cloth|"문을 두드리지도 않다니!" 연기 속에서 마법사가 소매를 걷는다.
+crazed|제정신 아닌 마법사|humanoid mage cloth|벽 가득 같은 문장이 적혀 있다. 글쓴이가 분필을 씹으며 돌아본다.
+burning|불타는 마법사|humanoid mage fire|로브 자락에 불이 붙은 마법사가 태연히 차를 마신다. 찻물이 끓는다.
+brigand-cannibal-mage|군침 흘리는 마법사|humanoid mage cloth|앞치마를 두른 마법사가 요리책과 주문서를 헷갈리고 있다. 당신은 재료 칸에 있다.
+priest-of-mondain|붉은 옷의 치유사|humanoid mage cloth|붉은 옷의 치유사가 붕대를 내민다. 다치게 한 다음에 쓰겠다는 뜻이다.
+controller|골렘 조종사|humanoid mage armor|손가락마다 실을 감은 마법사가 투덜댄다. 실 끝에 있어야 할 골렘이 산책을 나갔다.
+soulbound-swashbuckler|영혼 묶인 칼잡이|undead blade ghost|물 떨어지는 장화 소리가 난다. 모자 깃털만 뽀송한 칼잡이가 한쪽 눈을 찡긋한다.
+soulbound-spell-slinger|영혼 묶인 마탄 사수|undead mage ghost|소금기 어린 손가락이 권총처럼 당신을 겨눈다. 손끝에 푸른 불이 모인다.
+soulbound-pirate-raider|영혼 묶인 해적|undead blade ghost|바다도 없는데 파도 소리가 난다. 해적이 밧줄을 타고 천장에서 내려온다.
+soulbound-battle-mage|영혼 묶인 전투 마법사|undead mage ghost|젖은 망토에서 물 대신 불꽃이 떨어진다. 갑판을 걷듯 비틀거리며 다가온다.
+harpy|심술 하피|beast quick wing|깃털 하나가 팔랑 떨어진다. 줍지 않는 것이 좋다. 주인이 바로 위에 있다.
+stone-harpy|돌 하피|beast brute stone|백 살 먹은 하피의 깃털이 돌처럼 굳었다. 날갯짓마다 맷돌 소리가 난다.
+dazzled-harpy|눈부신 하피|beast quick wing|거울 조각을 모으던 하피가 당신의 칼날에서 자기 얼굴을 보고 비명을 지른다.
+gazer|떠다니는 눈알|demon mage flesh|커다란 눈 하나와 작은 눈 여럿이 차례로 깜빡인다. 눈싸움은 불리하다.
+strange-gazer|사팔 눈알|demon mage flesh|눈들이 제각기 다른 곳을 본다. 그래서 어디로 피해야 할지 알 수 없다.
+ravager|느림보 약탈자|demon brute flesh|제가 부순 문짝을 끌고 다니는 커다란 것이 하품을 하며 문짝을 치켜든다.
+stone-gargoyle|돌 가고일|demon brute stone|받침대에 '손대지 마시오'라고 적혀 있다. 글씨 아래에 '진심임'이 더 있다.
+gargoyle|낮잠 자는 가고일|demon blade stone|석상 앞에 빈 찻잔이 있다. 찻잔을 내려놓은 손이 아직 따뜻하다. 석상이 눈을 뜬다.
+enslaved-gargoyle|사슬 찬 가고일|demon brute stone|목에 톱니바퀴 목줄을 찬 가고일이 명령을 기다린다. 목줄이 딸깍, 당신을 가리킨다.
+shadow-fiend|숨은 것 찾는 그림자|demon quick void|숨을 죽이자 그림자가 웃는다. 숨는 사람을 제일 좋아하는 모양이다.
+shadow-wisp|그늘 도깨비불|demon mage energy|빛이 아니라 어둠으로 타는 불꽃이 떠 있다. 가까이 가면 손이 안 보인다.
+hell-hound|불 뿜는 사냥개|demon quick fire|으르렁 소리에 불티가 섞인다. 사냥개가 문 막대기는 이미 숯이 되었다.
+hellcat-large|커다란 불고양이|demon quick fire|송아지만 한 고양이가 불꽃 꼬리로 바닥을 탁탁 친다. 쓰다듬으면 안 되는 고양이다.
+dryad|나무 처녀 드라이어드|fey mage plant|나무껍질이 문처럼 열리고 누군가 고개를 내민다. 머리카락에서 새잎이 돋는다.
+forest-nymph|숲의 님프|fey mage plant|맨발이 닿는 자리마다 풀꽃이 핀다. 꽃들이 모두 당신에게 등을 돌린다.
+insane-dryad|넋 나간 드라이어드|fey quick plant|꽃을 거꾸로 심으며 누군가 콧노래를 부른다. 다음 화분은 당신의 신발이다.
+satyr|춤꾼 사티로스|fey siren fur|염소 발굽이 탭댄스를 춘다. 피리 소리에 당신의 무릎이 먼저 배신한다.
+treefellow|나무 친구|fey brute wood|나무인 줄 알고 기댔더니 헛기침을 한다. "실례지만, 거긴 제 배입니다."
+treefellow-guardian|나무 친구 파수꾼|fey brute wood|굵은 나무가 길 한가운데로 천천히 걸어 나온다. 한 걸음에 노래 한 곡이 끝난다.
+feral-treefellow|들나무 친구|fey brute wood|가지마다 새 둥지 대신 부러진 칼이 걸려 있다. 하나쯤 더 걸 자리가 있다.
+dendrite|가지 뻗은 나무|fey quick wood|잔가지가 번개처럼 갈라져 벽을 덮는다. 가지 끝이 톡톡, 당신을 더듬는다.
+quagmire|늪지 덩어리|fey venom plant|늪이 꺼억 트림을 한다. 거품이 터지며 노란 포자가 올라온다.
+bog-thing|늪 괴물|fey brute plant|진흙과 풀과 벌레가 어깨동무를 하고 일어선다. 팔이 셋인지 넷인지 스스로도 세어 본다.
+swamp-tentacle|늪 촉수|fey quick ooze|꾸르륵. 그 소리가 유일한 경고였다. 물속에서 긴 것이 채찍처럼 올라온다.
+corpser|땅속 덩굴손|fey brute plant|흙이 물결친다. 헤엄치듯 땅속을 돌던 덩굴이 당신의 그림자 밑에서 멈춘다.
+wisp|말 배우는 위스프|fey mage energy|빛 구슬이 당신의 말을 따라 한다. "누구냐. 누구냐. 누구냐." 점점 당신 목소리가 된다.
+changeling|흉내쟁이 요정|fey quick flesh|거울 앞에 선 줄 알았다. 그런데 거울 속의 당신이 먼저 칼을 뽑는다.
+centaur|숲의 켄타우로스|humanoid quick fur|말발굽 소리와 함께 시위 당기는 소리가 난다. "숲의 것은 숲에 두고 가라."
+sagittarri|별자리 궁수|humanoid quick fur|말의 몸을 한 궁수가 천장에 뚫린 별 모양 구멍을 세고 있다. 화살이 하나 남았다.
+fire-elemental|불의 정령|elemental mage fire|횃불이 활활 춤추더니 횃대를 떠난다. 불꽃이 팔짱을 끼고 당신을 내려다본다.
+flame-elemental|불꽃 정령|elemental quick fire|촛불만 한 불씨가 바닥을 뛰어다닌다. 뛸 때마다 두 배가 된다.
+water-elemental|물의 정령|elemental brute water|물웅덩이가 거꾸로 흘러 사람 모양으로 선다. 물고기 한 마리가 가슴에서 헤엄친다.
+water-elemental-covetous|욕심쟁이 물 정령|elemental brute water|금화를 뱃속에 가득 넣은 물 정령이 찰랑찰랑 짤랑짤랑 걸어온다.
+earth-elemental|흙의 정령|elemental brute stone|무덤만 한 흙더미가 일어나 어깨의 잔디를 턴다. 민들레 한 송이는 남겨 둔다.
+earth-elemental-covetous|욕심쟁이 흙 정령|elemental brute stone|흙 정령이 보석 박힌 주먹을 자랑한다. 자랑하는 방법은 휘두르는 것이다.
+air-elemental|공기 정령|elemental mage air|푸른 빛이 사람 모양으로 맴돈다. 말을 걸자 메아리가 바람이 되어 돌아온다.
+wind-elemental|바람 정령|elemental quick air|문이 쾅, 창이 쾅. 문도 창도 없는 방에서 바람이 짜증을 내고 있다.
+kaze-kemono|바람 짐승|elemental quick air|낙엽이 네발짐승 모양으로 뭉쳐 달린다. 꼬리에서 휘파람 소리가 난다.
+snow-elemental|눈 정령|elemental brute cold|눈사람이 당근 코를 고쳐 끼운다. 단추 눈이 천천히 당신에게 돌아간다.
+ice-elemental|얼음 정령|elemental mage cold|얼음 조각상이 숨을 내쉰다. 당신의 속눈썹에 서리가 앉는다.
+poison-elemental-shame|초록 안개 정령|elemental venom poison|초록 안개가 계단을 기어 내려온다. 계단이 한 칸씩 사라지는 것 같다.
+crystal-elemental|수정 정령|elemental brute crystal|횃불 빛이 백 갈래로 쪼개진다. 그 한가운데 뾰족한 몸이 서 있다.
+shadow-iron-elemental|검은 쇠 정령|elemental brute metal|불빛을 삼키는 검은 쇳덩이가 구른다. 구르는 소리만이 어디인지 알려 준다.
+bronze-elemental|청동 정령|elemental brute metal|댕- 청동 정령의 배를 스치자 종소리가 난다. 본인은 그 소리를 몹시 싫어한다.
+golden-elemental|황금 정령|elemental brute metal|눈이 부시다. 황금 덩어리가 겸손한 척 고개를 숙이며 주먹을 든다.
+agapite-elemental|장밋빛 쇠 정령|elemental brute metal|노을빛 쇳덩이가 대장장이의 콧노래를 흥얼거린다. 망치질은 직접 한다.
+vortex-elemental|소용돌이 정령|elemental quick air|복도의 먼지가 깔때기 모양으로 선다. 모자를 꼭 붙잡아야 한다.
+searing-elemental|지글지글 정령|elemental mage fire|공기가 아지랑이처럼 흔들린다. 프라이팬 냄새가 나는 정령이 손을 비빈다.
+void-manifestation|공허에서 새어 나온 것|demon mage void|허공이 천 조각처럼 찢어진다. 찢어진 틈이 당신을 향해 눈을 뜬다.
+korpre|공허 방울|demon brute void|검은 물방울이 주위의 색을 빨아먹는다. 당신의 신발이 벌써 흑백이다.
+betballem|작은 공허 악당|demon blade void|손톱만 한 악당이 외친다. 목소리만은 거인이다. 외칠수록 몸도 커진다.
+anlorzen|어둠 먹는 것|demon mage void|횃불이 반만 밝다. 나머지 반을 누군가 후루룩 마시고 있다.
+anzuanord|갓 깨어난 혼돈|demon quick void|순서가 엉킨다. 당신이 놀라고 나서야 그것이 나타난다.
+clay-golem|점토 골렘|construct brute stone|이마에 글자가 적힌 점토 인형이 일어선다. 맞춤법이 틀려서 화가 난 것 같다.
+flesh-golem|꿰맨 골렘|construct brute flesh|바늘땀이 가득한 거인이 제 실밥을 당겨 보다 당신을 본다.
+exodus-minion|떠다니는 기계 하수인|construct blade metal|웅- 쇳덩이가 떠올라 빨간 불을 켠다. "청소. 청소. 청소." 먼지는 당신이다.
+exodus-drone|떠다니는 드론|construct quick metal|날개 없는 기계가 삑 소리를 낸다. 당신의 얼굴을 찍더니 '미등록'이라고 말한다.
+exodus-zealot|기계를 섬기는 마법사|humanoid mage cloth|잿빛 옷의 마법사가 톱니바퀴에 입을 맞춘다. 톱니바퀴가 당신 쪽으로 돈다.
+giant-serpent|커다란 뱀|reptile brute scale|통나무를 넘으려는데 통나무가 침을 삼킨다. 넘지 말고 돌아갈 걸 그랬다.
+giant-ice-serpent|얼음 뱀|reptile brute cold|푸른 비늘이 유리처럼 부딪친다. 지나간 자리에 미끄럼틀이 생겼다.
+silver-serpent|은빛 뱀|reptile venom scale|은실 한 가닥이 스르르 똬리를 튼다. 실 끝에 송곳니가 둘 있다.
+lava-serpent|용암 뱀|reptile brute fire|바닥의 금에서 붉은빛이 샌다. 금이 구불구불 움직이더니 머리를 든다.
+sea-serpent|바다뱀|reptile brute water|지하 호수에 섬이 세 개 떠 있다. 섬들이 차례로 가라앉고, 물결이 당신에게 온다.
+kappa|접시 머리 갓파|humanoid quick water|머리의 접시에 물이 찰랑인다. 꾸벅 인사하면 쏟을 텐데, 그쪽도 그걸 알고 있다.
+war-alligator|투구 쓴 악어|reptile brute scale|투구를 쓴 악어가 물에서 기어 나온다. 투구에도 이빨 자국이 있다.
+thrasher|몸부림 악어|reptile brute scale|늪 한쪽이 쉴 새 없이 첨벙댄다. 악어가 통나무와 씨름하다 상대를 바꾼다.
+raptor|발톱 사냥꾼|reptile quick scale|발톱이 돌바닥을 톡, 톡 두드린다. 앞에서 하나가 시선을 끈다. 그럼 옆에는?
+fairy-dragon|나비 날개 용|reptile mage wing|나비 날개를 단 조그만 용이 하품하자 비눗방울이 나온다. 방울이 터지면 불꽃이다.
+skeletal-drake|뼈만 남은 드레이크|undead brute bone|뼈 날개가 접힐 때 부채 소리가 난다. 불을 뿜으려다 목구멍이 없는 것을 깨닫는다.
+wyvern|탑 위의 와이번|reptile venom scale|그림자가 바닥을 훑고 지나간다. 꼬리 끝의 침이 천장에 긴 줄을 긋는다.
+tsuki-wolf|달 삼킨 늑대|beast quick fur|목덜미에 초승달 무늬가 빛난다. 늑대가 울자 지하인데도 달빛이 든다.
+echidnite|가시 늑대|beast quick shell|등줄기의 가시가 차르르 선다. 늑대인지 고슴도치인지 물어볼 분위기가 아니다.
+revenant-lion|되살아난 사자|undead quick rot|갈기 사이로 달빛이 비친다. 사자가 발소리 없이, 숨소리도 없이 다가온다.
+ursadane|갑옷 입은 회색곰|beast brute armor|가슴받이를 두른 곰이 꿀단지를 내려놓는다. 이제 두 앞발이 자유롭다.
+hellsteed|지옥의 군마|undead quick fire|말굽이 닿을 때마다 불꽃이 핀다. 안장에는 아무도 없고, 자리는 비어 있다.
+fire-steed|불갈기 말|beast quick fire|황금빛 말의 갈기가 횃불처럼 탄다. 잘린 뿔 자리를 당신의 칼에 비춰 본다.
+sphynx|수수께끼 스핑크스|beast mage fur|"아침에는 네 발..." 스핑크스가 말하다 만다. 다들 답을 알아서 심통이 났다.
+flurry|칼바람 정령|elemental quick cold|눈발이 옆으로 날린다. 눈송이 하나하나가 뾰족하고, 모두 같은 곳을 겨눈다.
+tempest|천둥 정령|elemental mage energy|우르릉. 먹구름이 낮게 내려와 방 안을 서성인다. 머리카락이 곤두선다.
+mistral|북풍 정령|elemental blade cold|찬 바람이 칼 두 자루의 모양으로 갈라진다. 한 자루는 차갑고 한 자루는 아프다.
+gnaw|갉작이 늑대|beast quick fur|뼈다귀를 갉던 늑대가 멈춘다. 새 뼈다귀는 아직 움직이고 있다. 당신이다.
+swoop|곤두박질 독수리|beast quick wing|높은 곳에서 휘파람 소리가 난다. 소리가 굵어진다. 가까워지고 있다는 뜻이다.
+saliva|침 흘리는 하피|beast venom wing|뚝, 뚝. 천장에서 떨어지는 것은 물이 아니다. 하피가 냅킨을 두르고 있다.
+irk|약 올리는 요정|fey quick flesh|당신의 말투를 흉내 내며 요정이 뱅글뱅글 돈다. 참을성이 먼저 닳는다.
+guile|잔꾀 요정|fey quick flesh|길 안내판이 전부 이쪽을 가리킨다. 안내판을 돌리던 손이 등 뒤로 숨는다.
+spite|심통 난 요정|fey mage flesh|아무 짓도 안 했는데 미움받는 기분이다. 볼이 퉁퉁 부은 요정이 주문을 던진다.
+coil|연둣빛 독사|reptile venom scale|밝은 연두색 매듭이 바닥에 놓여 있다. 풀리는 순서를 보니 머리가 마지막이다.
+miasma|아지랑이 전갈|arachnid venom shell|꼬리가 먼저 보이고 몸은 나중에 보인다. 너무 빨라서 순서가 뒤바뀐 전갈이다.
+fetid-essence|구린내 덩어리|elemental venom poison|코를 막아도 냄새가 보인다. 누런 구름이 코 모양으로 뭉쳐 킁킁댄다.
+corporeal-brume|만져지는 안개|elemental siren air|안개가 어깨에 손을 얹는다. 손이 있다. 안개인데 손이 있다.
+mantra-effervescence|보글보글 주문|elemental mage energy|읊조림이 방울방울 떠오른다. 방울이 터질 때마다 한 글자씩 번개가 친다.
+bulbous-putrification|부글부글 혹|elemental brute ooze|커다란 혹이 부풀었다 꺼졌다 한다. 바늘 있는 사람을 몹시 경계한다.
+== 3
+lich|야근하는 리치|undead mage bone|서류 더미 위로 푸른 눈이 켜진다. "삼백 년째 마감인데, 또 손님이라고?"
+!lich-lord|리치 부장|undead mage bone|왕관 대신 안경을 쓴 리치가 서류를 덮는다. 방 안의 촛불이 일제히 고개를 숙인다.
+!ancient-lich|태곳적 리치|undead mage bone|책장이 먼지가 되어 무너지고, 먼지가 다시 사람 모양으로 선다. 목소리는 돌보다 늙었다.
+skeletal-lich|뼈만 남은 리치|undead mage bone|로브도 왕관도 삭아 없어지고 고집만 남았다. 손가락이 허공에 주문을 새긴다.
+diseased-lich|몸져누운 리치|undead venom rot|침대째 떠다니는 리치가 콜록인다. 이불 밖으로 초록 연기가 샌다.
+!primeval-lich|최초의 리치|undead mage ghost|글자가 생기기 전의 주문이 들린다. 듣는 순간 당신은 말하는 법을 잠깐 잊는다.
+!shadow-knight|그림자 기사|undead blade void|갑옷의 윤곽만 어둠보다 더 어둡다. 칼을 뽑는 소리가 당신의 등 뒤에서 난다.
+revenant|끈질긴 레버넌트|undead blade rot|왼쪽으로 꺾어도 오른쪽으로 꺾어도 같은 발소리가 따라온다. 이제 앞에서 들린다.
+covetous-revenant|금화 쥔 망령|undead blade rot|죽어서도 펴지 못한 주먹 사이로 금화가 반짝인다. 다른 주먹이 날아온다.
+dream-wraith|꿈속의 망령|undead siren ghost|언제 잠들었더라? 복도가 물결치고, 베개 냄새 나는 망령이 이불을 펼친다.
+skeletal-dragon|뼈 용|undead brute bone|기둥인 줄 알았던 것이 갈비뼈다. 텅 빈 눈구멍 속에서 보랏빛 불이 켜진다.
+!sir-patrick|건들거리는 뼈 경|undead blade bone|모자를 비스듬히 쓴 해골 기사가 휘파람을 분다. 이가 빠져 음이 샌다.
+!lady-marai|부채 든 뼈 부인|undead blade bone|부채 뒤에서 해골이 웃는다. 부챗살이 전부 칼날이다.
+!lady-jennifyr|장미 문 뼈 부인|undead blade bone|장미를 문 해골 기사가 무릎을 굽혀 인사한다. 장미만은 아직 살아 있다.
+!master-mikael|지휘하는 뼈 마도사|undead mage bone|지휘봉이 올라간다. 바닥의 뼈들이 악기처럼 음을 맞춘다. 첫 곡은 당신이다.
+!master-jonath|분필 든 뼈 마도사|undead mage bone|칠판을 긁는 소리에 소름이 돋는다. "지각이군. 뒤에 서 있게."
+!master-theophilus|수염 긴 마법사장|humanoid mage cloth|수염이 바닥을 쓸고, 수염 끝에서 작은 번개가 튄다. 마법사장이 눈썹을 치켜든다.
+!red-death|붉은 해골 준마|undead quick fire|붉게 달아오른 뼈의 말이 앞발을 든다. 갈비뼈 안에 화덕이 탄다.
+!lysander-gathenwale|저주받은 탐험대장|undead blade rot|낡은 나침반을 든 탐험가가 묻는다. "출구가... 어느 쪽이지?" 바늘이 당신을 가리킨다.
+!morg-bergen|저주받은 짐꾼|undead brute rot|배낭을 산처럼 진 사내가 비틀거린다. 배낭 속에서 누군가 노크한다.
+!tavara-sewel|저주받은 기록관|undead mage rot|일지의 마지막 장에 오늘 날짜가 적혀 있다. 펜을 쥔 손이 다음 줄을 쓴다. '손님이 왔다.'
+!grimmoch-drummel|저주받은 사냥꾼|undead quick rot|활시위에 거미줄이 앉았다. 사냥꾼이 거미에게 사과하고 시위를 당긴다.
+!niporailem|벌받는 가고일 도둑|undead mage ghost|훔친 왕관이 머리에서 벗겨지지 않는다. 도둑 가고일이 씌워 줄 사람을 찾는다.
+!neira-the-necromancer|해골 말 탄 강령술사|humanoid mage cloth|해골 말이 고개를 털고, 베일 쓴 여인이 휘어진 칼로 당신의 그림자를 베어 본다.
+!corgul-the-soulbinder|영혼 엮는 뱃사람|humanoid mage cloth|그물에 물고기 대신 한숨이 가득하다. 뱃사람이 빈 그물코 하나를 벌린다.
+soulbound-pirate-captain|영혼 묶인 선장|undead blade ghost|삼각모가 먼저 떠오르고 콧수염이 뒤따른다. "내 배에 온 걸 환영하네." 배는 없다.
+bone-daemon|뼈 데몬|undead brute bone|뿔 달린 뼈 무더기가 숫자를 센다. 뼈가 하나 모자란단다. 당신을 훑어본다.
+!interred-grizzle|땅속 투덜이|undead brute rot|땅이 투덜거린다. 여럿이 한데 묻혀 한 몸이 된 것이 서로를 탓하며 일어난다.
+!monstrous-interred-grizzle|땅속 큰 투덜이|undead venom rot|묘비를 모자로 쓴 거대한 것이 흙을 뱉는다. 입이 여럿이라 불평도 여럿이다.
+gore-fiend|되살아난 살덩이|undead brute flesh|실험실 냄새가 난다. 이름표에 '실패 7호'라고 적힌 것이 이름표를 싫어한다.
+birling-blades|빙글빙글 칼날|construct quick metal|칼날 다섯 개가 서로를 쫓으며 돈다. 가운데가 비어 있다. 딱 당신 크기다.
+prometheoid|훔친 불덩이|construct brute fire|가슴에 화로를 품은 덩치가 불씨를 지키려 몸을 웅크린다. 손은 놀고 있다.
+fleshrenderer|여섯 다리 가위손|demon quick shell|싹둑, 싹둑. 납작한 몸이 여섯 다리로 기어와 앞발의 날을 맞부딪친다.
+impaler|꼬챙이 괴물|demon blade shell|온몸이 바늘꽂이다. 껴안자고 팔을 벌리지만 응할 사람은 없을 것이다.
+darknight-creeper|겹쳐 붙은 괴물|demon quick void|둘이 포개진 줄 알았더니 하나다. 팔 다섯 쌍이 서로 가위바위보를 한다.
+abyssmal-horror|삐죽 다리 공포|demon siren void|가늘고 긴 다리가 벽을 톡톡 두드리며 온다. 다 내려오려면 아직도 몸이 남았다.
+!dark-father|데몬 기사 아버지|demon blade demon|방이 좁아진 것이 아니라 그것이 크다. 검은 갑주가 고개를 숙여 천장을 피한다.
+wanderer-of-the-void|공허의 방랑자|demon mage void|발자국이 바닥이 아니라 공중에 남는다. 지팡이가 허공을 짚고 다가온다.
+!void-shadow|공허의 그림자|demon siren void|빛을 비춰도 그림자가 없어지지 않는다. 그림자가 빛을 비켜 줄 마음이 없다.
+void-daemon|공허의 데몬|demon mage void|별이 뜬 밤하늘이 데몬 모양으로 걸어온다. 별자리가 찡그린 얼굴이다.
+relanord|모습 바꾸는 공허|demon quick void|네모였다가 세모였다가. 당신이 익숙해질 때쯤 당신의 얼굴이 된다.
+ortanord|주문 먹은 공허|demon mage void|삼킨 마법들이 뱃속에서 다툰다. 트림 한 번에 벽이 분홍색이 되었다.
+!vasanord|커다란 혼돈|demon brute void|왼쪽이 오른쪽이 되고 위가 아래가 된다. 한가운데서 거대한 것이 껄껄 웃는다.
+!usagralem-ballem|공허의 군단장|demon blade void|북소리가 거꾸로 울린다. 보이지 않는 군대에게 군단장이 전진을 명한다.
+ballem|뒤틀린 악당|demon blade void|콧수염을 비트는 손이 여섯이다. 악당이 망토를 펄럭이자 방이 한 번 뒤집힌다.
+anlorlem|어둠으로 된 이|demon mage void|촛불을 켜도 그 자리만 밤이다. 밤이 공손히 모자를 벗는다.
+!anlorvaglem|밤길 걷는 어둠|demon brute void|발소리 하나에 횃불 하나씩 꺼진다. 세어 보니 당신 것이 마지막이다.
+daemon|뿔 난 데몬|demon brute demon|유황 냄새가 코를 찌른다. 뿔 달린 거구가 계약서와 깃펜을 내민다. 글씨가 아주 작다.
+fire-daemon|불의 데몬|demon mage fire|용암이 끓어올라 사람 꼴을 갖춘다. 미소 짓는 입에서 불똥이 떨어진다.
+ice-fiend|얼음 악마|demon mage cold|지옥은 뜨겁다고 누가 그랬더라. 푸른 악마의 입김에 횃불이 언다.
+arcane-daemon|비술 데몬|demon mage demon|돋보기를 낀 데몬이 두루마리에서 눈을 뗀다. "실험에 자원하러 왔나?"
+chaos-daemon|혼돈의 데몬|demon quick demon|눈이 있어야 할 곳에 입이, 입이 있어야 할 곳에 귀가 있다. 듣는 귀는 좋다.
+light-daemon|빛의 데몬|demon mage energy|천사인 줄 알고 안심했다. 후광이 너무 뜨겁다는 것을 알아차릴 때까지는.
+pit-fiend|구덩이 악마|demon brute demon|바닥의 구멍에서 손톱이 하나씩 올라온다. 열 개째 올라오자 한숨 소리가 난다.
+!balron|전쟁밖에 모르는 발론|demon blade demon|불타는 채찍과 검을 든 거대한 악마가 날개를 편다. 방이 노을빛으로 물든다.
+!putrefier|형광 초록 발론|demon venom poison|어둠 속에서 초록빛이 번쩍인다. 눈에도 해롭고 코에도 해로운 악마다.
+moloch|팔 많은 푸른 악마|demon brute demon|악수를 하려는 팔이 넷, 때리려는 팔이 둘이다. 어느 것이 어느 것인지 말해 주지 않는다.
+oni|방망이 든 오니|demon brute demon|호랑이 가죽을 두른 뿔쟁이가 방망이를 친다. 금 대신 불꽃이 나온다.
+lesser-oni|작은 오니|demon brute demon|제 키만 한 방망이를 끄는 작은 오니가 뿔에 반창고를 붙였다.
+succubus|달콤한 서큐버스|demon siren wing|자장가가 들리고 눈꺼풀이 무겁다. 박쥐 날개가 이불처럼 펼쳐진다.
+!szavetra|꿈 훔치는 악마|demon siren wing|어젯밤 꿈에 나온 얼굴이다. 그때 못 가져간 것을 가지러 왔다고 한다.
+!semidar|날개 달린 심연의 여왕|demon mage demon|붉은 날개가 왕좌를 감싼다. 여왕이 손톱을 다듬다 말고 당신에게 하품한다.
+!abyssal-infernal|심연 불가마 대왕|demon brute fire|바닥이 달군 솥뚜껑 같다. 거대한 불가마가 눈을 뜨고 장작을 찾는다.
+devourer-of-souls|한숨 먹는 악마|demon siren demon|가슴부터 배까지 입이 벌어져 있다. 당신이 쉰 한숨을 호로록 마신다.
+!slasher-of-veils|장막 가르는 악마|demon mage demon|허공에 지퍼가 열린다. 길쭉한 손이 나오고, 주문이 비처럼 쏟아진다.
+efreet|램프 없는 이프리트|demon mage fire|"소원을 말하라. 단, 내가 듣고 싶은 것으로." 불꽃 수염이 히죽 웃는다.
+nightmare|악몽의 말|demon quick fire|어릴 적 침대 밑에 있던 그것이다. 이제는 갈기와 발굽이 있다.
+darkmane|검은 갈기 군마|demon quick fire|밤을 잘라 만든 갈기가 흩날린다. 콧김 한 번에 벽의 이끼가 재가 된다.
+dread-war-horse|공포의 전투마|demon brute armor|철갑을 두른 말이 보이지 않는 나팔 소리에 귀를 세운다. 돌격 신호인 모양이다.
+fire-gargoyle|불의 가고일|demon mage fire|빗물받이 석상의 입에서 물 대신 불이 흐른다. 석상이 입가를 닦는다.
+gargoyle-enforcer|가고일 집행관|demon blade stone|도장 찍힌 영장을 펼친 가고일이 헛기침을 한다. 영장의 이름 칸이 비어 있다.
+gargoyle-destroyer|가고일 파괴자|demon brute stone|기둥을 뽑아 이를 쑤시는 가고일이다. 천장이 불안하게 삐걱인다.
+gargoyle-assassin|가고일 암살자|demon quick stone|석상이 세 개였는데 지금은 두 개다. 목덜미에 돌가루가 떨어진다.
+hellion|말썽꾼 가고일|demon quick stone|다른 석상에 콧수염을 그리던 가고일이 붓을 숨긴다. 목격자를 어쩔까 고민한다.
+elder-gazer|나이 든 눈알|demon mage flesh|주름진 눈꺼풀이 천천히 올라간다. 눈마다 다른 시대의 당신이 비친다.
+eternal-gazer|깜빡이지 않는 눈알|demon mage flesh|저 눈은 한 번도 감긴 적이 없다. 눈물 대신 빛줄기가 뚝뚝 떨어진다.
+maddening-horror|웃음 나는 공포|demon siren void|무서운데 웃음이 난다. 웃음이 멈추지 않는다. 그것도 함께 웃는다.
+!the-harrower|촉수 쓴 노인|demon mage void|굽은 노인이 지팡이를 짚고 온다. 그림자에는 촉수가 백 개쯤 있다.
+!tentacles-of-the-harrower|그 노인의 촉수|demon quick ooze|바닥, 벽, 천장에서 동시에 촉수가 돋는다. 노인은 보이지 않고 기침 소리만 난다.
+!myxkion|미움 모으는 자|demon mage cloth|유리병마다 이름과 욕설이 담겨 있다. 수집가가 빈 병의 마개를 뽑는다.
+!travesty|천 개의 얼굴 나비|fey mage wing|작은 나비가 당신 주위를 돈다. 한 바퀴에 머리, 두 바퀴에 팔. 세 바퀴면 당신이 둘이다.
+renegade-changeling|배신한 흉내쟁이|fey quick flesh|동료가 둘이 되었다. 둘 다 자기가 진짜라고 한다. 하나는 꼬리가 있다.
+doppleganger|도플갱어|humanoid blade flesh|맞은편에서 당신이 걸어온다. 당신보다 조금 더 잘생겼다는 점이 가장 괘씸하다.
+!silvani|요정 여왕|fey mage wing|꽃가루가 멎고 숲이 숨을 죽인다. 왕관 쓴 요정이 당신에게 숲의 청구서를 내민다.
+!lord-oaks|떡갈나무 나리|fey brute wood|도토리 하나가 머리에 떨어진다. 올려다보니 나무 거인이 점잖게 눈썹을 찌푸린다.
+!lady-melisande|시든 정원의 부인|fey venom plant|물뿌리개에서 독이 똑똑 떨어진다. 부인은 여전히 정원을 가꾸는 중이라고 믿는다.
+!dread-horn|뿔 꺾인 검은 유니콘|fey brute rot|고운 말발굽 소리였는데, 모퉁이를 돌아 나온 것은 진흙투성이 검은 뿔이다.
+unicorn|까다로운 유니콘|fey quick energy|은빛 뿔이 당신의 심장을 겨눈다. 깨끗이 손을 씻었는지부터 묻는 눈이다.
+ki-rin|상서로운 기린|fey mage energy|구름을 밟고 오색 비늘의 짐승이 내려온다. 좋은 징조라는데, 누구에게 좋은지는 모른다.
+dark-wisp|어둠 도깨비불|fey mage void|불꽃이 켜진 자리가 꺼진 자리보다 어둡다. 수군거리는 소리가 셋으로 늘어난다.
+crystal-wisp|수정 도깨비불|fey mage crystal|유리구슬 속에 별이 하나 갇혀 있다. 별이 벽을 두드리자 번개가 샌다.
+ethereal-warrior|날개 달린 전사|fey blade energy|고요하다. 날개 접힌 전사가 눈을 감은 채 당신의 양심에 말을 건다.
+divine-guardian|축복받은 수호자|fey blade energy|종소리와 함께 흰 날개가 문을 막는다. "초대장을 보여 주시겠습니까."
+!reaper|손 흔드는 사신 나무|fey brute wood|죽은 나무가 가지를 까딱인다. 바람이 아니다. 이리 오라는 손짓이다.
+winter-reaper|겨울 사신 나무|fey brute cold|눈 덮인 나무가 가지에 선물 상자를 걸어 놓았다. 상자마다 이빨이 있다.
+!stygian-dragon|지하 세계의 용|reptile brute fire|어둠이 숨을 쉰다. 들이쉴 때 횃불이 눕고, 내쉴 때 벽이 달아오른다.
+dragon|붉은 용|reptile brute fire|금화 언덕이 스르르 무너진다. 언덕을 베고 자던 붉은 눈꺼풀이 열린다.
+!greater-dragon|아주 큰 붉은 용|reptile brute fire|앞에 있는 것이 문인 줄 알았는데 콧구멍이다. 두 개의 문에서 연기가 난다.
+drake|사춘기 드레이크|reptile brute fire|목소리가 갈라지는 어린 용이 불을 뿜는다. 불도 갈라진다. 웃으면 안 된다.
+!grim|엄격한 드레이크|reptile brute fire|비늘에 먼지 한 톨 없는 드레이크가 당신의 옷차림을 위아래로 훑는다.
+cold-drake|푸른 드레이크|reptile brute cold|하품에서 눈송이가 나온다. 드레이크가 제 콧등에 앉은 눈을 사팔로 본다.
+vicious-drake|사나운 드레이크|reptile quick scale|벽의 발톱 자국이 아직 뜨겁다. 자국의 주인이 이제 막 돌아왔다.
+frost-dragon|서리 용|reptile brute cold|얼음 기둥 속에 용이 잠들어 있다. 기둥에 금이 간다. 쩡.
+!crimson-dragon|진홍 용|reptile mage fire|하늘이 없는데 노을이 진다. 진홍빛 날개가 천장을 덮은 탓이다.
+!rikktor|성미 급한 용왕|reptile brute scale|"누구냐!" 대답도 하기 전에 "됐다!" 용왕의 꼬리가 벌써 움직인다.
+!ancient-wyrm|나이를 잊은 웜|reptile mage fire|산이 돌아눕는다. 산의 눈이 당신을 보고, 읽고, 책장을 넘기듯 깜빡인다.
+white-wyrm|하얀 웜|reptile mage cold|눈밭이 접힌다. 접힌 눈밭이 날개가 되고, 푸른 눈이 두 개 뜬다.
+shadow-wyrm|그림자 웜|reptile mage void|그림자극의 용이 벽에서 떨어져 나온다. 손으로 만든 그림자가 아니었다.
+covetous-wyrm|욕심쟁이 웜|reptile mage scale|"하나, 둘..." 금화를 세던 웜이 멈춘다. 당신 때문에 처음부터 다시 세야 한다.
+serpentine-dragon|점잖은 뱀 용|reptile mage scale|긴 몸이 구름처럼 떠돈다. 용이 먼저 고개를 숙인다. 결투를 청하는 예법이다.
+corrupted-wyvern|물든 와이번|reptile venom poison|날개막에 보랏빛 얼룩이 번진다. 울음소리에서 거품 소리가 난다.
+bane-dragon|독 품은 늪용|reptile venom poison|늪용의 등에 빈 안장이 있다. 앞사람이 왜 내렸는지 숨을 들이쉬자 알겠다.
+!yamandon|독안개 거대 도마뱀|reptile venom poison|등줄기의 혹에서 독안개가 피어오른다. 이 정도 거리면 이미 가까운 것이다.
+!serado-the-awakened|잠 깬 거대 도마뱀|reptile venom poison|이불처럼 덮고 있던 산사태를 걷어 낸다. 잠을 깨운 사람을 찾는 눈이다.
+hydra|말 많은 히드라|reptile venom scale|머리들이 순서를 정해 말한다. "우리는." "배가." "몹시." "고프다."
+crystal-hydra|수정 히드라|reptile mage crystal|투명한 목 여럿이 풍경처럼 부딪친다. 소리는 맑고 이빨은 많다.
+crystal-sea-serpent|수정 바다뱀|reptile brute crystal|얼음처럼 투명한 몸 안에서 물고기 떼가 길을 잃었다.
+deep-sea-serpent|심해뱀|reptile brute water|낚싯줄이 팽팽하다. 줄을 당긴 것은 당신이 아니라 저쪽이다.
+leviathan|하얀 레비아탄|beast brute water|지하 호수의 물이 절반이 된다. 나머지 절반은 하얀 등 위에 얹혀 있다.
+kraken|다리 많은 크라켄|beast quick water|물에서 다리가 하나, 둘... 여덟. 아홉 번째는 당신의 배낭을 집어 든다.
+!osiredon-the-scalis-enforcer|비늘 바다 집행관|reptile venom water|산호 왕관을 쓴 바다 괴물이 소라고둥을 분다. 조개들이 일제히 입을 다문다.
+reptalon|날개 돋은 추적자|reptile quick scale|벽을 달리고 천장을 달린다. 날개는 멋으로 달고 다니는 것 같다.
+!rend|찢기 대장 추적자|reptile quick scale|커튼도 지도도 문도 찢겨 있다. 다음 순서를 고르던 발톱이 멈춘다.
+hiryu|높이 나는 히류|reptile brute wing|비단 리본 같은 갈기가 물결친다. 기수를 떨어뜨리는 것이 취미라고 한다.
+lesser-hiryu|어린 히류|reptile quick wing|아직 솜털이 남은 용이 착륙을 연습한다. 착륙 지점이 당신이다.
+!medusa|뱀 머리 메두사|reptile mage scale|머리카락들이 먼저 인사한다. 눈은 보지 않는 편이 좋다. 석상들이 다 그렇게 말할 것이다.
+ophidian-zealot|뱀족 광신도|reptile mage scale|비늘에 경전을 빼곡히 새긴 뱀이 몸을 읽어 내려간다. 꼬리까지 가면 끝이다.
+ophidian-justicar|뱀족 재판관|reptile mage scale|저울 한쪽에 깃털, 한쪽에 당신의 이름이 놓인다. 판결은 이미 적혀 있다.
+!ophidian-matriarch|뱀족 여왕|reptile mage scale|모든 뱀이 고개를 숙인다. 똬리의 왕좌 위에서 여왕이 공정하게 당신을 미워한다.
+!ophidian-brood-queen|알 지키는 뱀 여왕|reptile venom scale|둥지의 알 하나가 톡 갈라진다. 어미가 돌아본다. 하필 지금이다.
+!terathan-matriarch|거미족 여족장|arachnid mage shell|비단 천막 안에서 여덟 개의 찻잔이 동시에 내려놓인다.
+dread-spider|강철 껍질 거미|arachnid venom metal|칼을 갈 듯 다리를 비빈다. 불꽃이 튀는 다리가 여덟 개다.
+!mephitis|거미들의 큰어머니|arachnid venom shell|천장이 통째로 내려온다. 천장이 아니라 배였다. 새끼 거미들이 환호한다.
+!navrey-night-eyes|밤눈 거미|arachnid venom shell|별이 뜬 줄 알았다. 별들이 한꺼번에 깜빡이고, 거미줄이 문을 봉한다.
+!lady-sabrix|레이스 짜는 거미 부인|arachnid venom shell|레이스 커튼이 길을 막는다. 손끝에 달라붙는다. 부인이 솜씨를 칭찬해 달라고 한다.
+!lady-lissith|찻잔 든 거미 부인|arachnid venom shell|차 한 잔이 실에 매달려 내려온다. 찻잔 속에서도 거품이 심상치 않다.
+!silk|비단 거미|arachnid quick shell|발에 밟히는 것이 폭신하다. 온 방이 비단이고, 비단이 천천히 당겨진다.
+!virulent|독 오른 거미|arachnid venom poison|초록 이슬이 거미줄마다 맺혀 있다. 떨어진 자리의 돌이 녹는다. 거미가 눈웃음친다.
+!solen-queen|개미 여왕|arachnid venom shell|땅속 가장 깊은 방, 알들 사이에서 여왕이 더듬이를 든다. 수백의 발소리가 대답한다.
+solen-infiltrator-warrior|밀정 개미 전사|arachnid quick shell|바위인 척하던 것이 더듬이로 신호를 보낸다. 들킨 것을 저도 안다.
+solen-infiltrator-queen|밀정 개미 여왕|arachnid venom shell|종이 왕관을 쓰고 평범한 개미인 척한다. 다른 개미들이 자꾸 절을 해서 들켰다.
+ogre-lord|오우거 나리|humanoid brute flesh|의자 네 개를 붙여 앉은 오우거가 자기를 나리라고 부르라 한다. 도장도 있다.
+arctic-ogre-lord|북쪽 오우거 나리|humanoid brute cold|얼음 왕관이 이마에 붙어 떨어지지 않는다. 화가 난 것은 그래서다.
+ogre-bonecrusher|바위 씹는 오우거|humanoid brute flesh|와드득. 호두인 줄 알았더니 바위다. 오우거가 껍데기를 뱉는다.
+!fezzik-the-ogre-cook|오거 요리사|humanoid brute cloth|국자를 든 오거가 간을 본다. "뭔가 빠졌는데." 솥 너머로 당신과 눈이 마주친다.
+!moug-guur|두 머리 문지기|humanoid brute flesh|한 머리가 자면 다른 머리가 깬다. 교대 시간에 딱 맞춰 온 탓에 둘 다 깨어 있다.
+!lurg|벽화 동굴의 주인|humanoid brute flesh|손바닥 자국이 가득한 벽 앞에서 덩치가 물감을 갠다. 빨강이 모자란단다.
+orc-lord|오크 군주|humanoid blade armor|이빨 목걸이가 무거워 목이 굽은 오크가 깃발을 꽂는다. 이제 여기는 전쟁터다.
+!chief-paroxysmus|엉덩방아 대장|demon brute ooze|방의 절반이 대장이다. 웃을 때마다 배가 출렁이고 촛대가 넘어진다.
+titan|폭풍 타이탄|humanoid mage energy|발목인 줄 알았던 것이 발가락이다. 구름 위에서 "거기 누구냐" 하고 묻는다.
+titan-rockhurler|바위 던지는 타이탄|humanoid brute stone|주머니 가득 바위를 넣은 거인이 물수제비를 뜰 자리를 찾는다.
+cyclopean-warrior|외눈 전사|humanoid brute flesh|커다란 외눈이 거리를 재려 찡그린다. 거리감은 없지만 팔이 아주 길다.
+enraged-colossus|성난 거상|construct brute stone|받침대에 '웃는 거인상'이라고 적혀 있다. 지금은 아무리 봐도 웃는 얼굴이 아니다.
+enraged-earth-elemental|성난 흙 정령|elemental brute stone|누군가 화단을 밟았다. 땅 전체가 그 발자국의 임자를 찾아 솟아오른다.
+greater-earth-elemental|커다란 흙 정령|elemental brute stone|언덕이 재채기를 한다. 언덕에 살던 토끼들이 익숙한 듯 내려온다.
+molten-earth-elemental|녹아내린 흙 정령|elemental brute fire|걸을 때마다 발이 녹아 붙고, 다시 떼고, 또 붙는다. 그래도 온다. 뜨겁게.
+lava-elemental|용암 정령|elemental brute fire|붉은 강이 굽이치다 멈춰 선다. 강이 당신 쪽으로 몸을 튼다.
+blood-elemental|붉은 피 정령|elemental mage blood|붉은 웅덩이가 맥박 친다. 두근, 두근. 당신의 심장과 박자가 같아진다.
+diseased-blood-elemental|탁한 피 정령|elemental venom blood|검붉은 웅덩이가 콜록이며 일어난다. 튀는 방울을 피하는 것이 좋겠다.
+purifying-blood-elemental|맑은 피 정령|elemental mage blood|투명해지려 애쓰는 붉은 정령이 당신도 함께 맑아지자고 권한다.
+poison-elemental|독의 정령|elemental venom poison|벌을 받아 초록으로 물든 바람이라고 한다. 억울함도 독기도 진하다.
+greater-poison-elemental|짙은 독의 정령|elemental venom poison|안개가 아니라 거의 죽이다. 숟가락이 설 것 같은 독이 문틈으로 밀려든다.
+venom-elemental|맹독 정령|elemental venom poison|뱀 한 마리 없는데 쉭쉭 소리가 난다. 독 방울들이 저희끼리 웃는다.
+acid-elemental|산성 정령|elemental venom poison|초록 구름 속에서 누군가 악수를 청한다. 내민 장갑이 벌써 없다.
+valorite-elemental|푸른 보석쇠 정령|elemental brute metal|깊은 바다색 쇳덩이가 고고하게 선다. 곡괭이들이 발치에 부러져 있다.
+verite-elemental|풀빛 보석쇠 정령|elemental brute metal|풀잎 색 쇳덩이가 채굴꾼의 노래를 싫어한다. 당신이 콧노래를 멈춘 것은 잘한 일이다.
+crystal-daemon|수정 데몬|demon mage crystal|샹들리에가 걸어 나온다. 뿔마다 촛불이 비치고, 웃음소리가 쨍하고 갈라진다.
+crystal-vortex|수정 회오리|elemental quick crystal|유리 조각이 군무를 춘다. 아름답다고 말하기엔 너무 빨리 다가온다.
+crystal-lattice-seeker|격자 더듬는 수정|elemental siren crystal|규칙적인 무늬가 벽을 타고 번진다. 당신도 무늬의 한 칸으로 계산된다.
+!shimmering-effusion|반짝임이 흘러넘친 것|elemental mage crystal|무지개가 엎질러졌다. 닦으려는 순간 일곱 색이 차례로 노려본다.
+unbound-energy-vortex|고삐 풀린 번개 회오리|elemental quick energy|파지직. 번개가 제 꼬리를 물고 돈다. 쇠붙이란 쇠붙이는 모두 떨고 있다.
+chaos-vortex|혼돈 회오리|elemental quick void|돌면서 거꾸로 돈다. 보고 있으면 당신이 도는 것 같다.
+nether-vortex|저승 회오리|elemental quick void|회오리 속에서 저승 문패들이 덜그럭거린다. 하나가 비어 있다.
+blackrock-elemental|검은바위 정령|elemental quick stone|검은 수정 조각이 빠르게 모여든다. 닿지도 않았는데 이가 시리다.
+blackrock-golem|검은바위 골렘|construct brute metal|주문이 닿자마자 스르르 스며든다. 검은 골렘이 잘 먹었다는 듯 배를 두드린다.
+!pyre|불새 장작더미|beast mage fire|재 속에서 알이 달그락거린다. 들여다보는 순간 불의 날개가 활짝 펴진다.
+phoenix-creature|불사조|beast mage fire|늙은 새가 기침을 한다. 다음 기침에 불이 붙고, 새는 다시 젊어진다.
+rai-ju|천둥 짐승|beast quick energy|공 모양 번개가 데굴데굴 구른다. 멈추자 귀가 쫑긋 서고 천둥처럼 짖는다.
+bake-kitsune|꼬리 셋 여우|beast mage fur|길을 묻는 나그네의 소매 밑으로 꼬리가 하나, 둘, 셋 보인다. 모른 척할까.
+cu-sidhe|초록 털 요정개|fey quick fur|송아지만 한 초록 개가 꼬리를 친다. 꼬리에 맞은 기둥이 부러진다.
+lady-of-the-snow|눈의 여인|undead siren cold|맨발의 여인이 눈 위를 걷는데 발자국이 없다. 이름을 부르면 안 된다고 했던가.
+meer-eternal|영원한 고양이족|humanoid mage fur|아홉 번째 목숨을 세는 늙은 고양이가 눈을 뜬다. 당신의 목숨은 몇 개냐고 묻는다.
+juka-lord|과거에서 온 군주|humanoid blade armor|녹슨 훈장이 빈틈없이 달린 군주가 태엽 시계를 닫는다. "늦지 않았군."
+minotaur-captain|미노타우로스 대장|humanoid brute armor|황금 코뚜레가 흔들린다. 대장이 도끼로 미궁의 지도를 땅에 그린다. 출구는 뺐다.
+tormented-minotaur|괴로운 미노타우로스|humanoid brute fur|벽에 이마를 기댄 거대한 등이 떨린다. 위로하려고 손을 뻗으면 안 되는 것이었다.
+!meraktus-the-tormented|미궁 지기 황소 부인|humanoid brute fur|미궁이 그의 집이고, 당신은 신발도 벗지 않았다. 뿔이 천천히 낮아진다.
+elite-ninja|이름난 닌자|humanoid quick cloth|연기가 펑. 아무도 없다. 다시 펑. 이번엔 실수로 먼저 터뜨린 모양이다.
+black-order-master-thief|복면 도둑 스승|humanoid quick cloth|"제자가 신세를 졌다지." 말하는 동안 당신의 허리띠가 사라졌다.
+black-order-grand-mage|검은 두건 대마법사|humanoid mage cloth|두건 셋이 고개를 돌리는데 그림자는 하나다. 가운데가 진짜다. 아마도.
+black-order-high-executioner|검은 두건 처형장|humanoid brute cloth|도끼날에 달이 비친다. 지하에는 달이 없다는 것을 도끼는 신경 쓰지 않는다.
+evil-mage-lord|못된 마법사 두목|humanoid mage cloth|악당 웃음을 연습하던 마법사가 멈칫한다. 들켰다는 부끄러움이 불덩이가 된다.
+archmage|은퇴한 대마법사|humanoid mage cloth|흔들의자가 삐걱인다. "요즘 젊은것들은 노크를 모르지." 지팡이가 저 혼자 날아온다.
+!cora-the-sorceress|책에게 거절당한 마녀|humanoid mage cloth|덮인 책이 끝내 열리지 않자 마녀가 돌아본다. 화풀이할 곳이 생겼다.
+!tyballs-shadow|쌍둥이 마법사의 그림자|undead mage ghost|그림자가 주인 없이 의자에 앉아 있다. 형제를 기다린 지 오래라고 한다.
+!barracoon-the-piper|쥐 떼의 피리꾼|humanoid siren cloth|피리 소리에 벽 속이 와글거린다. 알록달록한 사나이가 모자를 벗자 쥐가 쏟아진다.
+!vitavi|리본단 두목|humanoid mage fur|커다란 리본을 단 쥐가 부채로 얼굴을 가린다. "어머, 초대한 적 없는데."
+!tikitavi|긁개단 두목|humanoid brute fur|흉터마다 별명이 있는 쥐 두목이 발톱을 센다. 하나 더 부러뜨릴 참이다.
+!rakktavi|딸깍단 두목|humanoid quick metal|의족이 째깍거린다. 태엽을 온몸에 두른 쥐 두목이 시계를 본다. "정각이군."
+!chiikkaha-the-toothed|앞니 큰 쥐 마도사|humanoid mage fur|앞니에 새긴 주문이 번쩍인다. 치과에는 한 번도 가지 않았다고 자랑한다.
+chaos-dragoon|혼돈의 용기병|humanoid blade armor|늪용을 탄 기병이 창을 겨눈다. 늪용은 간식 시간이라 불만이 많다.
+chaos-dragoon-elite|혼돈의 정예 용기병|humanoid blade armor|주인을 잃고도 깃발을 내리지 않은 기병이다. 말발굽 대신 발톱 소리가 난다.
+vanguard-controller|선봉대 지휘관|humanoid blade armor|공포의 말 위에서 지휘관이 호각을 분다. 메아리가 부대인 척 대답해 준다.
+dark-guardian|어둠의 수호자|undead mage cloth|당신이 하나면 저쪽은 둘, 당신이 둘이면 저쪽은 넷이라고 한다. 오늘은 하나가 결근했다.
+knight|보라 허리띠 기사|humanoid blade armor|축복받은 갑옷이 번쩍인다. 기사가 당신을 기계의 졸개로 보고 정의를 외친다.
+champion|황금 갑옷 용사|humanoid blade armor|보라 망토가 바람도 없이 휘날린다. 용사가 당신에게 장갑을 던진다. 결투다.
+betrayer|기계가 된 배신자|construct mage metal|반은 사람, 반은 톱니다. 사람 쪽은 미안해하고 톱니 쪽은 돌격한다.
+blackthorn-juggernaut|느린 전투 기계|construct brute metal|쿵... 쿵... 다음 발걸음까지 하품을 한 번 할 수 있다. 맞을 때까지는 두 번이다.
+exodus-sentinel|기계 파수꾼|construct blade metal|붉은 눈이 좌우로 훑는다. 훑고 지나간 뒤에 삐- 하고 되돌아온다.
+exodus-overseer|기계 감독관|construct mage metal|채찍 대신 근무표를 든 기계가 떠 있다. 당신의 칸은 온통 '결근'이다.
+exodus-minion-lord|기계 하수인 반장|construct blade metal|반장 완장을 찬 기계가 붕 떠오른다. 부하들은 충전 중이라 혼자 나왔다.
+exodus-juggernaut|기계 돌격대장|construct brute metal|굴뚝에서 증기가 솟는다. 문보다 큰 몸이 문을 새로 만들며 들어온다.
+!exodus|생각하는 기계 군주|construct mage metal|벽 전체가 부팅된다. 천 개의 등이 켜지고, 하나의 목소리가 당신의 이름을 틀리게 부른다.
+!plague-beast-lord|얼룩 괴물 대왕|beast venom ooze|배에 난 퍼즐 조각 같은 무늬가 꿈틀댄다. 한 조각이 비어 있어 심기가 불편하다.
+plague-beast|얼룩덜룩 괴물|beast venom ooze|초록 얼룩의 덩치가 뒤뚱뒤뚱 다가온다. 묘하게 귀엽다는 생각이 가장 위험하다.
+!abscess|부어오른 용|reptile venom ooze|머리 여럿 달린 용이 이가 아픈지 볼을 감싼다. 감쌀 볼이 여럿이라 바쁘다.
+harbinger|노란 수정의 전령|construct brute crystal|노란 수정이 쪼개지며 거인이 걸어 나온다. 좋은 소식을 가져온 얼굴은 아니다.
+forgotten-servant|잊힌 하인|undead blade rot|먼지떨이를 든 하인이 삼백 년째 같은 꽃병을 닦고 있다. 당신은 얼룩으로 보인다.
+!tangle|엉클어진 늪 괴물|fey brute plant|제 덩굴에 제가 묶인 늪 괴물이 버둥댄다. 풀리는 순간이 문제다.

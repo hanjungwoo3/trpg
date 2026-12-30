@@ -1,3 +1,7 @@
+import { EFFECT_KEYS } from '../engine/effects.js'
+import { MASTER_EFFECT_KEYS } from '../engine/master.js'
+import { resistError } from '../rules/elements.js'
+import { RACES } from '../rules/races.js'
 import { STATS } from '../rules/character.js'
 
 /** 시나리오의 끊어진 연결과 오타를 찾아 오류 문장 목록으로 돌려준다. */
@@ -26,6 +30,8 @@ export function validateScenario(scenario) {
   }
 
   const skills = (enemy, where) => {
+    const wrong = resistError(enemy.resist) ?? (enemy.race && !RACES[enemy.race] ? `없는 종족 "${enemy.race}"` : null)
+    if (wrong) errors.push(`${where}: ${wrong}`)
     if (!enemy.skills?.length) errors.push(`${where}: skills가 없음`)
     for (const { name, base, coin, coins } of enemy.skills ?? [])
       if (!name || !(base >= 0) || !(coin > 0) || !(coins >= 1)) errors.push(`${where}: 잘못된 스킬 "${name}"`)
@@ -33,6 +39,34 @@ export function validateScenario(scenario) {
   }
 
   for (const [id, monster] of Object.entries(scenario.monsters ?? {})) skills(monster, `monsters.${id}`)
+  const effects = (list, where) => {
+    for (const effect of list ?? []) {
+      item(effect.addItem, where)
+      item(effect.removeItem, where)
+      if (effect.fight && !scenario.monsters[effect.fight]) errors.push(`${where}: 없는 몬스터 "${effect.fight}"`)
+      for (const key of Object.keys(effect)) if (![...EFFECT_KEYS, ...MASTER_EFFECT_KEYS].includes(key)) errors.push(`${where}: 없는 효과 "${key}"`)
+    }
+  }
+  for (const [id, { options }] of Object.entries(scenario.events ?? {})) {
+    if (!options.some(option => option.stat)) errors.push(`events.${id}: 아이템 없이 할 수 있는 행동이 없음`)
+    options.forEach((option, i) => {
+      const where = `events.${id}[${i}]`
+      item(option.item, where)
+      if (option.stat && !STATS[option.stat]) errors.push(`${where}: 없는 능력치 "${option.stat}"`)
+      for (const tier of option.stat ? ['full', 'partial', 'miss'] : ['done']) {
+        const result = option[tier]
+        if (!result?.text) errors.push(`${where}.${tier}: 결과가 없음`)
+        effects(result?.effects, `${where}.${tier}`)
+        if (result?.choose && tier !== 'partial') errors.push(`${where}.${tier}: choose는 partial에만 쓸 수 있음`)
+        for (const choice of result?.choose ?? []) effects(choice.effects, `${where}.${tier}.choose`)
+      }
+    })
+  }
+  for (const [id, story] of Object.entries(scenario.stories ?? {})) {
+    for (const event of story.events) if (!scenario.events?.[event]) errors.push(`stories.${id}: 없는 사건 "${event}"`)
+    for (const guardian of Object.keys(story.guardians)) if (!scenario.monsters[guardian]) errors.push(`stories.${id}: 없는 몬스터 "${guardian}"`)
+    for (const step of story.steps) effects(step.effects, `stories.${id}.steps`)
+  }
   visit(scenario.start, 'start')
   visit(scenario.deathScene, 'deathScene')
   while (queue.length) {
@@ -48,12 +82,13 @@ export function validateScenario(scenario) {
     }
     if (dungeon) {
       outcome(dungeon.win, `${id}.win`)
+      for (const snack of dungeon.snacks ?? []) item(snack, `${id}.snacks`)
       dungeon.floors.forEach((floor, i) => {
         const where = `${id}.floors[${i}]`
         for (const chest of floor.chests) if (chest !== 'relic') item(chest, where)
         for (const monster of [...floor.monsters, floor.guardian])
           if (monster && !scenario.monsters[monster]) errors.push(`${where}: 없는 몬스터 "${monster}"`)
-        if (floor.monsterCount + floor.chests.length > floor.size ** 2 - 2) errors.push(`${where}: 칸이 모자람`)
+        if (floor.monsterCount + floor.chests.length + (floor.eventCount ?? 0) + 1 > floor.size ** 2 - 2) errors.push(`${where}: 칸이 모자람`)
         if (!floor.flavor.length) errors.push(`${where}: flavor가 없음`)
       })
       if (!dungeon.floors.at(-1).guardian) errors.push(`${id}: 마지막 층에 guardian이 없으면 끝낼 수 없음`)

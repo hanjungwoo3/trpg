@@ -22,7 +22,7 @@ beforeEach(() => {
   localStorage.clear()
   root = document.createElement('main')
   document.body.replaceChildren(root)
-  mountApp(root, { rng: seeded(7), stage: null })
+  mountApp(root, { rng: seeded(4), stage: null })
 })
 
 function typeName(name) {
@@ -122,6 +122,19 @@ test('진행이 저장되고, 새로 열면 이어서 한다', () => {
   expect(root.querySelector('.map')).not.toBeNull()
 })
 
+test('행동하면 지난 글은 사라지고 이번 행동의 글만 남는다. 이어할 때도 같다', () => {
+  startGame()
+  expect(root.querySelector('.log').textContent).toContain('미궁이 생겨났다')
+  step()
+  const page = () => [...root.querySelectorAll('.log > *')].map(node => node.textContent)
+  const shown = page()
+  expect(root.querySelector('.log > *').className).toContain('action')
+  expect(shown.join()).not.toContain('미궁이 생겨났다')
+  mountApp(root)
+  button('이어하기').click()
+  expect(page()).toEqual(shown)
+})
+
 test('화면 버튼만으로 끝까지 진행되고, 끝나면 저장이 지워진다', () => {
   startGame()
   for (let i = 0; i < 2000 && load(); i++) step()
@@ -129,6 +142,20 @@ test('화면 버튼만으로 끝까지 진행되고, 끝나면 저장이 지워�
   expect(root.querySelector('.ending')).not.toBeNull()
   button('처음으로').click()
   expect(button('이어하기')).toBeUndefined()
+})
+
+test('전투의 기술 버튼에 마주 보는 적에게 주는 영향이 나온다', () => {
+  startGame()
+  for (let i = 0; i < 200 && !load().combat; i++) step()
+  const state = load()
+  const names = { slash: 'strong', jab: 'weak', gamble: 'heals' }
+  state.combat.resist = { slash: -50, pierce: 50, blunt: 100, fire: 200 }
+  localStorage.setItem('trpg:save', JSON.stringify({ ...state, skills: Object.keys(names), cooldowns: {} }))
+  mountApp(root)
+  button('이어하기').click()
+  for (const [id, name] of Object.entries(names)) expect(root.querySelector(`button[value="skill:${id}"]`).className).toBe(`skill ${name}`)
+  expect(root.querySelector('button[value="skill:slash"]').textContent).toContain('효과 좋음 ×1.5')
+  expect(root.querySelector('button[value="defend"] .impact-tag')).toBeNull()
 })
 
 test('턴을 모으면 0번 키로 운명의 주사위를 굴린다', () => {
@@ -143,16 +170,19 @@ test('턴을 모으면 0번 키로 운명의 주사위를 굴린다', () => {
 })
 
 test('판정이 있는 행동은 큰 주사위를 보여 준 뒤 결과를 그리고, 아무 키로 건너뛴다', () => {
-  mountApp(root, { rng: seeded(7) })
+  mountApp(root, { rng: seeded(4) })
   startGame()
   const stage = () => document.querySelector('.dice-stage')
-  for (let i = 0; i < 100 && !stage(); i++) step()
+  let before = 0
+  for (let i = 0; i < 100 && !stage(); i++) {
+    before = load().log.length
+    step()
+  }
   expect(stage()).not.toBeNull()
-  const drawn = root.querySelectorAll('.log > *').length
-  expect(load().log.length).toBeGreaterThan(drawn)
+  expect(root.querySelector('.log').textContent).not.toContain(load().log.at(-1).text)
   press('x')
   expect(stage()).toBeNull()
-  expect(root.querySelectorAll('.log > *')).toHaveLength(load().log.length)
+  expect(root.querySelectorAll('.log > *')).toHaveLength(load().log.length - before)
 })
 
 test('합 연출은 코인을 하나씩 뒤집고, 낮은 쪽 코인을 깨뜨린 뒤 끝난다', async () => {
@@ -188,27 +218,36 @@ test('지도는 막다른 골목과 안 가 본 길을 표시한다', () => {
   expect(cells[2].className).toBe('cell seen dead-end wall-e wall-s wall-w')
 })
 
-test('1인칭 화면은 벽, 옆길, 앞쪽의 몬스터를 그린다', () => {
+test('입체 지도는 바라보는 방향과 상관없이 몬스터를 실제 방향에 세운다', () => {
   const dungeon = {
-    size: 2, cells: [0b0110, 0b1100, 0b0001, 0b0001], contents: [null, { monster: 'slime' }, null, null],
+    floor: 0, size: 2, cells: [0b0110, 0b1100, 0b0001, 0b0001], contents: [null, { monster: 'slime' }, { chest: 'potion' }, null],
     stairs: 3, position: 0, facing: 1, visited: [0],
   }
-  const kinds = view => [...view.children].map(node => node.className)
-  const view = dungeonView(scenario, { dungeon, combat: null })
-  // 동쪽: 왼쪽은 벽, 오른쪽은 옆길. 한 칸 앞에 슬라임이 있고 그 뒤가 벽이다.
-  expect(kinds(view)).toEqual(['wall side', 'wall opening', 'wall side', 'wall opening', 'wall front', 'thing'])
-  expect(view.querySelector('.thing img').getAttribute('src')).toBeTruthy()
+  const place = (view, selector) => {
+    const { style } = view.querySelector(selector).closest('.tile')
+    return [style.getPropertyValue('--x'), style.getPropertyValue('--y')].map(Number)
+  }
+  for (const facing of [0, 1, 2, 3]) {
+    const view = dungeonView(scenario, { dungeon: { ...dungeon, facing }, combat: null })
+    expect(place(view, '.hero')).toEqual([0, 0])
+    expect(place(view, '.thing')).toEqual([1, 0]) // 오른쪽
+    expect(place(view, '.box')).toEqual([0, 1]) // 아래
+    expect(view.getAttribute('aria-label')).toBe('오른쪽에 통통 슬라임, 아래에 상자')
+    expect(view.querySelectorAll('.tile')).toHaveLength(3) // 꺾인 곳 너머의 3번 칸은 보이지 않는다.
+  }
   dungeon.contents[1] = { monster: 'nopicture' }
-  const noPicture = { ...scenario, monsters: { nopicture: { face: '(ghost)' } } }
+  const noPicture = { ...scenario, monsters: { nopicture: { name: '?', face: '(ghost)' } } }
   expect(dungeonView(noPicture, { dungeon, combat: null }).querySelector('.thing').textContent).toBe('(ghost)')
-  expect(view.getAttribute('aria-label')).toBe('1칸 앞이 벽')
-  expect(kinds(dungeonView(scenario, { dungeon: { ...dungeon, facing: 0 }, combat: null }))).toEqual(['wall side', 'wall opening', 'wall front'])
 })
 
-test('모든 몬스터에 그림이 있다', () => {
-  for (const [id, { name }] of Object.entries(scenario.monsters)) {
+test('그림 없이 글자로 그리고, 몬스터마다 얼굴과 등장 글이 있다', () => {
+  for (const [id, { name, face, text }] of Object.entries(scenario.monsters)) {
+    expect(text.length, id).toBeGreaterThan(15)
+    expect(face.length, id).toBeLessThanOrEqual(13)
     const dungeon = { size: 1, cells: [0], contents: [{ monster: id }], stairs: 0, position: 0, facing: 0, visited: [0] }
-    expect(dungeonView(scenario, { dungeon, combat: { name, skills: [] } }).querySelector('.foe img'), id).not.toBeNull()
+    const view = dungeonView(scenario, { dungeon, combat: { name, skills: [] } })
+    expect(view.querySelector('.foe').textContent).toBe(face)
+    expect(view.querySelector('img')).toBeNull()
   }
 })
 

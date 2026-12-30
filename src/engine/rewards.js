@@ -1,7 +1,9 @@
 import { josa } from '../josa.js'
 import { STATS } from '../rules/character.js'
+import { JOBS } from '../rules/jobs.js'
 import { RELICS, offerRelics } from '../rules/relics.js'
 import { SKILLS, learnSkill, offerSkills, rivalSkill } from '../rules/skills.js'
+import { growAlly } from './ally.js'
 import { describeSkill } from './combat.js'
 import { addLog } from './state.js'
 
@@ -11,9 +13,27 @@ import { addLog } from './state.js'
  */
 const CHOICES = 3
 
-export function rewardLevel(state, rng) {
+export const xpToNext = level => level * 6
+
+function rewardLevel(state, rng) {
   state.rewards.push({ kind: 'stat' })
-  if (state.level % 2 === 0) state.rewards.push({ kind: 'skill', options: offerSkills(state.skills, CHOICES, rng) })
+  if (state.level % 2 === 0) state.rewards.push({ kind: 'skill', options: offerSkills(JOBS[state.character.job]?.learn ?? Object.keys(SKILLS), state.skills, CHOICES, rng) })
+}
+
+/** why는 경험치를 얻은 까닭을 앞에 붙일 때 쓴다. */
+export function gainXp(state, amount, rng, why = '') {
+  const { character } = state
+  state.xp += amount
+  addLog(state, 'system', `${why}경험치 +${amount}`)
+  while (state.xp >= xpToNext(state.level)) {
+    state.xp -= xpToNext(state.level)
+    state.level++
+    character.maxHp += 5
+    character.hp = Math.min(character.maxHp, character.hp + Math.ceil(character.maxHp / 2))
+    addLog(state, 'gift', `레벨 업! 레벨 ${state.level} (최대 체력 +5, 체력 절반 회복)`)
+    growAlly(state)
+    rewardLevel(state, rng)
+  }
 }
 
 export const rewardRelic = (state, rng) => state.rewards.push({ kind: 'relic', options: offerRelics(state.relics, CHOICES, rng) })

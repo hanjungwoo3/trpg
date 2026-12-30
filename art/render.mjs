@@ -1,15 +1,17 @@
-/** 몬스터 모델을 이미지로 만든다. node art/render.mjs [몬스터 id...] (생략하면 전부) */
+/** 몬스터와 사건의 모델을 이미지로 만든다. node art/render.mjs [id...] (생략하면 전부) */
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { EVENTS } from './events.js'
 import { MONSTERS } from './monsters.js'
 import { fragmentShader } from './shader.js'
 
 const SIZE = 512
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const PORT = 9391
-const out = process.env.OUT ?? new URL('../src/assets/monsters', import.meta.url).pathname
+const MODELS = { ...MONSTERS, ...EVENTS }
+const outOf = id => process.env.OUT ?? new URL(`../src/assets/${id in EVENTS ? 'events' : 'monsters'}`, import.meta.url).pathname
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 /** 브라우저 안에서 실행된다. 네 배 크기로 그린 뒤 줄여 가장자리를 매끄럽게 한다. */
@@ -43,7 +45,7 @@ async function draw(source, size) {
   return btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''))
 }
 
-const ids = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(MONSTERS)
+const ids = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(MODELS)
 const profile = mkdtempSync(join(tmpdir(), 'monster-art-'))
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' })
 try {
@@ -62,14 +64,14 @@ try {
     socket.send(JSON.stringify({ id: count, method: 'Runtime.evaluate', params: { expression, awaitPromise: true, returnByValue: true } }))
   })
   for (const id of ids) {
-    const { result, exceptionDetails } = await run(`(${draw})(${JSON.stringify(fragmentShader(MONSTERS[id]))}, ${SIZE})`)
+    const { result, exceptionDetails } = await run(`(${draw})(${JSON.stringify(fragmentShader(MODELS[id]))}, ${SIZE})`)
     if (exceptionDetails || result.value.startsWith('ERROR')) {
       console.error(id, result.value ?? exceptionDetails.exception.description)
       process.exitCode = 1
       continue
     }
     const image = Buffer.from(result.value, 'base64')
-    writeFileSync(join(out, `${id}.webp`), image)
+    writeFileSync(join(outOf(id), `${id}.webp`), image)
     console.log(id, `${Math.round(image.length / 1024)}KB`)
   }
   socket.close()

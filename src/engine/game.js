@@ -1,24 +1,28 @@
-import { rollCheck } from '../rules/check.js'
+import { rollCheck, rollMove } from '../rules/check.js'
+import { createAlly } from '../rules/allies.js'
 import { STATS, maxHpFor } from '../rules/character.js'
-import { rollDice, rollDie } from '../rules/dice.js'
-import { relicPower } from '../rules/relics.js'
+import { rollDie } from '../rules/dice.js'
+import { JOBS } from '../rules/jobs.js'
 import { START_SKILLS } from '../rules/skills.js'
-import { combatActions, combatTurn, startCombat } from './combat.js'
-import { dungeonAct, dungeonActions, enterFloor, fleeDungeonFight, winDungeonFight } from './dungeon.js'
-import { rewardActions, takeReward } from './rewards.js'
-import { addItem, addLog, checkHint, heal, hurt, playerCheck, removeItem } from './state.js'
+import { restAlly } from './ally.js'
+import { changeTarget, combatActions, combatTurn, startCombat } from './combat.js'
+import { dungeonAct, dungeonActions, enterFloor, fleeDungeonFight, settleDungeonFight, winDungeonFight } from './dungeon.js'
+import { applyEffects } from './effects.js'
+import { fulfill } from './moves.js'
+import { gainXp, rewardActions, takeReward } from './rewards.js'
+import { MAX_FATE_POINTS, MAX_FOOD, addLog, checkHint, gainFate, heal, perkPower, playerCheck, playerMove, statOf, weaken } from './state.js'
 
 /**
  * 게임 진행. 내보내는 함수는 받은 state를 바꾸지 않고 새 state를 돌려준다.
  * state는 그대로 JSON으로 저장되므로 함수나 클래스 인스턴스를 넣지 않는다.
  */
-export const STATE_VERSION = 10
+export const STATE_VERSION = 15
 /** 직접 행동을 이만큼 해야 운명의 주사위를 한 번 쓸 수 있다. */
 export const FATE_COST = 3
-export const MAX_FATE_POINTS = 3
+export { MAX_FATE_POINTS }
 
-/** gift는 randomGift가 돌려준 선물. 없으면 생략한다. */
-export function newGame(scenario, character, gift, rng = Math.random) {
+/** gift는 randomGift가 돌려준 선물, ally는 { name, job }인 동료. 없으면 생략한다. */
+export function newGame(scenario, character, gift, rng = Math.random, ally = null) {
   const state = {
     version: STATE_VERSION,
     scenarioId: scenario.id,
@@ -28,16 +32,24 @@ export function newGame(scenario, character, gift, rng = Math.random) {
     level: 1,
     xp: 0,
     rewards: [],
-    skills: [...START_SKILLS],
+    skills: [...(JOBS[character.job]?.start ?? START_SKILLS)],
+    mastery: {},
     relics: [],
     fatePoints: 0,
     fateCharge: 0,
     curse: null,
+    debilities: [],
+    forward: 0,
+    lastBreath: null,
     gift: gift ? { name: gift.name, text: gift.text, bad: !!gift.bad, stats: { ...gift.stats } } : null,
     sanity: 0,
+    food: MAX_FOOD,
     combat: null,
+    ally: ally && createAlly(ally),
+    pet: character.job === 'tamer' ? { name: '강아지 뭉치', bonus: 0 } : null,
     cooldowns: {},
     dungeon: null,
+    story: null,
     ended: false,
     log: [],
   }
@@ -69,6 +81,10 @@ function raiseStat(character, key, amount) {
 /** 지금 고를 수 있는 행동 목록. 화면은 이 목록만 그리고, 고른 id를 act에 넘긴다. */
 export function getActions(scenario, state) {
   if (state.ended) return []
+  if (state.lastBreath === 'bargain') return [
+    { id: 'bargain:accept', label: `거래한다 (최대 체력 -${BARGAIN_COST}, 쇠약 하나)` },
+    { id: 'bargain:refuse', label: '거절하고 눈을 감는다' },
+  ]
   const scene = scenario.scenes[state.sceneId]
   if (state.combat) return combatActions(scenario, state, fleeOf(scene, state.combat))
   if (state.rewards.length) return rewardActions(state)
@@ -89,7 +105,7 @@ function fleeOf(scene, enemy) {
 /** 플레이어가 직접 고른 행동. 운명의 주사위를 쓸 턴이 1 쌓인다. */
 export function act(scenario, previous, actionId, rng = Math.random) {
   const state = perform(scenario, previous, actionId, rng)
-  if (!isIdle(previous, state)) state.fateCharge = Math.min(FATE_COST, state.fateCharge + 1)
+  if (!actionId.startsWith('target:') && !isIdle(previous, state)) state.fateCharge = Math.min(FATE_COST, state.fateCharge + 1)
   return state
 }
 
@@ -104,9 +120,11 @@ function perform(scenario, previous, actionId, rng) {
   const action = getActions(scenario, previous).find(a => a.id === actionId)
   if (!action || action.disabled) throw new Error(`지금 할 수 없는 행동: ${actionId}`)
   const state = structuredClone(previous)
-  addLog(state, 'action', action.label.replace(/ 합 승률.*/, ''))
+  addLog(state, 'action', action.label.replace(/ 합 승률.*| · 성공 .*(?=\]$)/, ''))
 
-  if (state.combat) takeCombatTurn(scenario, state, actionId, rng)
+  if (actionId.startsWith('bargain:')) answerBargain(scenario, state, actionId === 'bargain:accept', rng)
+  else if (actionId.startsWith('target:')) changeTarget(state, Number(actionId.slice('target:'.length)))
+  else if (state.combat) takeCombatTurn(scenario, state, actionId, rng)
   else if (state.rewards.length) takeReward(state, actionId, raiseStat)
   else if (state.dungeon) {
     dungeonAct(scenario, state, actionId, rng)
@@ -115,7 +133,7 @@ function perform(scenario, previous, actionId, rng) {
     const choice = scenario.scenes[state.sceneId].choices[Number(actionId.split(':')[1])]
     if (choice.check) {
       const { stat, dc, success, failure } = choice.check
-      const result = playerCheck(state, `${STATS[stat]} 판정`, penalty => rollCheck(state.character.stats[stat] - penalty, dc, rng))
+      const result = playerCheck(state, `${STATS[stat]} 판정`, penalty => rollCheck(statOf(state, stat) - penalty, dc, rng))
       resolve(scenario, state, result.success ? success : failure, rng)
     } else {
       resolve(scenario, state, choice, rng)
@@ -139,10 +157,9 @@ export function actByFate(scenario, previous, rng = Math.random) {
   const state = structuredClone(previous)
   state.fateCharge = 0
   addLog(state, 'roll', `운명의 주사위: d${sides}(${die}) → ${die}번 선택`, { kind: 'die', die, fate: true, stage: true })
-  if (state.fatePoints < MAX_FATE_POINTS) {
-    state.fatePoints++
-    addLog(state, 'system', `운명점 +1 (${state.fatePoints}/${MAX_FATE_POINTS})`)
-  }
+  gainFate(state, 1)
+  const xp = fulfill(state, 'fate')
+  if (xp) gainXp(state, xp, rng)
   return perform(scenario, state, getActions(scenario, state)[die - 1].id, rng)
 }
 
@@ -159,17 +176,9 @@ function meets(requires, state) {
 /** 결과(outcome) 적용: 글 출력 → 효과 → 사망 확인 → 다음 장면. */
 function resolve(scenario, state, outcome, rng) {
   if (outcome.text) addLog(state, 'text', outcome.text)
-  for (const effect of outcome.effects ?? []) applyEffect(scenario, state, effect, rng)
+  applyEffects(scenario, state, outcome.effects, rng)
   if (state.character.hp <= 0) return die(scenario, state, rng)
   enterScene(scenario, state, outcome.next, rng)
-}
-
-function applyEffect(scenario, state, effect, rng) {
-  if (effect.damage) hurt(state, rollDice(effect.damage, rng))
-  if (effect.heal) heal(state, rollDice(effect.heal, rng))
-  if (effect.addItem) addItem(scenario, state, effect.addItem)
-  if (effect.removeItem) removeItem(state, effect.removeItem)
-  if (effect.setFlag && !state.flags.includes(effect.setFlag)) state.flags.push(effect.setFlag)
 }
 
 function enterScene(scenario, state, sceneId, rng) {
@@ -186,7 +195,43 @@ function enterScene(scenario, state, sceneId, rng) {
   }
 }
 
+/** 죽음과의 거래로 잃는 최대 체력. */
+const BARGAIN_COST = 8
+
+/**
+ * 쓰러졌을 때. 던전에서는 모험마다 한 번 마지막 숨(능력치 없는 2d6)을 굴린다.
+ * 10 이상이면 살아나고, 7~9면 거래를 고르고, 6 이하면 끝이다. 성직자가 함께 있으면 +1.
+ */
 function die(scenario, state, rng) {
+  if (!state.dungeon || state.lastBreath) return perish(scenario, state, rng)
+  addLog(state, 'danger', '눈앞이 깜깜해진다. 검은 문 앞에서 누군가 졸린 눈으로 명부를 넘긴다.')
+  const prayer = [state.character.job, state.ally?.job].includes('priest') ? 1 : 0
+  const { tier } = playerMove(state, '마지막 숨', penalty => rollMove(prayer - penalty, rng))
+  state.lastBreath = tier === 'partial' ? 'bargain' : 'used'
+  if (tier === 'full') revive(state, '"명부에 이름이 없는데? 돌아가." 당신은 벌떡 일어난다!')
+  else if (tier === 'partial') addLog(state, 'text', '"꼭 가고 싶지 않다면, 거래를 하지."')
+  else perish(scenario, state, rng)
+}
+
+function answerBargain(scenario, state, accepted, rng) {
+  state.lastBreath = 'used'
+  if (!accepted) return perish(scenario, state, rng)
+  state.character.maxHp = Math.max(1, state.character.maxHp - BARGAIN_COST)
+  const keys = Object.keys(STATS)
+  weaken(state, keys[Math.floor(rng() * keys.length)])
+  revive(state, '도장이 쾅 찍혔다. 몸이 조금 가벼워진 채로 눈을 뜬다.')
+}
+
+/** 싸우던 중이면 싸움을 잇고, 아니면 몬스터가 있는 칸에서는 온 길로 물러난다. */
+function revive(state, text) {
+  const { character, dungeon } = state
+  addLog(state, 'gift', text)
+  heal(state, Math.ceil(character.maxHp * 0.5))
+  state.food = Math.max(state.food, 10)
+  if (!state.combat && dungeon.contents[dungeon.position]?.monster) dungeon.position = dungeon.previous
+}
+
+function perish(scenario, state, rng) {
   enterScene(scenario, state, scenario.deathScene, rng)
 }
 
@@ -194,9 +239,13 @@ function takeCombatTurn(scenario, state, actionId, rng) {
   const scene = scenario.scenes[state.sceneId]
   const result = combatTurn(scenario, state, actionId, fleeOf(scene, state.combat)?.dc, rng)
   if (state.character.hp === 0) return die(scenario, state, rng)
-  if (result) state.sanity = Math.trunc(state.sanity / 2) // 싸움이 끝나면 마음이 가라앉는다.
+  if (result) {
+    state.sanity = Math.trunc(state.sanity / 2) // 싸움이 끝나면 마음이 가라앉는다.
+    restAlly(state)
+  }
+  if (result === 'befriended' || result === 'bribed') return settleDungeonFight(state, result === 'befriended', rng)
   if (result === 'won') {
-    const honey = relicPower(state.relics, 'victoryHeal')
+    const honey = perkPower(state, 'victoryHeal')
     if (honey) heal(state, honey)
     const outcome = scene.combat ? scene.combat.win : winDungeonFight(scenario, state, rng)
     if (outcome) resolve(scenario, state, outcome, rng)

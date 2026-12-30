@@ -37,7 +37,7 @@ export function showStage(entries, done) {
     holder, el('small', {}, '클릭하거나 아무 키나 누르면 넘어갑니다'), mute)
   document.body.append(stage)
 
-  const scenes = { die: showDie, clash: showClash, strike: showStrike }
+  const scenes = { die: showDie, move: showMove, clash: showClash, strike: showStrike }
   ;(async () => {
     for (const entry of entries) await scenes[entry.roll.kind](holder, entry, wait, calm)
     finish()
@@ -62,6 +62,25 @@ async function showDie(holder, { roll, text }, wait, calm) {
   result.textContent = detail.join(': ')
   sounds[roll.fate || roll.success ? 'heads' : 'tails']()
   await wait(650)
+}
+
+/** 2d6 판정: 주사위 두 개를 굴리고 보정치를 더한 합을 보여 준다. */
+async function showMove(holder, { roll, text }, wait, calm) {
+  const [title, ...detail] = text.split(': ')
+  const cubes = roll.rolls.map(() => el('span', { className: 'd6' }, '?'))
+  const result = el('p', {})
+  const card = el('div', { className: 'dice-card rolling' }, el('strong', {}, title), el('div', { className: 'pair' }, ...cubes), result)
+  holder.replaceChildren(card)
+  if (!calm)
+    for (let i = 0; i < 8; i++) {
+      for (const cube of cubes) cube.textContent = Math.floor(Math.random() * 6) + 1
+      await wait(70)
+    }
+  cubes.forEach((cube, i) => { cube.textContent = roll.rolls[i] })
+  card.className = `dice-card roll-${rollOutcome(roll)}`
+  result.textContent = detail.join(': ').replace(' → ', '\n')
+  sounds[roll.success ? 'heads' : 'tails']()
+  await wait(850)
 }
 
 const coinRow = count => Array.from({ length: count }, () => el('span', { className: 'coin' }))
@@ -126,7 +145,7 @@ async function showStrike(holder, { roll }, wait) {
   const power = el('span', { className: 'power' }, '0')
   const result = el('p', {}, `${roll.hits.length}연타`)
   const card = el('div', { className: `dice-card roll-${roll.success ? 'success' : 'failure'}` },
-    el('strong', {}, `${roll.success ? '' : '적의 '}${roll.name}`), power, el('div', { className: 'hits' }, ...hits.map(hit => hit.node)), result)
+    el('strong', {}, `${roll.success || roll.heals ? '' : '적의 '}${roll.name}`), power, el('div', { className: 'hits' }, ...hits.map(hit => hit.node)), result)
   holder.replaceChildren(card)
   let total = 0
   await wait(140)
@@ -141,6 +160,6 @@ async function showStrike(holder, { roll }, wait) {
     card.classList.add('impact')
     await wait(HIT_MS)
   }
-  result.textContent = `피해 ${roll.damage}`
+  result.textContent = [roll.note, `${roll.heals ? '적 체력 회복' : '피해'} ${roll.damage}`].filter(Boolean).join('\n')
   await wait(550)
 }
